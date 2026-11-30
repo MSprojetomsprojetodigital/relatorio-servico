@@ -4,37 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Relatório de Serviço de Campo</title>
-<link rel="apple-touch-icon" href="icone-ancioes-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-ancioes-192.png">
-<link rel="manifest" href="manifest-ancioes.json">
-<meta name="apple-mobile-web-app-title" content="Anciãos">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FFFFFF">
-<script>
-// O atalho "Anciãos" cuida so desta pagina: quem abre pelo endereco da pasta (.../relatorio-servico/)
-// passa a ver .../index.html, sem recarregar, para o celular oferecer "Instalar".
-(function(){ try { if (/\/$/.test(location.pathname)) history.replaceState(null, '', location.pathname + 'index.html' + location.search + location.hash); } catch (e) {} })();
-</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #F5F0E8;
-    --ink: #1A1714;
-    --warm: #8B5E3C;
-    --gold: #C9A84C;
-    --sage: #5C7A6B;
-    --dust: #D4C5B0;
-    --red: #C0392B;
-    --blue: #2980B9;
-    --card: #FDFAF5;
-    --border: #E0D8CC;
+    --cream: #040A18;
+    --ink: #E8F1FF;
+    --warm: #93C5FD;
+    --gold: #38BDF8;
+    --sage: #34D399;
+    --dust: #A9C4EC;
+    --red: #FB7185;
+    --blue: #38BDF8;
+    --card: #0B1A36;
+    --border: #1E3A66;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     background: var(--cream);
     color: var(--ink);
     min-height: 100vh;
@@ -56,7 +44,7 @@
   }
 
   .app-header h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 22px;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -97,7 +85,7 @@
     background: transparent;
     border-radius: 6px;
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 13px;
     font-weight: 500;
     color: #888;
@@ -125,7 +113,7 @@
   }
 
   .card-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 18px;
     font-weight: 600;
     color: var(--ink);
@@ -154,16 +142,12 @@
     padding: 10px 14px;
     border: 1.5px solid var(--border);
     border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     color: var(--ink);
-    background: white;
+    background: #0B1A36;
     transition: border-color 0.2s;
     appearance: none;
-  }
-  select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238B6F47' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important; background-position: right 12px center !important; padding-right: 34px !important; cursor: pointer;
   }
 
   select:focus, input:focus, textarea:focus {
@@ -184,9 +168,9 @@
     padding: 10px;
     border: 1.5px solid var(--border);
     border-radius: 8px;
-    background: white;
+    background: #0B1A36;
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     font-weight: 500;
     color: #888;
@@ -196,13 +180,13 @@
 
   .toggle-btn.active-yes {
     border-color: var(--sage);
-    background: #EAF2EE;
+    background: rgba(52,211,153,.14);
     color: var(--sage);
   }
 
   .toggle-btn.active-no {
     border-color: var(--red);
-    background: #FDECEA;
+    background: rgba(251,113,133,.14);
     color: var(--red);
   }
 
@@ -217,32 +201,16 @@
     padding: 8px 14px;
     border: 1.5px solid var(--border);
     border-radius: 20px;
-    background: white;
+    background: #0B1A36;
     cursor: pointer;
     font-size: 13px;
     color: #888;
     transition: all 0.2s;
   }
 
-  /* Grade de meses do relatorio */
-  .ano-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-  .ano-nav button{width:36px;height:32px;border:1.5px solid var(--border);border-radius:8px;background:white;color:var(--warm);font-size:16px;cursor:pointer;}
-  .ano-nav button:disabled{opacity:.3;cursor:default;}
-  .ano-nav span{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;}
-  .mes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
-  .mes-cel{position:relative;padding:9px 2px 8px;border:1.5px solid var(--border);border-radius:9px;background:white;text-align:center;font-size:13px;color:#777;cursor:pointer;font-family:'DM Sans',sans-serif;}
-  .mes-cel:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-  .mes-cel.ref{border:2px solid var(--gold);color:var(--ink);font-weight:600;}
-  .mes-cel.ref::after{content:'atual';display:block;font-size:9px;color:var(--warm);font-weight:600;margin-top:1px;}
-  .mes-cel.enviado{color:var(--sage);}
-  .mes-cel.enviado::before{content:'✓';position:absolute;top:2px;right:5px;font-size:10px;}
-  .mes-cel.active{background:var(--ink);border-color:var(--ink);color:var(--cream);}
-  .mes-cel.active::after{color:var(--gold);}
-  .mes-cel:disabled{opacity:.35;cursor:default;}
-
   .pill.active {
     border-color: var(--gold);
-    background: #FBF5E5;
+    background: rgba(56,189,248,.12);
     color: var(--warm);
     font-weight: 500;
   }
@@ -276,7 +244,7 @@
     color: var(--cream);
     border: none;
     border-radius: 10px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
@@ -285,7 +253,7 @@
     letter-spacing: 0.3px;
   }
 
-  .btn-submit:hover { background: #333; }
+  .btn-submit:hover { background: #CBD5E1; }
 
   /* SUCCESS MESSAGE */
   .success-msg {
@@ -300,12 +268,12 @@
   }
 
   .success-msg h3 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 22px;
     margin-bottom: 8px;
   }
 
-  .success-msg p { color: #777; font-size: 13px; }
+  .success-msg p { color: #9FB3CF; font-size: 13px; }
 
   .btn-new {
     margin-top: 20px;
@@ -313,7 +281,7 @@
     background: transparent;
     border: 1.5px solid var(--ink);
     border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 13px;
     cursor: pointer;
     transition: all 0.2s;
@@ -338,7 +306,7 @@
   }
 
   .stat-value {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 32px;
     font-weight: 600;
     color: var(--ink);
@@ -378,7 +346,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px 14px;
-    background: white;
+    background: #0B1A36;
     border: 1px solid var(--border);
     border-radius: 8px;
     margin-bottom: 6px;
@@ -412,9 +380,9 @@
     text-transform: uppercase;
   }
 
-  .cat-regular { background: #FBF5E5; color: var(--warm); }
-  .cat-auxiliar { background: #EAF2EE; color: var(--sage); }
-  .cat-publicador { background: #EEF3FB; color: var(--blue); }
+  .cat-regular { background: rgba(56,189,248,.12); color: var(--warm); }
+  .cat-auxiliar { background: rgba(52,211,153,.14); color: var(--sage); }
+  .cat-publicador { background: rgba(56,189,248,.12); color: var(--blue); }
 
   /* REPORT TABLE */
   .report-table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -429,7 +397,7 @@
     font-weight: 400;
   }
   .report-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
-  .report-table tr:hover td { background: #FAFAF7; }
+  .report-table tr:hover td { background: #0D1F3F; }
 
   .pill-sim { color: var(--sage); font-weight: 500; }
   .pill-nao { color: var(--red); font-weight: 500; }
@@ -451,7 +419,7 @@
   }
 
   .pin-box h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 22px;
     margin-bottom: 6px;
   }
@@ -492,7 +460,7 @@
     padding: 6px 14px;
     border: 1.5px solid var(--border);
     border-radius: 20px;
-    background: white;
+    background: #0B1A36;
     font-size: 12px;
     cursor: pointer;
     transition: all 0.2s;
@@ -507,13 +475,13 @@
   .legend {
     display: flex; gap: 14px; flex-wrap: wrap;
     margin-bottom: 14px;
-    font-size: 11px; color: #777;
+    font-size: 11px; color: #9FB3CF;
   }
 
   .legend-item { display: flex; align-items: center; gap: 5px; }
 
   .section-divider {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 16px;
     font-weight: 600;
     color: var(--ink);
@@ -539,7 +507,7 @@
     margin-top: 8px;
   }
   .s21-lock .lock-icon { font-size: 42px; margin-bottom: 12px; }
-  .s21-lock h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--ink); margin-bottom: 6px; }
+  .s21-lock h3 { font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; color: var(--ink); margin-bottom: 6px; }
   .s21-lock p { font-size: 12px; color: #888; margin-bottom: 18px; }
   .s21-pin-input {
     width: 140px;
@@ -562,13 +530,13 @@
     border-radius: 8px;
     font-size: 14px;
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
   .s21-pin-error { color: var(--red); font-size: 12px; margin-top: 8px; display: none; }
 
   /* S-21 CARD */
   .s21-card {
-    background: white;
+    background: #0B1A36;
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 20px;
@@ -606,7 +574,7 @@
     border: 1.5px solid var(--border);
     border-radius: 6px;
     font-size: 13px;
-    background: white;
+    background: #0B1A36;
   }
   .s21-check-group {
     display: flex;
@@ -647,7 +615,7 @@
     text-align: center;
     vertical-align: middle;
   }
-  .s21-table tr:nth-child(even) td { background: #FAFAF7; }
+  .s21-table tr:nth-child(even) td { background: #0D1F3F; }
   .s21-table input[type=number] {
     width: 50px;
     border: 1px solid var(--border);
@@ -685,7 +653,7 @@
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
   .s21-btn-save { background: var(--sage); color: white; }
   .s21-btn-print { background: var(--ink); color: white; }
@@ -712,7 +680,7 @@
     border: none;
     background: transparent;
     color: #888;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
@@ -759,12 +727,62 @@
     box-shadow: 0 8px 32px rgba(0,0,0,0.3);
   }
   .modal-box .modal-icon { font-size: 36px; margin-bottom: 10px; }
-  .modal-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; margin-bottom: 6px; }
+  .modal-box h3 { font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; margin-bottom: 6px; }
   .modal-box p { font-size: 13px; color: #888; margin-bottom: 20px; }
   .modal-btns { display: flex; gap: 10px; }
   .modal-btns button { flex: 1; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; }
   .modal-btn-cancel { background: var(--border); color: var(--ink); }
   .modal-btn-confirm { background: var(--red); color: white; }
+
+/* ===== VISUAL FUTURISTA (azul) ===== */
+:root{--cream:#040A18;--ink:#E8F1FF;--warm:#93C5FD;--gold:#38BDF8;--sage:#34D399;--dust:#A9C4EC;--red:#FB7185;--blue:#38BDF8;--card:#0B1A36;--border:#1E3A66;--gray:#0D1F3F;--fx-cyan:#38BDF8;--fx-glow:0 0 0 1px rgba(125,211,252,.9),0 8px 30px rgba(56,189,248,.5)}
+html,body{background-color:#040A18!important;color:#E8F1FF}
+body{font-family:Inter,system-ui,sans-serif!important;background-image:linear-gradient(rgba(56,189,248,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.06) 1px,transparent 1px)!important;background-size:30px 30px!important;background-attachment:fixed}
+h1,h2,h3,.card-title,.section-divider{font-family:'Space Grotesk',Inter,sans-serif!important}
+.header,.app-header,header.top{background:linear-gradient(180deg,rgba(18,60,140,.6),rgba(4,10,24,.2))!important;border-bottom:1px solid rgba(56,189,248,.25)!important;color:#E8F1FF!important}
+.header p{color:#A9C4EC!important}
+.month-badge{background:rgba(56,189,248,.16)!important;color:#BAE6FD!important;border:1px solid rgba(56,189,248,.55)}
+.card,.stat-card,.s21-card,.success-screen{background:rgba(11,26,54,.82)!important;border:1px solid rgba(56,189,248,.26)!important;box-shadow:0 0 0 1px rgba(2,6,16,.4),0 10px 30px rgba(0,0,0,.35)!important;backdrop-filter:blur(6px);border-radius:16px}
+.stat-value{font-family:'Space Grotesk',sans-serif!important;color:#E0F2FE!important}
+.stat-label,label,.form-row label{color:#93C5FD!important}
+input,select,textarea{background:#0A1834!important;color:#E8F1FF!important;border:1px solid #1E3A66!important;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#38BDF8!important;box-shadow:0 0 0 3px rgba(56,189,248,.25)!important}
+input::placeholder,textarea::placeholder{color:#6F8DB8}
+option{background:#0A1834;color:#E8F1FF}
+.pill,.toggle-btn,.tipo-btn,.semana-btn,.mode-btn,.admin-tab,.filter-btn{background:#0B1A36!important;color:#A9C4EC!important;border-color:#1E3A66!important}
+.pill.active,.tipo-btn.active,.semana-btn.active,.mode-btn.active,.admin-tab.active,.filter-btn.active{background:rgba(56,189,248,.18)!important;color:#E0F2FE!important;border-color:#38BDF8!important;box-shadow:0 0 16px rgba(56,189,248,.35)}
+.toggle-btn.active-yes{background:rgba(52,211,153,.16)!important;color:#A7F3D0!important;border-color:#34D399!important;box-shadow:0 0 16px rgba(52,211,153,.3)}
+.toggle-btn.active-no{background:rgba(251,113,133,.14)!important;color:#FECDD3!important;border-color:#FB7185!important;box-shadow:0 0 16px rgba(251,113,133,.25)}
+.mode-toggle,.admin-tabs{background:rgba(11,26,54,.85)!important;border:1px solid #1E3A66}
+/* botoes de envio em destaque */
+.btn-enviar,.btn-submit{background:#38BDF8!important;color:#03122B!important;border:none!important;min-height:62px;border-radius:18px!important;font:700 18px 'Space Grotesk',sans-serif!important;letter-spacing:.5px;text-transform:uppercase;box-shadow:var(--fx-glow)!important;transition:transform .15s,box-shadow .15s}
+.btn-enviar:hover,.btn-submit:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #BAE6FD,0 12px 40px rgba(56,189,248,.7)!important}
+.btn-enviar:active,.btn-submit:active{transform:translateY(1px)}
+.btn-novo{background:transparent!important;color:#7DD3FC!important;border:1px solid rgba(125,211,252,.55)!important}
+/* antigos fundos escuros viram botoes ciano */
+[style*="background:var(--ink)"],[style*="background: var(--ink)"],[style*="background:#E8F1FF"],[style*="background: rgb(232, 241, 255)"]{background:#38BDF8!important;color:#03122B!important}
+[style*="background:var(--ink)"] *,[style*="background: var(--ink)"] *{color:inherit}
+[style*="background:var(--sage)"],[style*="background: var(--sage)"]{color:#03221A!important}
+[style*="background:var(--red)"],[style*="background: var(--red)"]{color:#2A0510!important}
+[style*="background:var(--blue)"],[style*="background: var(--blue)"],[style*="background:var(--gold)"],[style*="background: var(--gold)"],[style*="background:var(--warm)"],[style*="background: var(--warm)"]{color:#03122B!important}
+[style*="background:#25D366"],[style*="background: #25D366"]{color:#04210F!important}
+table{color:#E8F1FF}
+th{background:#0F2A55!important;color:#BAE6FD!important;border-color:#1E3A66!important}
+td{border-color:#1E3A66!important}
+.s21-table td,.s21-table th{border-color:#1E3A66!important}
+.s21-total-row td,.total-row td{background:rgba(56,189,248,.14)!important;color:#E0F2FE!important}
+.member-name.pending-open{color:#CBD5E1!important}
+.status-dot.black{background:#94A3B8!important}
+.section-divider{color:#BAE6FD!important;border-color:rgba(56,189,248,.3)!important}
+a{color:#7DD3FC}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1E3A66;border-radius:8px}::-webkit-scrollbar-track{background:#06101F}
+
+.s21-btn-print,.s21-pin-btn,.pin-btn,.btn-new:hover,.filter-chip.active{background:#38BDF8!important;color:#03122B!important;border-color:#38BDF8!important}
+.filter-chip{background:#0B1A36;color:#A9C4EC;border:1px solid #1E3A66}
+[style*="background:var(--ink)"] [style*="color:#888"],[style*="background:var(--ink)"] [style*="color:#999"]{color:#0B3A5C!important}
+th[style*="var(--gold)"],th[style*="background:var(--blue)"]{background:rgba(56,189,248,.22)!important;color:#E0F2FE!important}
+.category-tag:empty{display:none}
+@media print{html,body{background:#fff!important;background-image:none!important;color:#000!important}*{box-shadow:none!important;text-shadow:none!important}.card,.stat-card,.s21-card{background:#fff!important;border-color:#999!important}th{background:#1A3A5C!important;color:#fff!important}td,div,span,p,h1,h2,h3,label{color:#000!important}}
 </style>
 <!-- ===== NUVEM (Firebase Realtime Database) ===== -->
 <script src="config.js"></script>
@@ -780,7 +798,7 @@
   var DONO = (typeof window.CONFIG_DONO_UID === 'string' && window.CONFIG_DONO_UID.indexOf('COLE') < 0)
     ? window.CONFIG_DONO_UID : null;
   // Chaves do aparelho que sao compartilhadas na nuvem.
-  // O PIN do Admin fica na nuvem so como codigo embaralhado (acesso/pin), igual para todos os aparelhos.
+  // S-21 (dados pessoais) e PIN NAO entram aqui: ficam so no aparelho.
   var K = {
     membros: 'membros_grupos', relatorios: 'relatorios_servico', s3: 's3_dados',
     s88: 's88_dados', cong: 's3_congregacao', link: 'link_publicador', s21: 's21_dados'
@@ -796,7 +814,8 @@
   function caminhosDoPapel() {
     if (!adminNuvem) return ['membros', 's3', 'config'];
     var c = ['membros', 'relatorios', 's3', 's88', 'config', 's21', 'inativos', 'contatos', 'remocoes', 'visitas61'];
-    c.push(ehDono() ? 'acesso' : 'acesso/chave'); // ajudantes so leem a chave (embaralhada)
+    if (ehDono()) c.push('acesso');
+    else c.push('acesso/chave', 'acesso/pin');     // ajudantes so leem a chave e o PIN (embaralhados)
     return c;
   }
 
@@ -805,12 +824,6 @@
   var cache = { membros: null, relatorios: {}, s3: {}, s88: null, cong: null, link: null, acesso: {}, s21: {}, listas: { inativos: {}, contatos: {}, remocoes: {}, visitas61: {} } };
   var recebido = {};
   var db = null;
-  // Guarda neste aparelho o PIN embaralhado que veio da nuvem
-  // (assim o PIN novo vale aqui mesmo antes de fazer login de novo)
-  function guardarPinLocal() {
-    var h = cache.acesso && cache.acesso.pin;
-    if (typeof h === 'string' && h) origSet.call(localStorage, 'admin_pin_hash', h);
-  }
 
   var N = window.NUVEM = {
     pronto: false, online: false, ouvintes: [], adminNuvem: false,
@@ -838,11 +851,11 @@
       if (slot) {
         if (el.parentNode !== slot) slot.appendChild(el);
         el.style.cssText = 'display:inline-block;padding:6px 13px;border-radius:16px;' +
-          'font:600 12px DM Sans,Arial,sans-serif;color:#fff;white-space:nowrap';
+          'font:600 12px Inter,Arial,sans-serif;color:#fff;white-space:nowrap';
       } else {
         if (el.parentNode !== document.body) document.body.appendChild(el);
         el.style.cssText = 'position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));' +
-          'z-index:9999;padding:6px 13px;border-radius:16px;font:600 12px DM Sans,Arial,sans-serif;' +
+          'z-index:9999;padding:6px 13px;border-radius:16px;font:600 12px Inter,Arial,sans-serif;' +
           'color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none';
       }
       el.textContent = '\u25CF ' + texto;
@@ -908,7 +921,7 @@
   }
 
   // ---- Aparelho -> nuvem (so envia o que mudou) ----
-  function erro(e) { console.warn('Nuvem:', e); status('Erro ao salvar na nuvem', '#C0392B'); }
+  function erro(e) { console.warn('Nuvem:', e); status('Erro ao salvar na nuvem', '#FB7185'); }
 
   function enviarRelatorios(valor, permitirApagar) {
     var arr; try { arr = JSON.parse(valor) || []; } catch (e) { return; }
@@ -1003,7 +1016,7 @@
   }
 
   function pintarOnline() {
-    status(!adminNuvem ? 'Online' : (ehDono() ? 'Online - Responsável' : 'Online - Ajudante'), '#5C7A6B');
+    status(!adminNuvem ? 'Online' : (ehDono() ? 'Online - Responsável' : 'Online - Ajudante'), '#34D399');
   }
 
   function iniciar() {
@@ -1019,7 +1032,7 @@
     if (N.pronto) return;
     console.warn('Nuvem indisponível:', motivo);
     N.pronto = true; N.online = false; db = null;
-    status(motivo === 'permissao' ? 'Banco sem permissão: confira as regras' : 'Offline: dados só neste aparelho', '#C0392B');
+    status(motivo === 'permissao' ? 'Banco sem permissão: confira as regras' : 'Offline: dados só neste aparelho', '#FB7185');
     avisar(true);
   }
 
@@ -1040,8 +1053,9 @@
         cache.cong = (v && typeof v.congregacao === 'string') ? v.congregacao : null;
         cache.link = (v && typeof v.link === 'string') ? v.link : null;
       }
-      else if (c === 'acesso') { cache.acesso = (v && typeof v === 'object') ? v : {}; guardarPinLocal(); }
+      else if (c === 'acesso') cache.acesso = (v && typeof v === 'object') ? v : {};
       else if (c === 'acesso/chave') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.chave = v; else delete cache.acesso.chave; }
+      else if (c === 'acesso/pin') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.pin = v; else delete cache.acesso.pin; }
       else if (c === 's21') cache.s21 = (v && typeof v === 'object') ? v : {};
       else if (LISTAS[c]) cache.listas[c] = (v && typeof v === 'object') ? v : {};
       recebido[c] = true;
@@ -1057,27 +1071,15 @@
       }
     }, function (e) {
       var perm = e && /permission/i.test(String(e.message || e.code));
+      if (c === 'acesso/pin') { recebido[c] = true; if (!N.pronto && prontoPapel()) iniciar(); return; }
       if (!N.pronto) semNuvem(perm ? 'permissao' : e);
-      else if (perm && adminNuvem && !ehDono()) status('Conta não autorizada: peça ao responsável', '#C0392B');
-      else status(perm ? 'Sem permissão para ler ' + ({relatorios:'relatórios', s88:'S-88', membros:'grupos', s3:'S-3', config:'configurações', s21:'S-21', 'acesso/chave':'a chave', inativos:'inativos', contatos:'contatos', remocoes:'resgatar', visitas61:'S-61'}[c] || c) : 'Erro de conexão', '#C0392B');
+      else if (perm && adminNuvem && !ehDono()) status('Conta não autorizada: peça ao responsável', '#FB7185');
+      else status(perm ? 'Sem permissão para ler ' + ({relatorios:'relatórios', s88:'S-88', membros:'grupos', s3:'S-3', config:'configurações', s21:'S-21', 'acesso/chave':'a chave', inativos:'inativos', contatos:'contatos', remocoes:'remoções', visitas61:'S-61'}[c] || c) : 'Erro de conexão', '#FB7185');
     });
   }
 
   function conectar() {
     caminhosDoPapel().forEach(assinar);
-    assinarPinAjudante();
-  }
-  // Ajudantes leem so o PIN embaralhado, separado do resto
-  // (se a regra do Firebase ainda nao permitir, nada quebra: fica o PIN do aparelho)
-  var pinAssinado = false;
-  function assinarPinAjudante() {
-    if (pinAssinado || !db || !adminNuvem || ehDono()) return;
-    pinAssinado = true;
-    db.ref('acesso/pin').on('value', function (snap) {
-      var v = snap.val();
-      cache.acesso = cache.acesso || {};
-      if (typeof v === 'string') { cache.acesso.pin = v; guardarPinLocal(); }
-    }, function () {});
   }
 
   // ---- Login do administrador (e-mail e senha do Firebase) ----
@@ -1088,19 +1090,19 @@
     var bg = document.createElement('div');
     bg.id = 'nuvemLogin';
     bg.style.cssText = 'position:fixed;inset:0;background:rgba(26,23,20,.7);z-index:2147483000;display:flex;' +
-      'align-items:center;justify-content:center;padding:20px;font-family:DM Sans,Arial,sans-serif';
-    var est = 'width:100%;padding:11px 12px;border:1.5px solid #E0D8CC;border-radius:8px;font-size:15px;margin-top:4px;box-sizing:border-box';
-    bg.innerHTML = '<div style="background:#FDFAF5;border-radius:14px;padding:24px;width:100%;max-width:330px;box-shadow:0 8px 32px rgba(0,0,0,.3)">' +
-      '<div style="font-size:18px;font-weight:600;margin-bottom:4px;color:#1A1714">' + (opc.titulo || 'Login do administrador') + '</div>' +
+      'align-items:center;justify-content:center;padding:20px;font-family:Inter,Arial,sans-serif';
+    var est = 'width:100%;padding:11px 12px;border:1.5px solid #1E3A66;border-radius:8px;font-size:15px;margin-top:4px;box-sizing:border-box';
+    bg.innerHTML = '<div style="background:#0B1A36;border-radius:14px;padding:24px;width:100%;max-width:330px;box-shadow:0 8px 32px rgba(0,0,0,.3)">' +
+      '<div style="font-size:18px;font-weight:600;margin-bottom:4px;color:#E8F1FF">' + (opc.titulo || 'Login do administrador') + '</div>' +
       '<div style="font-size:12px;color:#888;margin-bottom:16px">' + (opc.texto || 'Necessário uma vez neste aparelho para ver os relatórios da congregação.') + '</div>' +
-      '<label style="font-size:11px;font-weight:600;color:#8B5E3C;text-transform:uppercase;letter-spacing:1px">E-mail</label>' +
+      '<label style="font-size:11px;font-weight:600;color:#93C5FD;text-transform:uppercase;letter-spacing:1px">E-mail</label>' +
       '<input id="nuvemEmail" type="email" autocomplete="username" style="' + est + '">' +
-      '<label style="display:block;margin-top:12px;font-size:11px;font-weight:600;color:#8B5E3C;text-transform:uppercase;letter-spacing:1px">Senha</label>' +
+      '<label style="display:block;margin-top:12px;font-size:11px;font-weight:600;color:#93C5FD;text-transform:uppercase;letter-spacing:1px">Senha</label>' +
       '<input id="nuvemSenha" type="password" autocomplete="current-password" style="' + est + '">' +
-      '<div id="nuvemErro" style="color:#C0392B;font-size:12px;margin-top:8px;display:none"></div>' +
+      '<div id="nuvemErro" style="color:#FB7185;font-size:12px;margin-top:8px;display:none"></div>' +
       '<div style="display:flex;gap:8px;margin-top:16px">' +
-      '<button id="nuvemCancelar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#E0D8CC;font-size:14px;cursor:pointer">Agora não</button>' +
-      '<button id="nuvemEntrar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#1A1714;color:#F5F0E8;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>' +
+      '<button id="nuvemCancelar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#1E3A66;font-size:14px;cursor:pointer">Agora não</button>' +
+      '<button id="nuvemEntrar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#E8F1FF;color:#040A18;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>' +
       '</div></div>';
     document.body.appendChild(bg);
     var em = document.getElementById('nuvemEmail'), se = document.getElementById('nuvemSenha'),
@@ -1146,7 +1148,6 @@
       var partes = caminho.split('/'), o = cache.acesso = cache.acesso || {};
       for (var i = 0; i < partes.length - 1; i++) o = o[partes[i]] = o[partes[i]] || {};
       if (valor === null) delete o[partes[partes.length - 1]]; else o[partes[partes.length - 1]] = valor;
-      guardarPinLocal();
       avisar(false);
     });
   };
@@ -1161,11 +1162,11 @@
     if (auth) auth.signOut().then(function () { location.reload(); });
   };
 
-  status('Conectando...', '#8B5E3C');
+  status('Conectando...', '#93C5FD');
   try {
     if (!CFG_OK) {
       N.pronto = true; N.online = false;
-      status('Sistema não configurado (config.js)', '#C0392B');
+      status('Sistema não configurado (config.js)', '#FB7185');
       avisar(true);
       return;
     }
@@ -1192,24 +1193,15 @@
 })();
 </script>
 <!-- ===== FIM NUVEM ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <!-- ADMIN PIN OVERLAY -->
-<!-- TELA FECHADA: area dos Anciaos fechada, login continua -->
-<div id="telaFechada" style="display:none;position:fixed;inset:0;z-index:150;background:var(--cream);align-items:center;justify-content:center;padding:24px;text-align:center;font-family:'DM Sans',sans-serif">
-  <div style="max-width:340px">
-    <img src="icone-ancioes-192.png" alt="" width="96" height="96" style="border-radius:22px;box-shadow:0 2px 10px rgba(0,0,0,.12)">
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin:18px 0 6px;color:var(--ink)">Área dos Anciãos fechada</h2>
-    <p style="font-size:14px;color:#666;line-height:1.5;margin:0 0 22px">Você continua conectado. Para abrir de novo, basta o PIN.<br>Para fechar o app, use o gesto do celular.</p>
-    <button onclick="switchMode('admin')" style="padding:13px 28px;background:#1565C0;color:#FFFFFF;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer">🔐 Entrar com PIN</button>
-  </div>
-</div>
-
 <div class="pin-overlay" id="pinOverlay">
   <div class="pin-box">
     <div style="font-size:32px;margin-bottom:8px">🔐</div>
-    <h2>Acesso dos Anciãos</h2>
+    <h2>Acesso Admin</h2>
     <p>Digite o PIN para acessar o painel</p>
     <input class="pin-input" type="password" id="pinInput" maxlength="5" placeholder="•••••" oninput="checkPin()">
     <button class="pin-btn" onclick="checkPin()">Entrar</button>
@@ -1245,11 +1237,10 @@
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <div class="mode-toggle">
   <button class="mode-btn active" onclick="switchMode('user')">Publicador</button>
-  <button class="mode-btn" onclick="switchMode('admin')">Anciãos</button>
+  <button class="mode-btn" onclick="switchMode('admin')">Admin</button>
 </div>
-<button id="btnFecharTopo" onclick="fecharAncioes()" title="Fecha a área dos Anciãos sem sair da conta. Para voltar, só o PIN." style="display:none;margin-top:20px;padding:8px 14px;background:#1565C0;color:#FFFFFF;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer">🔒 Fechar</button>
-<button id="btnTrocarPinTopo" onclick="trocarPin()" style="display:none;margin-top:20px;padding:8px 14px;background:var(--warm);color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer">🔑 Trocar PIN</button>
-<button id="btnLoginNuvem" onclick="if(window.NUVEM){ NUVEM.adminNuvem ? (confirm('Sair da conta de administrador neste aparelho?') && NUVEM.sair()) : NUVEM.pedirLogin(atualizarBotoesAdmin); }" style="display:none;margin-top:20px;padding:8px 14px;background:#888;color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer"></button>
+<button id="btnTrocarPinTopo" onclick="trocarPin()" style="display:none;margin-top:20px;padding:8px 14px;background:var(--warm);color:white;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;cursor:pointer">🔑 Trocar PIN</button>
+<button id="btnLoginNuvem" onclick="if(window.NUVEM){ NUVEM.adminNuvem ? (confirm('Sair da conta de administrador neste aparelho?') && NUVEM.sair()) : NUVEM.pedirLogin(atualizarBotoesAdmin); }" style="display:none;margin-top:20px;padding:8px 14px;background:#888;color:white;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;cursor:pointer"></button>
 <div id="nuvemStatusSlot" style="margin-top:20px"></div>
 </div>
 
@@ -1276,7 +1267,7 @@
     <!-- NOME -->
     <div class="form-row">
       <label>Nome</label>
-      <select id="nomeSelect" onchange="montarMesesUser()">
+      <select id="nomeSelect">
         <option value="">-- Selecione primeiro o grupo --</option>
       </select>
     </div>
@@ -1346,9 +1337,8 @@
   <div class="admin-tabs">
     <button class="admin-tab active" onclick="switchAdminTab('resumo')">📊 Resumo</button>
     <button class="admin-tab" onclick="switchAdminTab('historico')">📅 Histórico</button>
-    <button class="admin-tab" onclick="switchAdminTab('compilacao')">🧾 Compilação</button>
     <button class="admin-tab" onclick="switchAdminTab('publicadores')">👥 Publicadores</button>
-    <button class="admin-tab" onclick="switchAdminTab('administracao')">⚙️ Anciãos</button>
+    <button class="admin-tab" onclick="switchAdminTab('administracao')">⚙️ Administração</button>
     <button class="admin-tab" onclick="switchAdminTab('s21')">📋 S-21</button>
     <button class="admin-tab" onclick="switchAdminTab('s21reg')">🟤 P. Regular</button>
     <button class="admin-tab" onclick="switchAdminTab('s21aux')">🟢 P. Auxiliar</button>
@@ -1482,19 +1472,6 @@
 
   </div><!-- end tab-resumo -->
 
-  <!-- TAB: COMPILACAO -->
-  <div class="admin-tab-screen" id="tab-compilacao">
-    <div style="padding-top:16px"></div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
-      <button type="button" onclick="compMudarMes(-1)" aria-label="Mês anterior" style="width:40px;height:40px;border:1.5px solid var(--border);border-radius:8px;background:white;font-size:18px;cursor:pointer">‹</button>
-      <div id="compMesLabel" style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;min-width:200px;text-align:center"></div>
-      <button type="button" onclick="compMudarMes(1)" aria-label="Próximo mês" style="width:40px;height:40px;border:1.5px solid var(--border);border-radius:8px;background:white;font-size:18px;cursor:pointer">›</button>
-      <button type="button" id="compBtnCorrigir" onclick="compCorrigir=!compCorrigir;renderCompilacao()" style="margin-left:auto;padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;background:white;font-size:13px;cursor:pointer">✏️ Corrigir categorias</button>
-    </div>
-    <div style="font-size:12px;color:#888;margin-bottom:14px">Na ordem em que os relatórios chegaram: o mais antigo fica em cima e cada novo envio entra embaixo. Publicadores separados por grupo; pioneiros regulares e auxiliares em listas próprias.</div>
-    <div id="compConteudo"></div>
-  </div>
-
   <!-- TAB: HISTORICO -->
   <div class="admin-tab-screen" id="tab-historico">
   <div style="padding-top:16px"></div>
@@ -1528,8 +1505,8 @@
     <div class="legend-item"><div class="status-dot blue"></div> Pendente (até dia 10 do mês seguinte)</div>
     <div class="legend-item"><div class="status-dot red"></div> Atrasado (após dia 10)</div>
   </div>
-  <div class="filter-bar" id="filtroGrupos"></div>
-  <div id="memberList"></div>
+  <div class="filter-bar" id="filtroGrupos2"></div>
+  <div id="memberList2"></div>
   </div><!-- end tab-publicadores -->
 
   <!-- TAB: ADMINISTRACAO -->
@@ -1539,7 +1516,7 @@
   <!-- BACKUP -->
   <div class="section-divider">💾 Backup e Restauração de Dados</div>
   <div class="card" style="padding:16px;margin-bottom:16px">
-    <div style="font-size:13px;color:#555;margin-bottom:12px">
+    <div style="font-size:13px;color:#B6C6DE;margin-bottom:12px">
       Exporte um backup completo antes de qualquer atualização. Os dados incluem publicadores, grupos, relatórios, cartões S-21, S-3 e S-88.
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1558,7 +1535,7 @@
   <!-- COMPARTILHAR -->
   <div class="section-divider">🔗 Compartilhar com Publicadores</div>
   <div class="card" style="padding:16px;margin-bottom:16px">
-    <div style="font-size:13px;color:#555;margin-bottom:14px">
+    <div style="font-size:13px;color:#B6C6DE;margin-bottom:14px">
       Gere um arquivo para enviar aos publicadores. Eles só verão a tela de envio de relatório, sem acesso ao painel Admin.
     </div>
 
@@ -1566,25 +1543,25 @@
     <div style="margin-bottom:16px">
       <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--warm);margin-bottom:10px">Links para enviar aos publicadores e indicadores</div>
 
-      <div style="background:#EAF2EE;border:1px solid var(--sage);border-radius:10px;padding:12px 14px;margin-bottom:10px">
+      <div style="background:rgba(52,211,153,.14);border:1px solid var(--sage);border-radius:10px;padding:12px 14px;margin-bottom:10px">
         <div style="font-size:12px;font-weight:600;color:var(--sage);margin-bottom:6px">📋 Formulário dos Publicadores</div>
-        <div style="font-size:12px;color:#555;margin-bottom:8px">Envie este link aos publicadores. Eles abrem no celular e enviam o relatório. Não é o link da área dos Anciãos.</div>
-        <input id="linkFormPub" readonly onclick="this.select()" style="width:100%;box-sizing:border-box;padding:8px 10px;font-size:12px;border:1.5px solid var(--sage);border-radius:7px;background:white;color:#333;margin-bottom:8px">
+        <div style="font-size:12px;color:#B6C6DE;margin-bottom:8px">Envie este link aos publicadores. Eles abrem no celular e enviam o relatório. Não é o link do Admin.</div>
+        <input id="linkFormPub" readonly onclick="this.select()" style="width:100%;box-sizing:border-box;padding:8px 10px;font-size:12px;border:1.5px solid var(--sage);border-radius:7px;background:#0B1A36;color:#CBD5E1;margin-bottom:8px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button onclick="compartilharFormWA('pub')" style="padding:8px 14px;background:#25D366;color:white;border:none;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer">📱 Enviar no WhatsApp</button>
           <button onclick="copiarLinkForm('Pub')" style="padding:8px 14px;background:var(--sage);color:white;border:none;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer">📋 Copiar link</button>
-          <button onclick="abrirLinkForm('Pub')" style="padding:8px 14px;background:white;color:var(--sage);border:1.5px solid var(--sage);border-radius:8px;font-size:12px;font-weight:500;cursor:pointer">🔗 Abrir</button>
+          <button onclick="abrirLinkForm('Pub')" style="padding:8px 14px;background:#0B1A36;color:var(--sage);border:1.5px solid var(--sage);border-radius:8px;font-size:12px;font-weight:500;cursor:pointer">🔗 Abrir</button>
         </div>
       </div>
 
-      <div style="background:#EEF3FB;border:1px solid var(--blue);border-radius:10px;padding:12px 14px;margin-bottom:10px">
+      <div style="background:rgba(56,189,248,.12);border:1px solid var(--blue);border-radius:10px;padding:12px 14px;margin-bottom:10px">
         <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:6px">🏛️ Formulário dos Indicadores</div>
-        <div style="font-size:12px;color:#555;margin-bottom:8px">Envie este link ao indicador, para registrar a assistência após cada reunião.</div>
-        <input id="linkFormInd" readonly onclick="this.select()" style="width:100%;box-sizing:border-box;padding:8px 10px;font-size:12px;border:1.5px solid var(--blue);border-radius:7px;background:white;color:#333;margin-bottom:8px">
+        <div style="font-size:12px;color:#B6C6DE;margin-bottom:8px">Envie este link ao indicador, para registrar a assistência após cada reunião.</div>
+        <input id="linkFormInd" readonly onclick="this.select()" style="width:100%;box-sizing:border-box;padding:8px 10px;font-size:12px;border:1.5px solid var(--blue);border-radius:7px;background:#0B1A36;color:#CBD5E1;margin-bottom:8px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button onclick="compartilharFormWA('ind')" style="padding:8px 14px;background:#25D366;color:white;border:none;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer">📱 Enviar no WhatsApp</button>
           <button onclick="copiarLinkForm('Ind')" style="padding:8px 14px;background:var(--blue);color:white;border:none;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer">📋 Copiar link</button>
-          <button onclick="abrirLinkForm('Ind')" style="padding:8px 14px;background:white;color:var(--blue);border:1.5px solid var(--blue);border-radius:8px;font-size:12px;font-weight:500;cursor:pointer">🔗 Abrir</button>
+          <button onclick="abrirLinkForm('Ind')" style="padding:8px 14px;background:#0B1A36;color:var(--blue);border:1.5px solid var(--blue);border-radius:8px;font-size:12px;font-weight:500;cursor:pointer">🔗 Abrir</button>
         </div>
       </div>
 
@@ -1618,7 +1595,7 @@
 
   <!-- GERENCIAR GRUPOS -->
   <div class="section-divider">⚙️ Gerenciar Grupos e Publicadores</div>
-  <div style="background:#FBF5E5;border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+  <div style="background:rgba(56,189,248,.12);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
     <div>
       <div style="font-size:13px;font-weight:500;color:var(--warm)">⚠️ Primeira vez usando?</div>
       <div style="font-size:12px;color:#888;margin-top:2px">Clique em Limpar Dados para remover os nomes de exemplo e adicionar os seus.</div>
@@ -1639,14 +1616,14 @@
   <div id="s21Conteudo">
     <div class="section-divider">📋 Cartões S-21 — Registro Individual</div>
     <div style="margin-bottom:14px">
-      <div style="font-size:13px;color:#666;margin-bottom:10px">Selecione um publicador para ver ou editar o cartão S-21:</div>
+      <div style="font-size:13px;color:#9FB3CF;margin-bottom:10px">Selecione um publicador para ver ou editar o cartão S-21:</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <select id="s21GrupoSelect" onchange="carregarPublicadoresS21()"
-          style="padding:8px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:white;flex:1">
+          style="padding:8px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36;flex:1">
           <option value="">— Selecione o grupo —</option>
         </select>
         <select id="s21PublicadorSelect" onchange="abrirS21()"
-          style="padding:8px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:white;flex:1">
+          style="padding:8px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36;flex:1">
           <option value="">— Selecione o publicador —</option>
         </select>
       </div>
@@ -1701,7 +1678,7 @@
         <div>
           <label style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--warm);font-weight:600;display:block;margin-bottom:4px">Mês</label>
           <select id="s3MesSelect" onchange="renderS3Tabela()"
-            style="padding:8px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:white">
+            style="padding:8px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36">
           </select>
         </div>
         <div style="align-self:flex-end">
@@ -1716,28 +1693,20 @@
       <!-- Formulario Indicador -->
       <div class="section-divider" style="margin-top:20px">📥 Envio do Indicador</div>
       <div class="card" style="padding:16px">
-        <div style="font-size:13px;color:#666;margin-bottom:14px">
+        <div style="font-size:13px;color:#9FB3CF;margin-bottom:14px">
           O indicador preenche este formulário ao final de cada reunião:
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
           <div class="form-row">
             <label>Tipo de Reunião</label>
-            <select id="s3TipoReuniao" style="width:100%;padding:9px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:white">
+            <select id="s3TipoReuniao" style="width:100%;padding:9px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36">
               <option value="semana">Reunião do Meio da Semana</option>
               <option value="fds">Reunião do Fim de Semana</option>
             </select>
           </div>
           <div class="form-row">
             <label>Semana</label>
-            <div id="s3SemanaBtns" style="display:flex;gap:6px">
-              <button type="button" data-sem="1" onclick="escolherSemanaS3(1)">1ª</button>
-              <button type="button" data-sem="2" onclick="escolherSemanaS3(2)">2ª</button>
-              <button type="button" data-sem="3" onclick="escolherSemanaS3(3)">3ª</button>
-              <button type="button" data-sem="4" onclick="escolherSemanaS3(4)">4ª</button>
-              <button type="button" data-sem="5" onclick="escolherSemanaS3(5)">5ª</button>
-            </div>
-            <div style="font-size:11px;color:#999;margin-top:4px">Escolhida pela data. Toque para mudar.</div>
-            <select id="s3SemanaNum" style="display:none">
+            <select id="s3SemanaNum" style="width:100%;padding:9px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36">
               <option value="1">1ª Semana</option>
               <option value="2">2ª Semana</option>
               <option value="3">3ª Semana</option>
@@ -1752,23 +1721,11 @@
           </div>
           <div class="form-row">
             <label>Data da Reunião</label>
-            <input type="date" id="s3DataReuniao" onchange="aoMudarDataS3()"
+            <input type="date" id="s3DataReuniao"
               style="width:100%;padding:9px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px">
           </div>
-          <div class="form-row" style="grid-column:1 / -1">
-            <label>Ocasião especial (opcional)</label>
-            <select id="s3Ocasiao" style="width:100%;padding:9px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background-color:white">
-              <option value="">Reunião normal</option>
-              <option>Visita do superintendente</option>
-              <option>Discurso especial</option>
-              <option>Reunião especial</option>
-              <option>Celebração</option>
-              <option>Assembleia</option>
-              <option>Congresso</option>
-            </select>
-          </div>
         </div>
-        <button onclick="enviarS3()" style="width:100%;padding:12px;background:var(--ink);color:var(--cream);border:none;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif">
+        <button onclick="enviarS3()" style="width:100%;padding:12px;background:var(--ink);color:var(--cream);border:none;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif">
           Registrar Assistência
         </button>
         <div id="s3EnvioMsg" style="display:none;margin-top:10px;text-align:center;color:var(--sage);font-size:13px;font-weight:500"></div>
@@ -1779,7 +1736,7 @@
 
   <!-- TAB: S-88 -->
   <!-- TAB: S-61 -->
-  <div class="admin-tab-screen" id="tab-s61">
+  <div class="admin-tab-screen" id="tab-s61" style="display:none!important">
     <div style="padding-top:16px"></div>
     <div id="s61Conteudo"></div>
   </div><!-- end tab-s61 -->
@@ -1798,8 +1755,9 @@
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px">
       <div>
         <label style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--warm);font-weight:600;display:block;margin-bottom:4px">Ano de Serviço</label>
-        <select id="s88AnoSelect" onchange="renderS88()" style="display:none"></select>
-        <div id="s88AnoBotoes" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+        <select id="s88AnoSelect" onchange="renderS88()"
+          style="padding:8px 12px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36">
+        </select>
       </div>
       <div>
         <label style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--warm);font-weight:600;display:block;margin-bottom:4px">Congregação</label>
@@ -1825,20 +1783,33 @@ const MEMBROS_DEFAULT = {};
 function getAdminPin() {
   try { return localStorage.getItem('admin_pin') || '12345'; } catch(e) { return '12345'; }
 }
-const ADMIN_PIN = "12345"; // valor padrao (use conferirPin() para comparar)
+const ADMIN_PIN = "12345"; // valor padrao (use getAdminPin() para comparar)
 
-// PIN unico: se o responsavel ja definiu o PIN na nuvem, vale ele em todos os aparelhos.
-// Senao, vale o PIN antigo deste aparelho (ou 12345).
-function temPinNuvem() {
-  try { return !!localStorage.getItem('admin_pin_hash') && !!(window.NUVEM && NUVEM.hash); } catch(e) { return false; }
+// ===== PIN UNICO (o mesmo em todos os aparelhos, guardado embaralhado na nuvem) =====
+function nuvemAtiva() { return !!(window.NUVEM && NUVEM.online && NUVEM.adminNuvem); }
+function pinHashConhecido() {
+  if (nuvemAtiva() && NUVEM.acesso().pin) return NUVEM.acesso().pin;
+  return localStorage.getItem('admin_pin_hash') || null;
 }
-function conferirPin(val) {
-  val = String(val || '');
-  if (temPinNuvem()) {
-    var salvo = localStorage.getItem('admin_pin_hash');
-    return NUVEM.hash('pin:' + val).then(function(h){ return h === salvo; }).catch(function(){ return false; });
-  }
-  return Promise.resolve(val === getAdminPin());
+// Confere o PIN digitado (devolve uma Promise com true/false)
+function conferirPin(valor) {
+  var h = pinHashConhecido();
+  if (h && window.NUVEM && NUVEM.hash) return NUVEM.hash('pin:' + valor).then(function(x){ return x === h; });
+  return Promise.resolve(valor === getAdminPin());
+}
+// Grava um novo PIN para todos os aparelhos (so o responsavel)
+function salvarPinUnico(novo) {
+  return NUVEM.hash('pin:' + novo).then(function(h) {
+    return NUVEM.gravarAcesso('pin', h).then(function(){ localStorage.setItem('admin_pin_hash', h); localStorage.setItem('admin_pin', novo); });
+  });
+}
+// Mantem a copia local e, na primeira vez, sobe o PIN que o responsavel ja tinha trocado
+function sincronizarPinUnico() {
+  if (!nuvemAtiva()) return;
+  var h = NUVEM.acesso().pin;
+  if (h) { localStorage.setItem('admin_pin_hash', h); return; }
+  var local = localStorage.getItem('admin_pin');
+  if (NUVEM.ehDono() && local && /^[0-9]{5}$/.test(local)) salvarPinUnico(local);
 }
 
 // Abre link sem ser bloqueado pelo navegador
@@ -1879,9 +1850,9 @@ function salvarMembros() {
 // ============= LISTAS: INATIVOS, REMOCOES, CONTATOS DE EMERGENCIA =============
 var LISTA_KEYS = { inativos: 'lista_inativos', remocoes: 'lista_remocoes', contatos: 'lista_contatos', visitas61: 'lista_visitas61' };
 var listaAtual = 'inativos', listaTimer = null, listaPendente = null;
-var EST_IN = 'padding:8px 10px;font-size:13px;border:1.5px solid var(--border);border-radius:7px;background:white;box-sizing:border-box;width:100%;font-family:inherit';
+var EST_IN = 'padding:8px 10px;font-size:13px;border:1.5px solid var(--border);border-radius:7px;background:#0B1A36;box-sizing:border-box;width:100%;font-family:inherit';
 var BTN_ESC = 'padding:8px 14px;background:var(--ink);color:var(--cream);border:none;border-radius:7px;font-size:13px;cursor:pointer;white-space:nowrap';
-var BTN_DEL = 'padding:6px 12px;background:#FDECEA;color:var(--red);border:1px solid var(--red);border-radius:7px;font-size:12px;cursor:pointer';
+var BTN_DEL = 'padding:6px 12px;background:rgba(251,113,133,.14);color:var(--red);border:1px solid var(--red);border-radius:7px;font-size:12px;cursor:pointer';
 
 function lerLista(t) { try { return JSON.parse(localStorage.getItem(LISTA_KEYS[t]) || '[]') || []; } catch (e) { return []; } }
 function gravarLista(t, arr) { localStorage.setItem(LISTA_KEYS[t], JSON.stringify(arr)); }
@@ -1933,67 +1904,48 @@ function renderListas() {
   var nav = document.getElementById('listaAbas'), box = document.getElementById('listaConteudo');
   if (!nav || !box) return;
   if (listaAtual === 'remocoes' && !podeVerRemocoes()) listaAtual = 'inativos';
-  var abas = [['inativos', '🗂️ S-21 Inativos'], ['mudados', '🚚 Mudaram-se'], ['contatos', '🚨 Contatos de Emergência']];
-  if (podeVerRemocoes()) abas.splice(2, 0, ['remocoes', '🔒 Resgatar']);
+  var abas = [['inativos', '🗂️ S-21 Inativos'], ['contatos', '🚨 Contatos de Emergência']];
+  if (podeVerRemocoes()) abas.splice(1, 0, ['remocoes', '🔒 Remoções']);
   nav.innerHTML = '';
   abas.forEach(function(a) {
     var b = document.createElement('button'), ativo = (a[0] === listaAtual);
     b.textContent = a[1];
     b.style.cssText = 'padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:2px solid ' +
-      (ativo ? 'var(--ink)' : 'var(--border)') + ';background:' + (ativo ? 'var(--ink)' : 'white') + ';color:' + (ativo ? 'var(--cream)' : 'var(--ink)');
+      (ativo ? 'var(--ink)' : 'var(--border)') + ';background:' + (ativo ? 'var(--ink)' : '#0B1A36') + ';color:' + (ativo ? 'var(--cream)' : 'var(--ink)');
     b.onclick = function(){ trocarLista(a[0]); };
     nav.appendChild(b);
   });
   box.innerHTML = '';
-  if (listaAtual === 'inativos') renderInativos(box, false);
-  else if (listaAtual === 'mudados') renderInativos(box, true);
+  if (listaAtual === 'inativos') renderInativos(box);
   else if (listaAtual === 'remocoes') renderRemocoes(box);
   else renderContatos(box);
 }
 
 // ---------- S-21 Publicadores Inativos ----------
-// Inativos e "Mudaram-se" ficam na mesma lista na nuvem, separados pela marca mudouSe
-function renderInativos(box, mudados) {
-  var lista = lerLista('inativos').filter(function(m){ return !!m.mudouSe === !!mudados; });
+function renderInativos(box) {
+  var lista = lerLista('inativos');
   var opts = '';
   getGrupos().forEach(function(g) {
     (MEMBROS[g] || []).forEach(function(m) { opts += '<option value="' + esc(g) + '|' + m.id + '">' + esc(m.nome) + ' (' + esc(g) + ')</option>'; });
   });
   var grupoOpts = getGrupos().map(function(g){ return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('');
-  var html = mudados
-    ? '<div class="section-divider">🚚 S-21 — Publicadores que se mudaram (' + lista.length + ')</div>' +
-      '<div class="card" style="padding:14px;margin-bottom:12px"><div style="font-size:12px;color:#777;margin-bottom:4px">Publicador ativo que se mudou para outra congregação (o cartão S-21 e todo o histórico continuam com ele):</div>' +
-      '<select id="mudMover" style="' + EST_IN + '"><option value="">Escolha o publicador...</option>' + opts + '</select>' +
-      '<div style="font-size:12px;color:#777;margin-top:8px">Também dá para usar o botão 🚚 Mudou-se direto no cartão S-21 do publicador.</div></div>'
-    : '<div class="section-divider">🗂️ S-21 — Publicadores Inativos (' + lista.length + ')</div>' +
+  var html = '<div class="section-divider">🗂️ S-21 — Publicadores Inativos (' + lista.length + ')</div>' +
     '<div class="card" style="padding:14px;margin-bottom:12px">' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><div style="flex:1;min-width:170px"><input id="inaNome" placeholder="Nome do publicador inativo" style="' + EST_IN + '"></div>' +
     '<button id="inaAdd" style="' + BTN_ESC + '">+ Adicionar</button></div>' +
-    '<div style="font-size:12px;color:#777;margin-bottom:4px">Ou mova um publicador de um grupo (o cartão S-21 e todo o histórico continuam com ele):</div>' +
+    '<div style="font-size:12px;color:#9FB3CF;margin-bottom:4px">Ou mova um publicador de um grupo (o cartão S-21 e todo o histórico continuam com ele):</div>' +
     '<select id="inaMover" style="' + EST_IN + '"><option value="">Escolha o publicador...</option>' + opts + '</select></div>';
-  if (!lista.length) html += '<div style="color:#aaa;font-size:13px;text-align:center;padding:14px">' + (mudados ? 'Nenhum publicador mudou-se.' : 'Nenhum publicador inativo.') + '</div>';
+  if (!lista.length) html += '<div style="color:#aaa;font-size:13px;text-align:center;padding:14px">Nenhum publicador inativo.</div>';
   lista.forEach(function(m) {
     html += '<div class="card" style="padding:10px 12px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
       '<div style="flex:1;min-width:140px;font-weight:600">' + esc(m.nome) + (m.grupoAnterior ? ' <span style="font-weight:400;font-size:11px;color:#999">(era do grupo ' + esc(m.grupoAnterior) + ')</span>' : '') + '</div>' +
       '<button data-s21="' + m.id + '" style="' + BTN_ESC + ';background:var(--blue)">📋 Abrir S-21</button>' +
-      (m.mudouSe
-        ? '<span style="font-size:12px;font-weight:700;color:#8a5a00;background:#FBF0D9;border-radius:6px;padding:5px 9px">🚚 Mudou-se' + (m.mudouPara ? ' para ' + esc(m.mudouPara) : '') + '</span>' +
-          '<button data-enviar="' + m.id + '" style="' + BTN_ESC + ';background:#D44638">📧 Enviar S-21</button>' +
-          '<button data-desmudar="' + m.id + '" style="padding:6px 10px;font-size:12px;border:1.5px solid #bbb;color:#777;border-radius:7px;background:white;cursor:pointer">Mover para inativos</button>'
-        : '<button data-mudou="' + m.id + '" style="padding:6px 10px;font-size:12px;border:1.5px solid #8a5a00;color:#8a5a00;border-radius:7px;background:white;cursor:pointer">🚚 Mudou-se</button>') +
-      '<select data-reativar="' + m.id + '" style="padding:6px 8px;font-size:12px;border:1.5px solid var(--sage);color:var(--sage);border-radius:7px;background:white"><option value="">Reativar em...</option>' + grupoOpts + '</select>' +
+      '<select data-reativar="' + m.id + '" style="padding:6px 8px;font-size:12px;border:1.5px solid var(--sage);color:var(--sage);border-radius:7px;background:#0B1A36"><option value="">Reativar em...</option>' + grupoOpts + '</select>' +
       '<button data-excluir="' + m.id + '" style="' + BTN_DEL + '">Excluir</button></div>';
   });
   box.innerHTML = html;
 
-  if (mudados) {
-    document.getElementById('mudMover').onchange = function() {
-      var v = this.value; this.value = '';
-      if (!v) return;
-      marcarMudouSeDoGrupo(v.split('|')[0], parseInt(v.split('|')[1]));
-    };
-  }
-  if (!mudados) document.getElementById('inaAdd').onclick = function() {
+  document.getElementById('inaAdd').onclick = function() {
     if (!podeEditar()) { avisoSoResponsavel('alterar a lista'); return; }
     var nome = document.getElementById('inaNome').value.trim();
     if (!nome) { alert('Digite o nome.'); return; }
@@ -2003,7 +1955,7 @@ function renderInativos(box, mudados) {
     bannerLista(nome + ' adicionado aos inativos.');
     renderListas();
   };
-  if (!mudados) document.getElementById('inaMover').onchange = function() {
+  document.getElementById('inaMover').onchange = function() {
     var v = this.value; this.value = '';
     if (!v) return;
     if (!podeEditar()) { avisoSoResponsavel('alterar a lista'); return; }
@@ -2020,36 +1972,6 @@ function renderInativos(box, mudados) {
   };
   box.querySelectorAll('[data-s21]').forEach(function(b) {
     b.onclick = function(){ abrirS21Inativo(parseInt(b.getAttribute('data-s21'))); };
-  });
-  // Mudou-se: marca o inativo como transferido para outra congregacao
-  box.querySelectorAll('[data-mudou]').forEach(function(b) {
-    b.onclick = function() {
-      if (!podeEditar()) { avisoSoResponsavel('alterar a lista'); return; }
-      var id = parseInt(b.getAttribute('data-mudou'));
-      var arr = lerLista('inativos'), m = arr.find(function(x){ return parseInt(x.id) === id; });
-      if (!m) return;
-      var para = prompt('Para qual congregação ' + m.nome + ' se mudou? (opcional)', m.mudouPara || '');
-      if (para === null) return;
-      m.mudouSe = true; m.mudouPara = para.trim(); m.mudouEm = new Date().toISOString().slice(0, 10);
-      gravarLista('inativos', arr);
-      bannerLista(m.nome + ' marcado como "mudou-se". Agora você pode enviar o cartão S-21.');
-      renderListas();
-    };
-  });
-  box.querySelectorAll('[data-desmudar]').forEach(function(b) {
-    b.onclick = function() {
-      if (!podeEditar()) { avisoSoResponsavel('alterar a lista'); return; }
-      var id = parseInt(b.getAttribute('data-desmudar'));
-      var arr = lerLista('inativos'), m = arr.find(function(x){ return parseInt(x.id) === id; });
-      if (!m || !confirm('Desfazer a mudança de ' + m.nome + '?')) return;
-      m.mudouSe = false; m.mudouPara = ''; m.mudouEm = '';
-      gravarLista('inativos', arr);
-      bannerLista(m.nome + ' voltou para a lista de inativos.');
-      renderListas();
-    };
-  });
-  box.querySelectorAll('[data-enviar]').forEach(function(b) {
-    b.onclick = function(){ enviarS21Mudanca(parseInt(b.getAttribute('data-enviar'))); };
   });
   box.querySelectorAll('[data-reativar]').forEach(function(sel) {
     sel.onchange = function() {
@@ -2083,98 +2005,9 @@ function renderInativos(box, mudados) {
   });
 }
 
-// Cartao S-21 no formato original (S-21-T) para enviar a outra congregacao quando o publicador se muda.
-// Envia o ano de servico anterior (se tiver relatorios) e o atual, com os dados pessoais originais.
-// O campo "Chegou a congregacao em" e de controle interno e nunca sai no cartao.
-function enviarS21Mudanca(id) {
-  var m = lerLista('inativos').find(function(x){ return parseInt(x.id) === id; });
-  if (!m) return;
-  var info = carregarS21Dados()[getS21Key(id)] || {};
-  var nome = info.nome || m.nome;
-  var atual = getAnoInicioAtual();
-  var doPub = function(r){ return parseInt(r.id) === id; };
-  var anos = [atual - 1, atual].filter(function(a){ return a === atual || temRelatoriosNoAno(a, doPub); });
-  var ck = function(v){ return v ? '☑' : '☐'; };
-  var win = window.open('', '_blank');
-  if (!win) { alert('O navegador bloqueou a janela. Permita pop-ups para este site e tente de novo.'); return; }
-  var css = 'body{font-family:Arial,Helvetica,sans-serif;color:#000;margin:0;padding:24px}' +
-    '.cartao{max-width:760px;margin:0 auto 30px;page-break-after:always}.cartao:last-of-type{page-break-after:auto}' +
-    'h1{text-align:center;font-size:18px;letter-spacing:.3px;margin:0 0 16px}' +
-    '.cab{display:grid;grid-template-columns:1fr auto;gap:4px 24px;font-size:13px;margin-bottom:8px}' +
-    '.cab b{font-weight:700}.cab .ck{white-space:nowrap}.cab .ck span{margin-right:18px}' +
-    '.priv{font-size:13px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 20px;margin:4px 0 12px}' +
-    'table{width:100%;border-collapse:collapse;font-size:12px}' +
-    'th,td{border:1px solid #000;padding:5px 6px}th{font-size:11px;font-weight:700;text-align:center;vertical-align:middle}' +
-    'td.c{text-align:center}td.mes{text-align:left}' +
-    '.tot td{border:none}.tot td.lbl{text-align:right;font-weight:700}.tot td.box{border:1px solid #000;text-align:center;font-weight:700}' +
-    '.rod{font-size:9px;margin-top:6px}' +
-    '.instr{max-width:760px;margin:0 auto 20px;background:#FBF5E5;border-left:4px solid #C9A227;padding:10px 14px;font-size:13px;line-height:1.5}' +
-    '.bts a,.bts button{display:inline-block;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;margin:4px 6px 0 0}' +
-    '@media print{.instr{display:none}body{padding:0}}';
-  var h = '<html><head><meta charset="UTF-8"><title>S-21 - ' + esc(nome) + '</title><style>' + css + '</style></head><body>';
-  var assunto = 'Cartão S-21 - ' + nome;
-  var corpo = 'Prezados irmãos,\n\nSegue em anexo o Registro de Publicador de Congregação (S-21) de ' + nome +
-    (m.mudouPara ? ', que se mudou para a congregação ' + m.mudouPara : ', que se mudou para a sua congregação') +
-    ', referente ' + (anos.length > 1 ? 'aos anos de serviço ' + (anos[0] + 1) + ' e ' + (anos[1] + 1) : 'ao ano de serviço ' + (anos[0] + 1)) +
-    '.\n\nCom amor cristão,';
-  h += '<div class="instr"><b>Como enviar:</b><br>1. Clique em <b>Salvar PDF</b> e, na janela que abrir, escolha <b>"Salvar como PDF"</b>.<br>' +
-    '2. Clique em <b>Abrir Gmail</b>: o e-mail já vem com assunto e texto. Anexe o PDF salvo (ícone de clipe 📎) e envie ao secretário da outra congregação.' +
-    '<div class="bts"><button onclick="window.print()" style="background:#1A1714;color:#fff">🖨️ Salvar PDF</button>' +
-    '<a target="_blank" style="background:#D44638;color:#fff" href="https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo) + '">📧 Abrir Gmail</a></div></div>';
-  anos.forEach(function(a) {
-    var meses = getAnosServico(a), totHrs = 0, totCredM = 0;
-    h += '<div class="cartao"><h1>REGISTRO DE PUBLICADOR DE CONGREGAÇÃO</h1>' +
-      '<div class="cab"><div><b>Nome:</b> ' + esc(nome) + '</div><div></div>' +
-      '<div><b>Data de nascimento:</b> ' + esc(info.nascimento || '') + '</div><div class="ck"><span>' + ck(info.sexo !== 'F') + ' <b>Masculino</b></span><span>' + ck(info.sexo === 'F') + ' <b>Feminino</b></span></div>' +
-      '<div><b>Data de batismo:</b> ' + esc(info.batismo || '') + '</div><div class="ck"><span>' + ck(info.outrasOvelhas) + ' <b>Outras ovelhas</b></span><span>' + ck(info.ungido) + ' <b>Ungido</b></span></div></div>' +
-      '<div class="priv"><span>' + ck(info.anciao) + ' Ancião</span><span>' + ck(info.servo) + ' Servo ministerial</span><span>' + ck(info.pionReg) + ' Pioneiro regular</span><span>' + ck(info.pionEsp) + ' Pioneiro especial</span><span>' + ck(info.miss) + ' Missionário em campo</span></div>' +
-      '<table><thead><tr><th style="width:17%">Ano de serviço<br><span style="font-size:14px;font-weight:400">' + (a + 1) + '</span></th><th style="width:12%">Participou no ministério</th><th style="width:12%">Estudos bíblicos</th><th style="width:12%">Pioneiro auxiliar</th><th style="width:13%">Horas<br><span style="font-weight:400;font-size:9px">(Se for pioneiro ou missionário em campo)</span></th><th>Observações</th></tr></thead><tbody>';
-    meses.forEach(function(ms) {
-      var rel = RELATORIOS.find(function(r){ var d = new Date(r.envio); return doPub(r) && d.getMonth() === ms.mes && d.getFullYear() === ms.ano; });
-      var part = rel && (rel.participou === true || rel.participou === 'true');
-      var est = rel ? (parseInt(rel.estudos) || 0) : 0;
-      var hrs = rel ? (parseInt(rel.horas) || 0) : 0;
-      var aux = rel && (rel.categoria === 'Auxiliar' || rel.categoria === 'Pioneiro Auxiliar');
-      totHrs += hrs; if (info.pionReg || info.auxCont) totCredM += creditoRel(rel);
-      h += '<tr><td class="mes">' + ms.label + '</td><td class="c">' + ck(part) + '</td><td class="c">' + (rel && (est || part) ? (est || '') : '') +
-        '</td><td class="c">' + ck(aux) + '</td><td class="c">' + (hrs || '') + '</td><td>' + esc(rel ? (rel.obs || '') : '') + '</td></tr>';
-    });
-    h += '</tbody><tfoot><tr class="tot"><td colspan="4" class="lbl">Total</td><td class="box">' + (totHrs || '') + '</td><td class="box" style="text-align:left">' + textoCreditoTotal(totCredM, totHrs) + '</td></tr></tfoot></table>' +
-      '<div class="rod">S-21-T 11/23</div></div>';
-  });
-  h += '</body></html>';
-  win.document.write(h);
-  win.document.close();
-}
-
-// Lista de publicadores de um "grupo" do S-21 (inclui os especiais Inativos e Mudaram-se)
-function listaS21Grupo(grupo) {
-  if (grupo === '__inativos') return lerLista('inativos').filter(function(m){ return !m.mudouSe; });
-  if (grupo === '__mudados') return lerLista('inativos').filter(function(m){ return !!m.mudouSe; });
-  return MEMBROS[grupo];
-}
-
-// Publicador ATIVO que se mudou: sai do grupo, vai para "Mudaram-se" e ja pode enviar o S-21
-function marcarMudouSeDoGrupo(g, id) {
-  if (!podeEditar()) { avisoSoResponsavel('marcar mudança'); return; }
-  var m = (MEMBROS[g] || []).find(function(x){ return parseInt(x.id) === id; });
-  if (!m) return;
-  var para = prompt(m.nome + ' mudou-se para qual congregação? (opcional)\n\nEle sai do grupo ' + g + ' e vai para "Mudaram-se". O cartão S-21 e o histórico continuam.', '');
-  if (para === null) return;
-  MEMBROS[g] = MEMBROS[g].filter(function(x){ return parseInt(x.id) !== id; });
-  salvarMembros(); reconstruirGrupoSelect();
-  var arr = lerLista('inativos').filter(function(x){ return parseInt(x.id) !== id; });
-  arr.push({ id: m.id, nome: m.nome, grupoAnterior: g, mudouSe: true, mudouPara: para.trim(), mudouEm: new Date().toISOString().slice(0, 10) });
-  gravarLista('inativos', arr);
-  bannerLista(m.nome + ' marcado como "mudou-se".');
-  if (confirm('Gerar agora o cartão S-21 de ' + m.nome + ' para enviar à nova congregação?')) enviarS21Mudanca(m.id);
-  if (adminTabAtual === 'listas') renderListas(); else abrirS21Inativo(m.id);
-}
-
 function abrirS21Inativo(id) {
   switchAdminTab('s21');
-  var _mud = lerLista('inativos').some(function(x){ return parseInt(x.id) === id && x.mudouSe; });
-  document.getElementById('s21GrupoSelect').value = _mud ? '__mudados' : '__inativos';
+  document.getElementById('s21GrupoSelect').value = '__inativos';
   carregarPublicadoresS21();
   document.getElementById('s21PublicadorSelect').value = String(id);
   abrirS21();
@@ -2226,21 +2059,26 @@ function adicionarItemLista(t, modelo) {
 // ---------- Remocoes (somente o responsavel) ----------
 function renderRemocoes(box) {
   var lista = lerLista('remocoes');
-  var html = '<div class="section-divider">🔒 Resgatar (' + lista.length + ')</div>' +
-    '<div style="background:#FBF5E5;border:1px solid var(--gold);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--warm);margin-bottom:10px">Lista confidencial: visível somente para o responsável e os ajudantes autorizados. Publicadores e indicador não têm acesso.</div>' +
+  var html = '<div class="section-divider">🔒 Remoções (' + lista.length + ')</div>' +
+    '<div style="background:rgba(56,189,248,.12);border:1px solid var(--gold);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--warm);margin-bottom:10px">Lista confidencial: visível somente para o responsável e os ajudantes autorizados. Publicadores e indicador não têm acesso.</div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">' +
     '<button id="remAdd" style="' + BTN_ESC + '">+ Adicionar nome</button>' +
     '<span id="listaSalvoInd" style="font-size:12px;font-weight:600;color:var(--sage)">Os dados são salvos automaticamente</span></div>';
   if (!lista.length) html += '<div style="color:#aaa;font-size:13px;text-align:center;padding:14px">Nenhum registro.</div>';
-  // Lista simples: so o nome de cada pessoa
   lista.forEach(function(it) {
-    html += '<div class="card" style="padding:8px 12px;margin-bottom:6px;display:flex;gap:8px;align-items:center">' +
-      '<input data-item="' + esc(it.id) + '" data-campo="nome" type="text" value="' + esc(it.nome) + '" list="listaNomesPub" placeholder="Nome" aria-label="Nome" style="' + EST_IN + ';flex:1">' +
-      '<button data-excluir-item="' + esc(it.id) + '" style="' + BTN_DEL + '">Excluir</button></div>';
+    html += '<div class="card" style="padding:12px 14px;margin-bottom:10px">' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10px">' +
+      campoLista('Nome', it, 'nome', 'text', true) +
+      campoLista('Comissão: Presidente', it, 'presidente') +
+      campoLista('Comissão: 2º ancião', it, 'anciao2') +
+      campoLista('Comissão: 3º ancião', it, 'anciao3') +
+      campoLista('Data do anúncio da remoção', it, 'dataAnuncio', 'date') +
+      campoLista('Observações', it, 'obs', 'area', true) +
+      '</div><div style="text-align:right;margin-top:8px"><button data-excluir-item="' + esc(it.id) + '" style="' + BTN_DEL + '">Excluir</button></div></div>';
   });
   box.innerHTML = html + datalistNomes();
   document.getElementById('remAdd').onclick = function() {
-    adicionarItemLista('remocoes', { nome: '' });
+    adicionarItemLista('remocoes', { nome: '', presidente: '', anciao2: '', anciao3: '', dataAnuncio: '', obs: '' });
   };
   ligarEventosLista(box, 'remocoes');
 }
@@ -2437,7 +2275,7 @@ function renderS61() {
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px">' +
     '<div style="font-size:15px;font-weight:700">S-61 Visita do Superintendente de Circuito</div>' +
     '<div style="text-align:right"><div id="s61Periodo" style="font-size:15px;font-weight:700;color:var(--warm)">' + esc(periodoS61(v)) + '</div>' +
-    '<div style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:11px;color:#777">De <input id="s61Inicio" type="date" value="' + esc(v.inicio || '') + '" style="' + EST_IN + ';width:auto;padding:4px 6px;font-size:12px"> a <input id="s61Fim" type="date" value="' + esc(v.fim || '') + '" style="' + EST_IN + ';width:auto;padding:4px 6px;font-size:12px"></div></div></div>' +
+    '<div style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:11px;color:#9FB3CF">De <input id="s61Inicio" type="date" value="' + esc(v.inicio || '') + '" style="' + EST_IN + ';width:auto;padding:4px 6px;font-size:12px"> a <input id="s61Fim" type="date" value="' + esc(v.fim || '') + '" style="' + EST_IN + ';width:auto;padding:4px 6px;font-size:12px"></div></div></div>' +
     '<div id="s61SalvoInd" style="font-size:12px;font-weight:600;color:var(--sage);text-align:right;margin-bottom:8px">Os dados são salvos automaticamente</div>' +
     '<div style="text-align:center;font-weight:700;font-size:14px;letter-spacing:.3px;margin:4px 0 12px">' + S61.titulo + '</div>' +
     '<div style="' + est + ';margin-bottom:12px;text-align:left">' + S61.intro + '</div>';
@@ -2515,59 +2353,36 @@ function esqueciPin() {
     return;
   }
   NUVEM.pedirLogin(function() {
-    // PIN unico na nuvem: o responsavel cria um novo PIN para todos
-    if (NUVEM.ehDono()) { novoPinResponsavel(); return; }
-    if (temPinNuvem()) { alert('O PIN é o mesmo para todos os aparelhos. Peça o PIN ao responsável.'); return; }
-    localStorage.removeItem('admin_pin');
-    var b = document.createElement('div');
-    b.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--sage);color:white;padding:12px 24px;border-radius:10px;font-size:13px;font-weight:500;z-index:2147483001;box-shadow:0 4px 14px rgba(0,0,0,.2);text-align:center';
-    b.innerHTML = 'PIN deste aparelho voltou para 12345.<br><span style="font-size:11px;opacity:.85">Entre e troque por um novo PIN.</span>';
-    document.body.appendChild(b);
-    setTimeout(function(){ if (b.parentNode) b.parentNode.removeChild(b); }, 5000);
-    var p = document.getElementById('pinInput'); if (p) { p.value = ''; p.focus(); }
-  }, { forcar: true, titulo: 'Recuperar o PIN', texto: 'Confirme o e-mail e a senha do responsável para criar um novo PIN.' });
-}
-// Depois do login do responsavel: novo PIN para todos, sem pedir o PIN antigo
-function novoPinResponsavel() {
-  var bg = janela(
-    '<div style="font-size:16px;font-weight:700;margin-bottom:4px">Novo PIN</div>' +
-    '<div style="font-size:12px;color:#777;margin-bottom:12px">Vale em todos os aparelhos. Use 5 números.</div>' +
-    '<input id="npA" type="password" inputmode="numeric" maxlength="5" placeholder="Novo PIN" style="' + EST_CAMPO_CHAVE + '">' +
-    '<input id="npB" type="password" inputmode="numeric" maxlength="5" placeholder="Repita" style="' + EST_CAMPO_CHAVE + ';margin-top:10px">' +
-    '<div id="npErro" style="color:var(--red);font-size:12px;margin-top:6px;display:none"></div>' +
-    '<div style="display:flex;gap:8px;margin-top:14px">' +
-    '<button id="npCanc" style="flex:1;padding:11px;border:none;border-radius:8px;background:var(--border);font-size:14px;cursor:pointer">Cancelar</button>' +
-    '<button id="npOk" style="flex:1;padding:11px;border:none;border-radius:8px;background:var(--ink);color:var(--cream);font-size:14px;font-weight:600;cursor:pointer">Salvar PIN</button></div>');
-  setTimeout(function(){ var e = document.getElementById('npA'); if (e) e.focus(); }, 50);
-  document.getElementById('npCanc').onclick = function(){ bg.remove(); };
-  document.getElementById('npOk').onclick = function() {
-    var a = document.getElementById('npA').value, b = document.getElementById('npB').value, e = document.getElementById('npErro');
-    if (!/^[0-9]{5}$/.test(a)) { e.textContent = 'O PIN deve ter exatamente 5 números.'; e.style.display = 'block'; return; }
-    if (a !== b) { e.textContent = 'Os PINs não coincidem.'; e.style.display = 'block'; return; }
-    NUVEM.hash('pin:' + a).then(function(h){ return NUVEM.gravarAcesso('pin', h); }).then(function(){
-      localStorage.setItem('admin_pin', a);
-      bg.remove();
-      mostrarBannerS3('Novo PIN salvo. Vale em todos os aparelhos.');
-      var p = document.getElementById('pinInput'); if (p) { p.value = ''; p.focus(); }
-    }).catch(function(){ e.textContent = 'Não foi possível salvar. Verifique a internet.'; e.style.display = 'block'; });
-  };
+    if (!NUVEM.ehDono()) {
+      alert('O PIN é o mesmo em todos os aparelhos. Peça o PIN ao responsável.');
+      return;
+    }
+    var bg = janela(
+      '<div style="font-size:16px;font-weight:700;margin-bottom:4px">Novo PIN</div>' +
+      '<div style="font-size:12px;color:#9FB3CF;margin-bottom:10px">Escolha o novo PIN de 5 números. Ele vale em todos os aparelhos.</div>' +
+      '<input id="npA" type="password" inputmode="numeric" maxlength="5" placeholder="•••••" style="' + EST_CAMPO_CHAVE + '">' +
+      '<input id="npB" type="password" inputmode="numeric" maxlength="5" placeholder="repita" style="' + EST_CAMPO_CHAVE + '">' +
+      '<div id="npErro" style="color:var(--red);font-size:12px;margin-top:6px;display:none"></div>' +
+      '<button id="npOk" style="width:100%;margin-top:12px;padding:11px;border:none;border-radius:8px;background:var(--ink);color:var(--cream);font-size:14px;font-weight:600;cursor:pointer">Salvar PIN</button>');
+    document.getElementById('npOk').onclick = function() {
+      var x = document.getElementById('npA').value, y = document.getElementById('npB').value, e = document.getElementById('npErro');
+      if (!/^[0-9]{5}$/.test(x)) { e.textContent = 'O PIN deve ter 5 números.'; e.style.display = 'block'; return; }
+      if (x !== y) { e.textContent = 'Os PINs não coincidem.'; e.style.display = 'block'; return; }
+      salvarPinUnico(x).then(function() {
+        bg.remove();
+        mostrarBannerS3('PIN novo salvo. Vale em todos os aparelhos.');
+        var p = document.getElementById('pinInput'); if (p) { p.value = ''; p.focus(); }
+      });
+    };
+  }, { forcar: true, titulo: 'Recuperar o PIN', texto: 'Confirme o e-mail e a senha do responsável para escolher um PIN novo.' });
 }
 
 function trocarPin() {
-  // O PIN e um so para todos os aparelhos: so o responsavel troca, com internet
-  if (window.NUVEM && NUVEM.online && NUVEM.adminNuvem && !NUVEM.ehDono()) {
-    alert('O PIN é o mesmo para todos os aparelhos. Só o responsável pode trocá-lo.');
-    return;
-  }
-  if (temPinNuvem() && !(window.NUVEM && NUVEM.online && NUVEM.adminNuvem && NUVEM.ehDono())) {
-    alert('Para trocar o PIN de todos os aparelhos, entre como responsável com internet (selo Online - Responsável).');
-    return;
-  }
   // Com a chave do responsavel criada, trocar o PIN tambem exige as duas chaves
   var hashChave = (window.NUVEM && NUVEM.online && NUVEM.adminNuvem) ? (NUVEM.acesso().chave || null) : null;
   document.getElementById('modalTitulo').textContent = 'Trocar PIN de Administrador';
   document.getElementById('modalMensagem').innerHTML =
-    '<div style="margin-bottom:12px;font-size:13px;color:#555">Digite o PIN atual e escolha um novo PIN de 5 dígitos.</div>' +
+    '<div style="margin-bottom:12px;font-size:13px;color:#B6C6DE">Digite o PIN atual e escolha um novo PIN de 5 dígitos.</div>' +
     '<div style="display:flex;flex-direction:column;gap:10px">' +
     '<div><label style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--warm);font-weight:600;display:block;margin-bottom:4px">PIN Atual</label>' +
     '<input type="password" id="pinAtualInput" maxlength="5" placeholder="....." ' +
@@ -2596,12 +2411,23 @@ function trocarPin() {
     var errEl        = document.getElementById('pinTrocarError');
     errEl.style.display = 'none';
 
-    conferirPin(pinAtual).then(function(okAtual) {
-    if (!okAtual) {
-      errEl.textContent = 'PIN atual incorreto. Tente novamente.';
+    if (nuvemAtiva() && !NUVEM.ehDono()) {
+      errEl.textContent = 'O PIN é o mesmo em todos os aparelhos e só o responsável pode trocá-lo.';
       errEl.style.display = 'block';
-      document.getElementById('pinAtualInput').value = '';
-      document.getElementById('pinAtualInput').focus();
+      return;
+    }
+    if (document.getElementById('pinAtualInput').dataset.ok !== pinAtual) {
+      conferirPin(pinAtual).then(function(ok) {
+        if (!ok) {
+          errEl.textContent = 'PIN atual incorreto. Tente novamente.';
+          errEl.style.display = 'block';
+          document.getElementById('pinAtualInput').value = '';
+          document.getElementById('pinAtualInput').focus();
+          return;
+        }
+        document.getElementById('pinAtualInput').dataset.ok = pinAtual;
+        document.getElementById('modalBtnConfirmar').click();
+      });
       return;
     }
     if (pinNovo.length !== 5 || isNaN(pinNovo)) {
@@ -2631,28 +2457,16 @@ function trocarPin() {
       return;
     }
     salvarNovoPin(pinNovo);
-    });
   };
 }
 
 function salvarNovoPin(pinNovo) {
-  var errEl = document.getElementById('pinTrocarError');
-  // Responsavel online: o novo PIN vai para a nuvem e vale em todos os aparelhos
-  if (window.NUVEM && NUVEM.online && NUVEM.adminNuvem && NUVEM.ehDono()) {
-    NUVEM.hash('pin:' + pinNovo).then(function(h){ return NUVEM.gravarAcesso('pin', h); }).then(function(){
-      localStorage.setItem('admin_pin', pinNovo);
-      fecharTrocaPin(pinNovo, true);
-    }).catch(function(){
-      if (errEl) { errEl.textContent = 'Não foi possível salvar na nuvem. Verifique a internet e tente de novo.'; errEl.style.display = 'block'; }
-    });
-    return;
-  }
-  // Sem nuvem: vale so neste aparelho (como antes)
-  localStorage.setItem('admin_pin', pinNovo);
-  fecharTrocaPin(pinNovo, false);
-}
-function fecharTrocaPin(pinNovo, todos) {
   {
+    // Salva o novo PIN: na nuvem (vale para todos os aparelhos) ou so neste aparelho (sem nuvem)
+    localStorage.setItem('admin_pin', pinNovo);
+    if (nuvemAtiva() && NUVEM.ehDono()) {
+      salvarPinUnico(pinNovo).catch(function(){ alert('Não foi possível salvar o PIN na nuvem. Verifique a internet e as regras do Firebase.'); });
+    }
     document.getElementById('modalBg').style.display = 'none';
     document.getElementById('modalBtnConfirmar').style.background = '';
     document.getElementById('modalBtnConfirmar').textContent = 'Excluir';
@@ -2660,7 +2474,7 @@ function fecharTrocaPin(pinNovo, todos) {
     // Banner confirmacao
     var b = document.createElement('div');
     b.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--sage);color:white;padding:12px 28px;border-radius:10px;font-size:13px;font-weight:500;z-index:999;box-shadow:0 4px 14px rgba(0,0,0,0.2);text-align:center';
-    b.innerHTML = 'PIN alterado com sucesso!<br><span style="font-size:11px;opacity:0.85">Novo PIN: ' + pinNovo + (todos ? ' (vale em todos os aparelhos)' : ' (só neste aparelho)') + '</span>';
+    b.innerHTML = 'PIN alterado com sucesso!<br><span style="font-size:11px;opacity:0.85">' + (nuvemAtiva() ? 'Vale em todos os aparelhos.' : 'Novo PIN: ' + pinNovo) + '</span>';
     document.body.appendChild(b);
     setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 4000);
   };
@@ -2687,7 +2501,7 @@ function criarChave(depois) {
   if (!window.NUVEM || !NUVEM.online || !NUVEM.ehDono()) { alert('Entre como responsável (selo Online - Responsável) para criar a chave.'); return; }
   var bg = janela(
     '<div style="font-size:16px;font-weight:700;margin-bottom:4px">Chave do responsável</div>' +
-    '<div style="font-size:12px;color:#777;margin-bottom:12px">Será pedida sempre que algo for apagado. Use 6 números, diferente do PIN, e não compartilhe com os ajudantes.</div>' +
+    '<div style="font-size:12px;color:#9FB3CF;margin-bottom:12px">Será pedida sempre que algo for apagado. Use 6 números, diferente do PIN, e não compartilhe com os ajudantes.</div>' +
     '<label style="font-size:11px;font-weight:600;color:var(--warm);text-transform:uppercase;letter-spacing:1px">Nova chave (6 números)</label>' +
     '<input id="chNova" type="password" inputmode="numeric" maxlength="6" style="' + EST_CAMPO_CHAVE + '">' +
     '<label style="display:block;margin-top:10px;font-size:11px;font-weight:600;color:var(--warm);text-transform:uppercase;letter-spacing:1px">Repita a chave</label>' +
@@ -2702,15 +2516,13 @@ function criarChave(depois) {
     var a = document.getElementById('chNova').value, b = document.getElementById('chConf').value, e = document.getElementById('chErro');
     if (!/^[0-9]{6}$/.test(a)) { e.textContent = 'A chave deve ter exatamente 6 números.'; e.style.display = 'block'; return; }
     if (a !== b) { e.textContent = 'As chaves não coincidem.'; e.style.display = 'block'; return; }
-    conferirPin(a.slice(0, 5)).then(function(igual) {
-    if (igual) { e.textContent = 'Use uma chave diferente do PIN.'; e.style.display = 'block'; return; }
+    if (a === getAdminPin() || a.indexOf(getAdminPin()) === 0) { e.textContent = 'Use uma chave diferente do PIN.'; e.style.display = 'block'; return; }
     NUVEM.hash(a).then(function(h){ return NUVEM.gravarAcesso('chave', h); }).then(function(){
       bg.remove();
       mostrarBannerS3('Chave do responsável salva.');
       if (typeof renderAcesso === 'function') renderAcesso();
       if (depois) depois();
     }).catch(function(){ e.textContent = 'Não foi possível salvar. Verifique a internet e as regras.'; e.style.display = 'block'; });
-    });
   };
 }
 
@@ -2726,7 +2538,7 @@ function exigirChave(acao, aoConfirmar) {
   var rot = 'font-size:11px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:1px;display:block;margin-top:10px';
   var bg = janela(
     '<div style="font-size:16px;font-weight:700;color:var(--red);margin-bottom:4px">Confirmar exclusão</div>' +
-    '<div style="font-size:13px;color:#555;margin-bottom:4px">Para ' + acao + ', digite as duas chaves. Não dá para desfazer.</div>' +
+    '<div style="font-size:13px;color:#B6C6DE;margin-bottom:4px">Para ' + acao + ', digite as duas chaves. Não dá para desfazer.</div>' +
     '<label style="' + rot + '">1. PIN de acesso</label>' +
     '<input id="exPin" type="password" inputmode="numeric" maxlength="5" placeholder="•••••" style="' + EST_CAMPO_CHAVE + ';border-color:var(--red)">' +
     (nuvem ? '<label style="' + rot + '">2. Chave do responsável</label>' +
@@ -2741,8 +2553,8 @@ function exigirChave(acao, aoConfirmar) {
   document.getElementById('exCanc').onclick = function(){ bg.remove(); };
   function erro(msg) { er.textContent = msg; er.style.display = 'block'; }
   function conferir() {
-    conferirPin(pin.value).then(function(ok) {
-      if (!ok) { erro('PIN de acesso incorreto.'); pin.value = ''; pin.focus(); return; }
+    conferirPin(pin.value).then(function(pinOk) {
+      if (!pinOk) { erro('PIN de acesso incorreto.'); pin.value = ''; pin.focus(); return; }
       if (!nuvem) { bg.remove(); aoConfirmar(); return; }
       NUVEM.hash(ch.value).then(function(h){
         if (h === hashSalvo) { bg.remove(); aoConfirmar(); }
@@ -2768,9 +2580,9 @@ function renderAcesso() {
   box.innerHTML = '';
   if (!window.NUVEM || !NUVEM.online || !NUVEM.adminNuvem) return;
   if (!NUVEM.ehDono()) {
-    box.innerHTML = '<div style="background:#EEF3FB;border:1px solid var(--blue);border-radius:10px;padding:12px 14px;font-size:13px;color:#335;margin-bottom:14px">' +
+    box.innerHTML = '<div style="background:rgba(56,189,248,.12);border:1px solid var(--blue);border-radius:10px;padding:12px 14px;font-size:13px;color:#BFD7F5;margin-bottom:14px">' +
       'Você entrou como <strong>ajudante</strong>: pode ver e alterar tudo. Para apagar, são pedidas o PIN e a chave do responsável.<br>' +
-      '<span style="font-size:11px;color:#777">Seu código de acesso: <code style="user-select:all">' + NUVEM.uid() + '</code></span></div>';
+      '<span style="font-size:11px;color:#9FB3CF">Seu código de acesso: <code style="user-select:all">' + NUVEM.uid() + '</code></span></div>';
     return;
   }
   if (!NUVEM.temDono()) return;
@@ -2784,9 +2596,9 @@ function renderAcesso() {
     '<div style="font-size:13px;font-weight:600;margin-bottom:6px">Ajudantes autorizados (' + ids.length + ')</div>' +
     '<div style="font-size:11px;color:#888;margin-bottom:8px">Opcional. Ajudantes veem e alteram tudo; para apagar precisam da sua chave. Se preferir que cada um tenha o próprio login, crie a conta no Firebase (Authentication → Usuários → Adicionar usuário), copie o UID e cole aqui.</div>';
   ids.forEach(function(u) {
-    html += '<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:#FAFAF7;border:1px solid var(--border);border-radius:8px;margin-bottom:5px">' +
+    html += '<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0D1F3F;border:1px solid var(--border);border-radius:8px;margin-bottom:5px">' +
       '<div style="flex:1;font-size:13px">' + String(aj[u]).replace(/</g,'&lt;') + ' <span style="font-size:10px;color:#aaa">' + u.slice(0,6) + '…</span></div>' +
-      '<button data-uid="' + u + '" class="btnRemAj" style="padding:4px 10px;background:#FDECEA;color:var(--red);border:1px solid var(--red);border-radius:6px;font-size:12px;cursor:pointer">Remover</button></div>';
+      '<button data-uid="' + u + '" class="btnRemAj" style="padding:4px 10px;background:rgba(251,113,133,.14);color:var(--red);border:1px solid var(--red);border-radius:6px;font-size:12px;cursor:pointer">Remover</button></div>';
   });
   html += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">' +
     '<input id="ajNome" placeholder="Nome" style="flex:1;min-width:110px;padding:7px 10px;font-size:13px;border:1.5px solid var(--border);border-radius:7px">' +
@@ -2977,31 +2789,10 @@ function getMesesDisponiveis() {
 }
 
 function getRelatoriosDoMes(ano, mes) {
-  var CH = mapaChegadas();
   return RELATORIOS.filter(r => {
     const d = new Date(r.envio);
-    return d.getFullYear() === ano && d.getMonth() === mes && contaNaCongregacao(r, CH);
+    return d.getFullYear() === ano && d.getMonth() === mes;
   });
-}
-
-// Publicador que veio de outra congregacao: os relatorios anteriores ao mes de chegada
-// continuam no S-21 dele (consulta), mas nao entram nos totais da congregacao.
-// A data fica no S-21 > "Chegou à congregação em" (MM/AAAA).
-function mapaChegadas() {
-  var mapa = {}, dados = {};
-  try { dados = JSON.parse(localStorage.getItem('s21_dados') || '{}') || {}; } catch (e) { dados = {}; }
-  Object.keys(dados).forEach(function(k) {
-    var ch = dados[k] && dados[k].chegada ? String(dados[k].chegada).trim() : '';
-    var m = /^(\d{1,2})\s*\/\s*(\d{4})$/.exec(ch);
-    if (m) mapa[k.replace('pub_', '')] = parseInt(m[2]) * 12 + parseInt(m[1]) - 1;
-  });
-  return mapa;
-}
-function contaNaCongregacao(r, CH) {
-  var lim = (CH || mapaChegadas())[String(parseInt(r.id))];
-  if (lim === undefined) return true;
-  var d = new Date(r.envio);
-  return d.getFullYear() * 12 + d.getMonth() >= lim;
 }
 
 // ============= INIT =============
@@ -3017,9 +2808,10 @@ function reconstruirGrupoSelect() {
     sel.appendChild(o);
   });
 
-  // Rebuild admin filter bar
-  const bar = document.getElementById('filtroGrupos');
-  if (!bar) return;
+  // Rebuild admin filter bars (Resumo e Publicadores)
+  ['filtroGrupos','filtroGrupos2'].forEach(function(i){ var b=document.getElementById(i); if(b) montarFiltroGrupos(b); });
+}
+function montarFiltroGrupos(bar) {
   bar.innerHTML = '';
   const todos = document.createElement('div');
   todos.className = 'filter-chip' + (filterAtivo === 'todos' ? ' active' : '');
@@ -3056,6 +2848,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentMode === 'admin') { renderAdmin(); renderGerenciarGrupos(); if (adminTabAtual === 'listas') renderListas(); if (adminTabAtual === 's61') renderS61(); }
       atualizarBotoesAdmin();
     }
+    sincronizarPinUnico();
   });
 });
 
@@ -3065,44 +2858,27 @@ function closePinOverlay() {
 }
 
 function checkPin() {
-  const val = document.getElementById('pinInput').value;
-  if (val.length !== 5) return;
-  conferirPin(val).then(function(ok) {
-  if (ok) {
-    adminUnlocked = true;
-    closePinOverlay();
-    switchMode('admin');
-    // Primeira vez neste aparelho: login de administrador na nuvem
-    if (window.NUVEM && NUVEM.online && !NUVEM.adminNuvem && NUVEM.pedirLogin) {
-      NUVEM.pedirLogin(function(){ atualizarBotoesAdmin(); });
-    }
-  } else {
-    // Aparelho novo (ou app recem-instalado): ainda nao recebeu o PIN da nuvem.
-    // Pede o login primeiro; depois que o PIN chega, confere de novo o mesmo PIN digitado.
-    if (!temPinNuvem() && window.NUVEM && NUVEM.online && !NUVEM.adminNuvem && NUVEM.pedirLogin) {
-      alert('Primeiro acesso neste aparelho.\n\nEntre com o seu e-mail e senha (responsável ou ajudante). Depois disso, o seu PIN passa a valer aqui.');
-      NUVEM.pedirLogin(function(){ esperarPinDaNuvem(val, 0); });
-      return;
-    }
-    document.getElementById('pinError').style.display = 'block';
-    document.getElementById('pinInput').value = '';
+  const campo = document.getElementById('pinInput');
+  const val = campo.value;
+  if (val.length < 5) return;
+  // Aparelho novo: primeiro o login (o PIN fica na nuvem)
+  if (window.NUVEM && !NUVEM.pronto) { setTimeout(checkPin, 400); return; }
+  if (window.NUVEM && NUVEM.online && !NUVEM.adminNuvem && NUVEM.pedirLogin) {
+    NUVEM.pedirLogin(function(){ setTimeout(checkPin, 300); },
+      { titulo: 'Entrar como administrador', texto: 'Neste aparelho, entre primeiro com o seu e-mail e senha. Depois o PIN é conferido.' });
+    return;
   }
-  });
-}
-
-// Depois do login num aparelho novo: espera o PIN chegar da nuvem e confere de novo
-function esperarPinDaNuvem(val, tentativa) {
-  if (!temPinNuvem() && tentativa < 30) { setTimeout(function(){ esperarPinDaNuvem(val, tentativa + 1); }, 400); return; }
   conferirPin(val).then(function(ok) {
     if (ok) {
       adminUnlocked = true;
+      document.getElementById('pinError').style.display = 'none';
       closePinOverlay();
       switchMode('admin');
+      sincronizarPinUnico();
       atualizarBotoesAdmin();
     } else {
-      document.getElementById('pinOverlay').style.display = 'flex';
       document.getElementById('pinError').style.display = 'block';
-      document.getElementById('pinInput').value = '';
+      campo.value = '';
     }
   });
 }
@@ -3120,8 +2896,6 @@ document.addEventListener('keydown', function(e) {
 
 function atualizarBotoesAdmin() {
   var admin = (currentMode === 'admin');
-  var btnFechar = document.getElementById('btnFecharTopo');
-  if (btnFechar) btnFechar.style.display = (currentMode === 'admin') ? 'inline-block' : 'none';
   var btnPin = document.getElementById('btnTrocarPinTopo');
   if (btnPin) btnPin.style.display = admin ? 'inline-block' : 'none';
   var btnLog = document.getElementById('btnLoginNuvem');
@@ -3133,30 +2907,6 @@ function atualizarBotoesAdmin() {
   }
 }
 
-// ============= FECHAR A AREA DOS ANCIAOS (sem sair da conta) =============
-// Salva o que estiver aberto, tranca com o PIN e mostra a tela "fechada".
-// O login (e-mail/senha) continua: para voltar, so o PIN.
-var MINUTOS_BLOQUEIO = 10;      // sem uso por esse tempo: fecha sozinho
-var ultimaAtividade = Date.now();
-function marcarAtividade() { ultimaAtividade = Date.now(); }
-function fecharAncioes(automatico) {
-  try { if (typeof s21SalvarAgora === 'function') s21SalvarAgora(); } catch (e) {}
-  try { if (typeof listaSalvarAgora === 'function') listaSalvarAgora(); } catch (e) {}
-  adminUnlocked = false;
-  switchMode('user');
-  var tf = document.getElementById('telaFechada');
-  if (tf) tf.style.display = 'flex';
-  if (!automatico) { try { window.close(); } catch (e) {} } // alguns apps instalados aceitam fechar
-}
-['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(ev) {
-  document.addEventListener(ev, marcarAtividade, { passive: true, capture: true });
-});
-function conferirBloqueio() {
-  if (currentMode === 'admin' && adminUnlocked && Date.now() - ultimaAtividade > MINUTOS_BLOQUEIO * 60000) fecharAncioes(true);
-}
-setInterval(conferirBloqueio, 30000);
-document.addEventListener('visibilitychange', function() { if (document.visibilityState === 'visible') conferirBloqueio(); });
-
 // ============= MODE =============
 function switchMode(mode) {
   if (mode === 'admin' && !adminUnlocked) {
@@ -3165,7 +2915,6 @@ function switchMode(mode) {
     return;
   }
   currentMode = mode;
-  if (mode === 'admin') { var tf = document.getElementById('telaFechada'); if (tf) tf.style.display = 'none'; marcarAtividade(); }
   document.querySelectorAll('.mode-btn').forEach((b, i) => {
     b.classList.toggle('active', (i === 0 && mode === 'user') || (i === 1 && mode === 'admin'));
   });
@@ -3199,47 +2948,20 @@ function mesRelatorioPadrao() {
   var ops = opcoesMesRelatorio();
   return new Date().getDate() <= DIA_FECHAMENTO ? ops[0] : ops[1]; // ate o dia 20: mes que passou
 }
-var anoGradeUser = null;
 function montarMesesUser() {
   var box = document.getElementById('mesGroupUser');
   if (!box) return;
-  var ref = mesRelatorioPadrao(), h = new Date();
-  if (!mesRefUser) mesRefUser = ref;
-  if (anoGradeUser === null) anoGradeUser = mesRefUser.ano;
-  var anoMin = ref.ano - 1, anoMax = h.getFullYear();
-  box.className = '';
+  if (!mesRefUser) mesRefUser = mesRelatorioPadrao();
   box.innerHTML = '';
-  var nav = document.createElement('div'); nav.className = 'ano-nav';
-  var ant = document.createElement('button'); ant.type = 'button'; ant.textContent = '‹'; ant.setAttribute('aria-label', 'Ano anterior');
-  var prox = document.createElement('button'); prox.type = 'button'; prox.textContent = '›'; prox.setAttribute('aria-label', 'Próximo ano');
-  var tit = document.createElement('span'); tit.textContent = anoGradeUser;
-  ant.disabled = anoGradeUser <= anoMin; prox.disabled = anoGradeUser >= anoMax;
-  ant.onclick = function() { anoGradeUser--; montarMesesUser(); };
-  prox.onclick = function() { anoGradeUser++; montarMesesUser(); };
-  nav.appendChild(ant); nav.appendChild(tit); nav.appendChild(prox);
-  box.appendChild(nav);
-  var membroSel = parseInt((document.getElementById('nomeSelect') || {}).value);
-  var grade = document.createElement('div'); grade.className = 'mes-grid';
-  for (var m = 0; m < 12; m++) {
-    (function(mes) {
-      var b = document.createElement('button'); b.type = 'button';
-      var futuro = anoGradeUser > h.getFullYear() || (anoGradeUser === h.getFullYear() && mes > h.getMonth());
-      var cls = 'mes-cel';
-      if (anoGradeUser === ref.ano && mes === ref.mes) cls += ' ref';
-      if (mesRefUser.ano === anoGradeUser && mesRefUser.mes === mes) cls += ' active';
-      if (membroSel && RELATORIOS.some(function(r) { var d = new Date(r.envio); return parseInt(r.id) === membroSel && d.getFullYear() === anoGradeUser && d.getMonth() === mes; })) cls += ' enviado';
-      b.className = cls;
-      b.textContent = MESES_NOME[mes].slice(0, 3);
-      b.title = MESES_NOME[mes] + ' de ' + anoGradeUser;
-      b.disabled = futuro;
-      b.onclick = function() { mesRefUser = { ano: anoGradeUser, mes: mes }; montarMesesUser(); loadMembros(); };
-      grade.appendChild(b);
-    })(m);
-  }
-  box.appendChild(grade);
+  opcoesMesRelatorio().forEach(function(o) {
+    var p = document.createElement('div');
+    p.className = 'pill' + (o.ano === mesRefUser.ano && o.mes === mesRefUser.mes ? ' active' : '');
+    p.textContent = MESES_NOME[o.mes] + ' de ' + o.ano;
+    p.onclick = function() { mesRefUser = o; montarMesesUser(); loadMembros(); };
+    box.appendChild(p);
+  });
   var pz = prazoDoMes(mesRefUser.ano, mesRefUser.mes), info = document.getElementById('prazoUser');
-  if (info) info.textContent = 'Selecionado: ' + MESES_NOME[mesRefUser.mes] + ' de ' + mesRefUser.ano + '. Prazo: até ' + pz.getDate() + ' de ' + MESES_NOME[pz.getMonth()] +
-    (pz.getFullYear() !== h.getFullYear() ? ' de ' + pz.getFullYear() : '') +
+  if (info) info.textContent = 'Prazo para enviar: até ' + pz.getDate() + ' de ' + MESES_NOME[pz.getMonth()] +
     (prazoVencido(mesRefUser.ano, mesRefUser.mes) ? ' (prazo encerrado: envie o quanto antes)' : '');
 }
 function dataDoMesRelatorio(ref) {
@@ -3252,12 +2974,9 @@ function jaEnviouEsteMes(membroId) {
   var ref = mesRefUser || mesRelatorioPadrao();
   return RELATORIOS.some(r => {
     const envio = new Date(r.envio);
-    return mesmoId(r.id, membroId) && envio.getMonth() === ref.mes && envio.getFullYear() === ref.ano;
+    return r.id === membroId && envio.getMonth() === ref.mes && envio.getFullYear() === ref.ano;
   });
 }
-
-function idNum(v) { var n = parseInt(v); return isNaN(n) ? String(v) : n; }
-function mesmoId(a, b) { return idNum(a) === idNum(b); }
 
 function getRelatoriosAtivos() {
   if (!mesFiltroAdmin) return RELATORIOS;
@@ -3267,7 +2986,6 @@ function getRelatoriosAtivos() {
 function loadMembros() {
   const grupo = document.getElementById('grupoSelect').value;
   const sel = document.getElementById('nomeSelect');
-  const antes = sel.value; // mantem o nome escolhido ao trocar de mes
   sel.innerHTML = '';
   if (!grupo) {
     sel.innerHTML = '<option value="">-- Selecione primeiro o grupo --</option>';
@@ -3284,7 +3002,6 @@ function loadMembros() {
     o.value = m.id;
     const enviou = jaEnviouEsteMes(m.id);
     o.textContent = enviou ? m.nome + ' (já enviou ' + MESES_NOME[(mesRefUser || mesRelatorioPadrao()).mes] + ')' : m.nome;
-    if (String(m.id) === antes) o.selected = true;
     sel.appendChild(o);
   });
 }
@@ -3331,7 +3048,7 @@ function submitRelatorio() {
   if (participouValue === null) { alert('Por favor, indique se participou de atividade.'); return; }
   if (!categoriaValue) { alert('Por favor, selecione a categoria de serviço.'); return; }
 
-  const membro = MEMBROS[grupo].find(m => mesmoId(m.id, nomeId));
+  const membro = MEMBROS[grupo].find(m => m.id === nomeId);
   const isPioneiro = categoriaValue === 'Regular' || categoriaValue === 'Auxiliar';
   const horas = (isPioneiro && participouValue) ? parseInt(document.getElementById('horasInput').value) || 0 : 0;
   const estudos = participouValue ? parseInt(document.getElementById('estudosInput').value) || 0 : 0;
@@ -3359,7 +3076,7 @@ function submitRelatorio() {
   var idxExistente = -1;
   for (var i = 0; i < RELATORIOS.length; i++) {
     var d = new Date(RELATORIOS[i].envio);
-    if (mesmoId(RELATORIOS[i].id, nomeId) &&
+    if (RELATORIOS[i].id === nomeId &&
         d.getMonth() === mesAtual &&
         d.getFullYear() === anoAtual) {
       idxExistente = i;
@@ -3410,7 +3127,7 @@ function resetForm() {
 // ============= ADMIN =============
 function getStatusColor(membroId) {
   const rel = getRelatoriosAtivos();
-  const submitted = rel.find(r => mesmoId(r.id, membroId));
+  const submitted = rel.find(r => r.id === membroId);
   if (submitted) return 'submitted';
   const isCurrentMonth = mesFiltroAdmin &&
     mesFiltroAdmin.ano === new Date().getFullYear() &&
@@ -3421,7 +3138,7 @@ function getStatusColor(membroId) {
 
 function getDotClass(membroId) {
   const rel = getRelatoriosAtivos();
-  const submitted = rel.find(r => mesmoId(r.id, membroId));
+  const submitted = rel.find(r => r.id === membroId);
   if (submitted) return 'green';
   const isCurrentMonth = mesFiltroAdmin &&
     mesFiltroAdmin.ano === new Date().getFullYear() &&
@@ -3432,6 +3149,7 @@ function getDotClass(membroId) {
 
 function getCatTag(cat) {
   const map = { Regular: 'cat-regular', Auxiliar: 'cat-auxiliar', Publicador: 'cat-publicador' };
+  if (!cat) return '';
   return `<span class="category-tag ${map[cat] || ''}">${cat}</span>`;
 }
 
@@ -3439,11 +3157,14 @@ function filterGrupo(el, grupo) {
   document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
   el.classList.add('active');
   filterAtivo = grupo;
+  ['filtroGrupos','filtroGrupos2'].forEach(function(i){ var b=document.getElementById(i); if(b) montarFiltroGrupos(b); });
   renderMemberList();
 }
 
 function renderMemberList() {
-  const list = document.getElementById('memberList');
+  ['memberList','memberList2'].forEach(function(i){ var el=document.getElementById(i); if(el) renderMemberListEm(el); });
+}
+function renderMemberListEm(list) {
   list.innerHTML = '';
 
   const grupos = filterAtivo === 'todos' ? Object.keys(MEMBROS) : [filterAtivo];
@@ -3460,7 +3181,7 @@ function renderMemberList() {
         <div class="member-row">
           <span class="member-name ${status}">${m.nome}</span>
           <div class="member-meta">
-            ${getCatTag(m.cat)}
+            ${getCatTag(m.cat || ((getRelatoriosAtivos().find(r => r.id === m.id) || {}).categoria))}
             <div class="status-dot ${dot}"></div>
           </div>
         </div>`;
@@ -3470,71 +3191,13 @@ function renderMemberList() {
   });
 }
 
-// Grades de meses do Admin por ANO DE SERVICO (set a ago), com a mesma regra do S-21:
-// vermelho = mais antigo (so aparece se tiver relatorios; pode apagar), azul = anterior, verde = atual.
-var anoGradeAdmin = null; // ano de inicio do ano de servico mostrado
-function navAnoAdmin(container, redesenhar) {
-  var atual = getAnoInicioAtual();
-  if (anoGradeAdmin === null) {
-    anoGradeAdmin = mesFiltroAdmin ? (mesFiltroAdmin.mes >= 8 ? mesFiltroAdmin.ano : mesFiltroAdmin.ano - 1) : atual;
-  }
-  var anos = getUltimosAnosServico(3, function(a){ return temRelatoriosNoAno(a); });
-  if (anos.indexOf(anoGradeAdmin) < 0) anoGradeAdmin = atual;
-  var nav = document.createElement('div');
-  nav.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:10px';
-  anos.forEach(function(a) {
-    var cor = corAnoS21(a), ativo = (a === anoGradeAdmin);
-    var b = document.createElement('button'); b.type = 'button';
-    b.textContent = getAnoServicoLabel(a);
-    b.style.cssText = 'padding:8px 14px;border:2px solid ' + cor + ';border-radius:8px;background:' + (ativo ? cor : 'white') +
-      ';color:' + (ativo ? 'white' : cor) + ';font-size:13px;font-weight:' + (ativo ? '700' : '600') + ';cursor:pointer;font-family:"DM Sans",sans-serif';
-    b.onclick = function() { anoGradeAdmin = a; redesenhar(); };
-    nav.appendChild(b);
-  });
-  container.appendChild(nav);
-  var per = document.createElement('div');
-  per.style.cssText = 'text-align:center;font-size:12px;color:#888;margin-bottom:8px';
-  per.textContent = 'Set/' + anoGradeAdmin + ' a Ago/' + (anoGradeAdmin + 1);
-  container.appendChild(per);
-  if (anoGradeAdmin < atual - 1) {
-    var del = document.createElement('button'); del.type = 'button';
-    del.textContent = '🗑️ Apagar ' + getAnoServicoLabel(anoGradeAdmin) + ' (todos os relatórios)';
-    del.style.cssText = 'display:block;margin:0 auto 10px;padding:8px 14px;background:white;color:var(--red);border:1.5px solid var(--red);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer';
-    del.onclick = function() { apagarAnoServicoTodo(anoGradeAdmin, redesenhar); };
-    container.appendChild(del);
-  }
-}
-// Mes i (0 a 11) do ano de servico mostrado: setembro ... agosto
-function mesGradeAdmin(i) {
-  var m = getAnosServico(anoGradeAdmin)[i];
-  return new Date(m.ano, m.mes, 1);
-}
-// Apaga todos os relatorios de um ano de servico (so o vermelho). Dados pessoais do S-21 continuam.
-function apagarAnoServicoTodo(anoInicio, redesenhar) {
-  var meses = getAnosServico(anoInicio), anoLabel = getAnoServicoLabel(anoInicio);
-  var noAno = function(r) {
-    var d = new Date(r.envio);
-    return meses.some(function(m){ return d.getMonth() === m.mes && d.getFullYear() === m.ano; });
-  };
-  var qtd = RELATORIOS.filter(noAno).length;
-  if (qtd === 0) { alert('Não há relatórios no ' + anoLabel + '.'); return; }
-  exigirChave('apagar todos os ' + qtd + ' relatórios do ' + anoLabel + ' (os dados pessoais do S-21 e os outros anos continuam)', function() {
-    RELATORIOS = RELATORIOS.filter(function(r){ return !noAno(r); });
-    salvarDados();
-    mostrarBannerS3(anoLabel + ' apagado.');
-    anoGradeAdmin = getAnoInicioAtual();
-    if (mesFiltroAdmin && noAno({ envio: new Date(mesFiltroAdmin.ano, mesFiltroAdmin.mes, 15).toISOString() })) mesFiltroAdmin = null;
-    redesenhar();
-  });
-}
-
 function renderMesSeletor() {
   const months = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
   const monthsFull = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
   const container = document.getElementById('mesSeletor');
   container.innerHTML = '';
 
-  // Mostra os 12 meses do ano de servico escolhido (setembro a agosto)
+  // Mostra os ultimos 12 meses sempre
   const agora = new Date();
   const mesesComDados = new Set(
     RELATORIOS.map(r => {
@@ -3543,22 +3206,18 @@ function renderMesSeletor() {
     })
   );
 
-  navAnoAdmin(container, renderMesSeletor);
-  const refAtual = mesRelatorioPadrao();
-
-  // Grid de meses (setembro a agosto)
+  // Grid de meses
   const grid = document.createElement('div');
   grid.style.cssText = 'display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px';
 
-  for (let i = 0; i < 12; i++) {
-    const d = mesGradeAdmin(i);
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(agora.getFullYear(), agora.getMonth() - i, 1);
     const ano = d.getFullYear();
     const mes = d.getMonth();
     const chave = ano + '-' + mes;
     const temDados = mesesComDados.has(chave);
     const isSelecionado = mesFiltroAdmin && mesFiltroAdmin.ano === ano && mesFiltroAdmin.mes === mes;
-    const isAtual = ano === refAtual.ano && mes === refAtual.mes;
-    const isFuturo = d > agora;
+    const isAtual = ano === agora.getFullYear() && mes === agora.getMonth();
 
     const btn = document.createElement('div');
     btn.style.cssText = [
@@ -3566,9 +3225,8 @@ function renderMesSeletor() {
       'border-radius:10px',
       'text-align:center',
       'cursor:pointer',
-      'border:2px solid ' + (isSelecionado ? 'var(--ink)' : isAtual ? 'var(--gold)' : temDados ? 'var(--sage)' : 'var(--border)'),
-      'opacity:' + (isFuturo && !temDados ? '0.4' : '1'),
-      'background:' + (isSelecionado ? 'var(--ink)' : temDados ? '#EAF2EE' : 'white'),
+      'border:2px solid ' + (isSelecionado ? 'var(--ink)' : temDados ? 'var(--sage)' : 'var(--border)'),
+      'background:' + (isSelecionado ? 'var(--ink)' : temDados ? 'rgba(52,211,153,.14)' : '#0B1A36'),
       'transition:all 0.15s',
       'position:relative'
     ].join(';');
@@ -3611,7 +3269,7 @@ function renderMesSeletor() {
 
   // Label do mes selecionado
   const labelAtual = document.createElement('div');
-  labelAtual.style.cssText = "text-align:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--ink);padding:8px 0 4px";
+  labelAtual.style.cssText = "text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;font-weight:600;color:var(--ink);padding:8px 0 4px";
   const mSel = mesFiltroAdmin ? mesFiltroAdmin.mes : agora.getMonth();
   const aSel = mesFiltroAdmin ? mesFiltroAdmin.ano : agora.getFullYear();
   labelAtual.textContent = 'Visualizando: ' + monthsFull[mSel] + ' de ' + aSel;
@@ -3621,8 +3279,8 @@ function renderMesSeletor() {
 function renderStats() {
   const rel = getRelatoriosAtivos();
   const allMembers = Object.values(MEMBROS).flat();
-  const submittedIds = new Set(rel.map(r => idNum(r.id)));
-  const pendente = allMembers.filter(m => !submittedIds.has(idNum(m.id))).length;
+  const submittedIds = new Set(rel.map(r => r.id));
+  const pendente = allMembers.filter(m => !submittedIds.has(m.id)).length;
 
   const regulares = rel.filter(r => r.categoria === 'Regular' && r.participou);
   const auxiliares = rel.filter(r => r.categoria === 'Auxiliar' && r.participou);
@@ -3776,7 +3434,7 @@ function renderNaoParticiparam() {
 
     membros.forEach(function(r) {
       var row = document.createElement('div');
-      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#FDECEA;border:1px solid var(--red);border-radius:8px;margin-bottom:5px';
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(251,113,133,.14);border:1px solid var(--red);border-radius:8px;margin-bottom:5px';
 
       var nome = document.createElement('span');
       nome.style.cssText = 'color:var(--red);font-size:14px;font-weight:600';
@@ -3816,11 +3474,11 @@ function renderNaoParticiparam() {
 }
 
 function renderPendentes() {
-  const submittedIds = new Set(getRelatoriosAtivos().map(r => idNum(r.id)));
+  const submittedIds = new Set(getRelatoriosAtivos().map(r => r.id));
   const allMembers = Object.entries(MEMBROS).flatMap(([grupo, membros]) =>
     membros.map(m => ({ ...m, grupo }))
   );
-  const pendentes = allMembers.filter(m => !submittedIds.has(idNum(m.id)));
+  const pendentes = allMembers.filter(m => !submittedIds.has(m.id));
   const container = document.getElementById('pendentesList');
 
   if (pendentes.length === 0) {
@@ -3842,7 +3500,7 @@ function renderPendentes() {
   if (mesAberto) {
     var _r = mesFiltroAdmin || mesRelatorioPadrao(), _pzA = prazoDoMes(_r.ano, _r.mes);
     var av = document.createElement('div');
-    av.style.cssText = 'background:#F4F2EE;border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#555';
+    av.style.cssText = 'background:#0D1F3F;border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#B6C6DE';
     av.innerHTML = '📅 Relatório de <strong>' + MESES_NOME[_r.mes] + '</strong>: o mês ainda está em andamento. ' +
       'Os relatórios serão entregues de <strong>1 a ' + _pzA.getDate() + ' de ' + MESES_NOME[_pzA.getMonth()] + '</strong>.';
     container.appendChild(av);
@@ -3850,7 +3508,7 @@ function renderPendentes() {
 
   if (mostrarLembrete) {
     const aviso = document.createElement('div');
-    aviso.style.cssText = 'background:#FBF5E5;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:var(--warm)';
+    aviso.style.cssText = 'background:rgba(56,189,248,.12);border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:var(--warm)';
     var _ref = mesFiltroAdmin || mesRelatorioPadrao(), _pz = prazoDoMes(_ref.ano, _ref.mes);
     var _pzTxt = String(_pz.getDate()).padStart(2,'0') + '/' + String(_pz.getMonth()+1).padStart(2,'0');
     var _hj = new Date(); _hj = new Date(_hj.getFullYear(), _hj.getMonth(), _hj.getDate());
@@ -3878,7 +3536,7 @@ function renderPendentes() {
     membros.forEach(function(m) {
       const cor = { aberto: 'var(--ink)', prazo: 'var(--blue)', atrasado: 'var(--red)' }[estadoMesAdmin()];
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:white;border:1px solid var(--border);border-radius:8px;margin-bottom:4px;gap:8px';
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#0B1A36;border:1px solid var(--border);border-radius:8px;margin-bottom:4px;gap:8px';
 
       const nome = document.createElement('span');
       nome.style.cssText = 'color:' + cor + ';font-size:13px;font-weight:500;flex:1';
@@ -3979,7 +3637,7 @@ function moverMembro(id, gOrigem, gDestino) {
   var agora = new Date();
   RELATORIOS.forEach(function(r) {
     var d = new Date(r.envio);
-    if (mesmoId(r.id, id) && d.getMonth() === agora.getMonth() && d.getFullYear() === agora.getFullYear()) r.grupo = gDestino;
+    if (r.id === id && d.getMonth() === agora.getMonth() && d.getFullYear() === agora.getFullYear()) r.grupo = gDestino;
   });
   salvarMembros(); salvarDados();
   renderGerenciarGrupos(); reconstruirGrupoSelect(); loadMembros();
@@ -3995,7 +3653,7 @@ function renderGerenciarGrupos() {
       var d = document.createElement('div');
       d.className = 'card'; d.style.cssText = 'padding:12px 14px;margin-bottom:10px';
       d.innerHTML = '<div style="font-weight:600;margin-bottom:6px">' + g + ' (' + (MEMBROS[g] || []).length + ')</div>' +
-        '<div style="font-size:13px;color:#555;line-height:1.7">' + (MEMBROS[g] || []).map(function(m){ return String(m.nome).replace(/</g,'&lt;'); }).join(' · ') + '</div>';
+        '<div style="font-size:13px;color:#B6C6DE;line-height:1.7">' + (MEMBROS[g] || []).map(function(m){ return String(m.nome).replace(/</g,'&lt;'); }).join(' · ') + '</div>';
       container.appendChild(d);
     });
     return;
@@ -4030,7 +3688,7 @@ function renderGerenciarGrupos() {
 
     const inputGrupo = document.createElement('input');
     inputGrupo.value = grupo;
-    inputGrupo.style.cssText = "font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;border:1.5px solid var(--border);border-radius:6px;padding:5px 10px;width:180px;background:white";
+    inputGrupo.style.cssText = "font-family:'Space Grotesk',Inter,sans-serif;font-size:17px;font-weight:600;border:1.5px solid var(--border);border-radius:6px;padding:5px 10px;width:180px;background:#0B1A36";
 
     const btnRenomear = document.createElement('button');
     btnRenomear.textContent = '✏️ Renomear';
@@ -4047,7 +3705,7 @@ function renderGerenciarGrupos() {
 
     const btnExcluirGrupo = document.createElement('button');
     btnExcluirGrupo.textContent = '🗑️ Excluir Grupo';
-    btnExcluirGrupo.style.cssText = 'padding:6px 12px;background:#FDECEA;color:var(--red);border:1px solid var(--red);border-radius:6px;font-size:12px;font-weight:500;cursor:pointer';
+    btnExcluirGrupo.style.cssText = 'padding:6px 12px;background:rgba(251,113,133,.14);color:var(--red);border:1px solid var(--red);border-radius:6px;font-size:12px;font-weight:500;cursor:pointer';
     btnExcluirGrupo.onclick = (function(g){ return function(){
       exigirChave('excluir o grupo "' + g + '" e os nomes dentro dele', function() {
         delete MEMBROS[g];
@@ -4075,17 +3733,17 @@ function renderGerenciarGrupos() {
     } else {
       membros.forEach(function(m, mi) {
         const row = document.createElement('div');
-        row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:7px 10px;background:#FAFAF7;border:1px solid var(--border);border-radius:8px;margin-bottom:6px';
+        row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:7px 10px;background:#0D1F3F;border:1px solid var(--border);border-radius:8px;margin-bottom:6px';
 
         const inputNome = document.createElement('input');
         inputNome.value = m.nome;
         inputNome.placeholder = 'Nome';
-        inputNome.style.cssText = 'flex:1;min-width:100px;font-size:13px;border:1.5px solid var(--border);border-radius:6px;padding:4px 8px;background:white';
+        inputNome.style.cssText = 'flex:1;min-width:100px;font-size:13px;border:1.5px solid var(--border);border-radius:6px;padding:4px 8px;background:#0B1A36';
 
         const inputTel = document.createElement('input');
         inputTel.value = m.tel || '';
         inputTel.placeholder = '📱 ex: 5511999998888';
-        inputTel.style.cssText = 'width:150px;font-size:12px;border:1.5px solid var(--border);border-radius:6px;padding:4px 8px;background:white';
+        inputTel.style.cssText = 'width:150px;font-size:12px;border:1.5px solid var(--border);border-radius:6px;padding:4px 8px;background:#0B1A36';
 
         const btnSalvar = document.createElement('button');
         btnSalvar.textContent = '✔ Salvar';
@@ -4097,14 +3755,14 @@ function renderGerenciarGrupos() {
           if (!mb) return;
           mb.nome = novoNome;
           mb.tel = inpTel.value.replace(/[^0-9]/g,'');
-          RELATORIOS.forEach(function(r){ if(mesmoId(r.id, id)) r.nome=novoNome; });
+          RELATORIOS.forEach(function(r){ if(r.id===id) r.nome=novoNome; });
           salvarMembros(); salvarDados(); renderGerenciarGrupos(); loadMembros();
         }; })(grupo, m.id, inputNome, inputTel);
 
         // Mover para outro grupo: mantem o mesmo cadastro (S-21 e relatorios continuam ligados)
         const selMover = document.createElement('select');
         selMover.title = 'Mover para outro grupo';
-        selMover.style.cssText = 'padding:4px 6px;font-size:12px;border:1.5px solid var(--blue);color:var(--blue);border-radius:6px;background:white;cursor:pointer;max-width:150px';
+        selMover.style.cssText = 'padding:4px 6px;font-size:12px;border:1.5px solid var(--blue);color:var(--blue);border-radius:6px;background:#0B1A36;cursor:pointer;max-width:150px';
         var optTit = document.createElement('option');
         optTit.value = ''; optTit.textContent = 'Mover para...';
         selMover.appendChild(optTit);
@@ -4125,7 +3783,7 @@ function renderGerenciarGrupos() {
 
         const btnExcluir = document.createElement('button');
         btnExcluir.textContent = '✕ Excluir';
-        btnExcluir.style.cssText = 'padding:4px 10px;background:#FDECEA;color:var(--red);border:1px solid var(--red);border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap';
+        btnExcluir.style.cssText = 'padding:4px 10px;background:rgba(251,113,133,.14);color:var(--red);border:1px solid var(--red);border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap';
         btnExcluir.onclick = (function(g, id){ return function(){
           exigirChave('excluir este publicador (o cartão S-21 dele deixará de aparecer; se ele só mudou de grupo, use Mover para...)', function() {
             MEMBROS[g] = MEMBROS[g].filter(function(x){ return x.id!==id; });
@@ -4219,12 +3877,12 @@ function linkDoForm(tipo) { return tipo === 'Pub' ? gerarLinkPublicador() : gera
 function preencherLinksForms() {
   ['Pub', 'Ind'].forEach(function(t) {
     var el = document.getElementById('linkForm' + t);
-    if (el) el.value = linkDoForm(t) || 'Disponível quando o site estiver publicado (GitHub Pages ou Netlify)';
+    if (el) el.value = linkDoForm(t) || 'Disponível quando o site estiver publicado no Netlify';
   });
 }
 function copiarLinkForm(tipo) {
   var link = linkDoForm(tipo);
-  if (!link) { alert('O link fica disponível quando o site estiver publicado (GitHub Pages ou Netlify).'); return; }
+  if (!link) { alert('O link fica disponível quando o site estiver publicado no Netlify.'); return; }
   function ok() { mostrarBannerS3('Link copiado! Cole no WhatsApp ou onde quiser.'); }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(link).then(ok, function(){ copiarAntigo(link); ok(); });
@@ -4236,7 +3894,7 @@ function copiarAntigo(texto) {
 }
 function abrirLinkForm(tipo) {
   var link = linkDoForm(tipo);
-  if (!link) { alert('O link fica disponível quando o site estiver publicado (GitHub Pages ou Netlify).'); return; }
+  if (!link) { alert('O link fica disponível quando o site estiver publicado no Netlify.'); return; }
   abrirLink(link);
 }
 
@@ -4291,7 +3949,7 @@ function mostrarQRCode() {
   var url = window.location.href;
   if (url.startsWith('blob:') || url.startsWith('file:') || url === 'about:blank') {
     container.style.display = 'block';
-    container.innerHTML = '<div style="background:#FBF5E5;border:1px solid var(--gold);border-radius:8px;padding:14px;font-size:13px;color:var(--warm);text-align:left">' +
+    container.innerHTML = '<div style="background:rgba(56,189,248,.12);border:1px solid var(--gold);border-radius:8px;padding:14px;font-size:13px;color:var(--warm);text-align:left">' +
       '<strong>Como compartilhar:</strong><br><br>' +
       '1. Clique em <strong>Baixar versão Publicador</strong><br>' +
       '2. Envie o arquivo <strong>relatório-publicador.html</strong> pelo WhatsApp ou email<br>' +
@@ -4320,145 +3978,15 @@ function switchAdminTab(tab) {
   if (tabEl) tabEl.classList.add('active');
   // Find the button
   document.querySelectorAll('.admin-tab').forEach(function(b) {
-    if (b.getAttribute('onclick') && b.getAttribute('onclick').indexOf(tab) !== -1) {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick') === "switchAdminTab('" + tab + "')") {
       b.classList.add('active');
     }
   });
   // Render specific tab content
   if (tab === 'resumo') { renderMesSeletor(); renderStats(); }
   if (tab === 'historico') { renderMesSeletorHist(); renderTable(); }
-  if (tab === 'compilacao') renderCompilacao();
   if (tab === 'publicadores') { reconstruirGrupoSelect(); renderMemberList(); }
   if (tab === 'administracao') { renderGerenciarGrupos(); carregarLinkSalvo(); }
-}
-
-// ============= COMPILACAO =============
-// Lista dos relatorios do mes na ORDEM DE CHEGADA, separada em tres quadros:
-// Pioneiros Regulares, Pioneiros Auxiliares e Publicadores (cada um no seu quadro).
-var compMes = null, compLinhas = [];
-// Botao para trocar a categoria do relatorio quando a pessoa marcou errado no formulario
-// (ex.: foi pioneira auxiliar mas enviou como publicadora)
-var compCorrigir = false; // botoes de correcao so aparecem quando o ancião liga "Corrigir categorias"
-function acaoCompilacao(r, ehPioneiroQuadro) {
-  if (r.categoria === 'Regular') return '';
-  var cita = !ehPioneiroQuadro && /pionei?r[oa]s?\s+auxiliar/i.test(String(r.obs || ''));
-  if (!compCorrigir && !cita) return '';
-  var i = compLinhas.push(r) - 1;
-  var st = 'display:inline-block;margin:4px 0 0 8px;padding:4px 10px;font-size:12px;border-radius:6px;cursor:pointer;white-space:nowrap;';
-  return ehPioneiroQuadro
-    ? '<button type="button" onclick="compTrocarCategoria(' + i + ',\'Publicador\')" title="Use se a pessoa NÃO foi pioneira auxiliar neste mês" style="' + st + 'border:1px solid #bbb;background:white;color:#666">Mudar para Publicador</button>'
-    : '<button type="button" onclick="compTrocarCategoria(' + i + ',\'Auxiliar\')" title="Use se a pessoa foi pioneira auxiliar neste mês mas enviou como publicador" style="' + st +
-      (cita ? 'border:1.5px solid #2E7D32;background:#EAF5EA;color:#2E7D32;font-weight:700">⚠️ Foi pioneiro auxiliar? Mudar' : 'border:1px solid #bbb;background:white;color:#666">Mudar para Pioneiro Auxiliar') + '</button>';
-}
-function compTrocarCategoria(i, nova) {
-  if (!podeEditar()) { avisoSoResponsavel('mudar a categoria do relatório'); return; }
-  var r = compLinhas[i]; if (!r) return;
-  if (nova === 'Auxiliar') {
-    var sug = (String(r.obs || '').match(/(\d+)\s*h/i) || [])[1] || r.horas || '';
-    var h = prompt('Mudar ' + r.nome + ' para Pioneiro Auxiliar neste mês.\n\nQuantas horas?', sug);
-    if (h === null) return;
-    h = parseInt(h);
-    if (isNaN(h) || h < 0) { alert('Digite o número de horas.'); return; }
-    r.categoria = 'Auxiliar'; r.horas = h; r.participou = true;
-  } else {
-    if (!confirm('Mudar ' + r.nome + ' para Publicador neste mês? As horas serão apagadas.')) return;
-    r.categoria = 'Publicador'; r.horas = 0;
-  }
-  salvarDados();
-  renderCompilacao();
-}
-function compMudarMes(passo) {
-  if (!compMes) compMes = mesRelatorioPadrao();
-  var d = new Date(compMes.ano, compMes.mes + passo, 1);
-  compMes = { ano: d.getFullYear(), mes: d.getMonth() };
-  renderCompilacao();
-}
-function renderCompilacao() {
-  if (!compMes) compMes = mesRelatorioPadrao();
-  var MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  document.getElementById('compMesLabel').textContent = MESES[compMes.mes] + ' de ' + compMes.ano;
-  var bc = document.getElementById('compBtnCorrigir');
-  if (bc) { bc.textContent = compCorrigir ? '✔️ Concluir correções' : '✏️ Corrigir categorias'; bc.style.background = compCorrigir ? '#FBF0D9' : 'white'; }
-  var quando = function(r) { return new Date(r.enviadoEm || r.envio).getTime(); };
-  var rel = getRelatoriosDoMes(compMes.ano, compMes.mes).sort(function(a, b) { return quando(a) - quando(b); });
-  var fmtData = function(r) { var d = new Date(r.enviadoEm || r.envio); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); };
-  var sim = function(r) { var p = r.participou === true || r.participou === 'true'; return p ? '<span style="color:var(--sage);font-weight:700">O</span>' : '<span style="color:var(--red);font-weight:700">X</span>'; };
-  var ehAux = function(r) { return r.categoria === 'Auxiliar' || r.categoria === 'Pioneiro Auxiliar'; };
-  var th = 'padding:9px 10px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;text-align:left;background:var(--ink);color:var(--cream);white-space:nowrap';
-  var td = 'padding:9px 10px;font-size:14px;border-bottom:1px solid var(--border);vertical-align:top';
-  compLinhas = [];
-  function quadro(titulo, lista, horas) {
-    var h = '<div class="section-divider" style="margin-top:18px">' + titulo + ' <span style="font-size:14px;color:#888;font-family:\'DM Sans\',sans-serif">(' + lista.length + ')</span></div>';
-    if (!lista.length) return h + '<div style="color:#aaa;font-size:13px;padding:6px 2px 10px">Ninguém enviou ainda.</div>';
-    var totH = 0, totE = 0;
-    h += '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:white"><table style="width:100%;border-collapse:collapse;min-width:520px"><thead><tr>' +
-      '<th style="' + th + ';width:36px">#</th><th style="' + th + '">Data</th><th style="' + th + '">Nome</th>' +
-      '<th style="' + th + ';text-align:center">Participou</th><th style="' + th + ';text-align:center">Estudos</th>' +
-      (horas ? '<th style="' + th + ';text-align:center">Horas</th>' : '') + '<th style="' + th + '">Observação</th></tr></thead><tbody>';
-    lista.forEach(function(r, i) {
-      var hr = parseInt(r.horas) || 0, e = parseInt(r.estudos) || 0;
-      totH += hr; totE += e;
-      h += '<tr><td style="' + td + ';color:#999">' + (i + 1) + '</td><td style="' + td + ';white-space:nowrap">' + fmtData(r) + '</td>' +
-        '<td style="' + td + ';font-weight:600">' + esc(r.nome) + '</td>' +
-        '<td style="' + td + ';text-align:center">' + sim(r) + '</td><td style="' + td + ';text-align:center">' + (e || '') + '</td>' +
-        (horas ? '<td style="' + td + ';text-align:center">' + (hr || '') + '</td>' : '') +
-        '<td style="' + td + ';color:#555">' + esc(r.obs || '') + acaoCompilacao(r, horas) + '</td></tr>';
-    });
-    h += '<tr style="background:#FAF6EC;font-weight:700"><td style="' + td + '" colspan="4">Total</td><td style="' + td + ';text-align:center">' + totE + '</td>' +
-      (horas ? '<td style="' + td + ';text-align:center">' + totH + '</td>' : '') + '<td style="' + td + '"></td></tr>';
-    return h + '</tbody></table></div>';
-  }
-  var html = '';
-  // 1) Publicadores: um quadro para cada grupo
-  var pubs = rel.filter(function(r) { return r.categoria !== 'Regular' && !ehAux(r); });
-  var grupos = Object.keys(MEMBROS);
-  pubs.forEach(function(r) { if (r.grupo && grupos.indexOf(r.grupo) < 0) grupos.push(r.grupo); });
-  grupos.forEach(function(g) { html += quadro('📍 Grupo ' + esc(g), pubs.filter(function(r) { return r.grupo === g; }), false); });
-  var semGrupo = pubs.filter(function(r) { return !r.grupo; });
-  if (semGrupo.length) html += quadro('📍 Sem grupo', semGrupo, false);
-  // 2) Pioneiros Regulares e 3) Pioneiros Auxiliares: listas unicas, sem grupo
-  html += quadro('🟤 Pioneiros Regulares', rel.filter(function(r) { return r.categoria === 'Regular'; }), true);
-  html += quadro('🟢 Pioneiros Auxiliares', rel.filter(ehAux), true);
-
-  // 4) Quem NAO entregou: aparece depois do prazo (dia 10 do mes seguinte), no mesmo formato
-  var prazo = prazoDoMes(compMes.ano, compMes.mes);
-  var pzTxt = String(prazo.getDate()).padStart(2, '0') + '/' + String(prazo.getMonth() + 1).padStart(2, '0');
-  html += '<div class="section-divider" style="margin-top:34px;color:var(--red)">⛔ Não entregaram até ' + pzTxt + '</div>';
-  if (new Date() <= prazo) {
-    html += '<div style="color:#888;font-size:13px;padding:6px 2px 10px">Ainda dentro do prazo. A lista de quem não entregou aparece aqui depois do dia ' + pzTxt + '.</div>';
-  } else {
-    var enviaram = new Set(rel.map(function(r) { return idNum(r.id); }));
-    var CH = mapaChegadas(), mesIdx = compMes.ano * 12 + compMes.mes;
-    var faltam = [];
-    Object.keys(MEMBROS).forEach(function(g) {
-      (MEMBROS[g] || []).forEach(function(m) {
-        if (enviaram.has(idNum(m.id))) return;
-        var ch = CH[String(parseInt(m.id))];
-        if (ch !== undefined && ch > mesIdx) return; // ainda nao era da congregacao
-        faltam.push({ nome: m.nome, grupo: g, cat: m.cat || 'Publicador' });
-      });
-    });
-    var tabelaFaltam = function(titulo, lista) {
-      var h = '<div style="font-family:\'Cormorant Garamond\',serif;font-size:19px;font-weight:600;margin:14px 0 6px">' + titulo + ' <span style="font-size:14px;color:#888;font-family:\'DM Sans\',sans-serif">(' + lista.length + ')</span></div>';
-      if (!lista.length) return h + '<div style="color:var(--sage);font-size:13px;padding:2px 2px 8px">✅ Todos entregaram.</div>';
-      h += '<div style="overflow-x:auto;border:1px solid #E8C4BE;border-radius:10px;background:white"><table style="width:100%;border-collapse:collapse"><thead><tr>' +
-        '<th style="' + th + ';background:#8E2F22;width:36px">#</th><th style="' + th + ';background:#8E2F22">Nome</th></tr></thead><tbody>';
-      lista.forEach(function(m, i) {
-        h += '<tr><td style="' + td + ';color:#999">' + (i + 1) + '</td><td style="' + td + ';font-weight:600;color:var(--red)">' + esc(m.nome) + '</td></tr>';
-      });
-      return h + '</tbody></table></div>';
-    };
-    if (!faltam.length) html += '<div style="color:var(--sage);font-size:14px;padding:6px 2px 10px">✅ Todos entregaram o relatório deste mês.</div>';
-    else {
-      Object.keys(MEMBROS).forEach(function(g) {
-        var l = faltam.filter(function(m) { return m.grupo === g && m.cat !== 'Regular'; });
-        if (l.length) html += tabelaFaltam('📍 Grupo ' + esc(g), l);
-      });
-      var reg = faltam.filter(function(m) { return m.cat === 'Regular'; });
-      if (reg.length) html += tabelaFaltam('🟤 Pioneiros Regulares', reg);
-    }
-  }
-  document.getElementById('compConteudo').innerHTML = html;
 }
 
 function renderMesSeletorHist() {
@@ -4470,21 +3998,18 @@ function renderMesSeletorHist() {
   container.innerHTML = '';
   var agora = new Date();
   var mesesComDados = new Set(RELATORIOS.map(function(r){ var d=new Date(r.envio); return d.getFullYear()+'-'+d.getMonth(); }));
-  navAnoAdmin(container, renderMesSeletorHist);
-  var refAtual = mesRelatorioPadrao();
   var grid = document.createElement('div');
   grid.style.cssText = 'display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px';
-  for (var i=0;i<12;i++) {
+  for (var i=11;i>=0;i--) {
     (function(idx){
-      var d = mesGradeAdmin(idx);
+      var d = new Date(agora.getFullYear(), agora.getMonth()-idx, 1);
       var ano = d.getFullYear(); var mes = d.getMonth();
       var chave = ano+'-'+mes;
       var temDados = mesesComDados.has(chave);
       var isSel = mesFiltroAdmin && mesFiltroAdmin.ano===ano && mesFiltroAdmin.mes===mes;
-      var isAtual = ano===refAtual.ano && mes===refAtual.mes;
-      var isFuturo = d > agora;
+      var isAtual = ano===agora.getFullYear() && mes===agora.getMonth();
       var btn = document.createElement('div');
-      btn.style.cssText = 'padding:10px 6px;border-radius:10px;text-align:center;cursor:pointer;border:2px solid '+(isSel?'var(--ink)':isAtual?'var(--gold)':temDados?'var(--sage)':'var(--border)')+';background:'+(isSel?'var(--ink)':temDados?'#EAF2EE':'white')+';opacity:'+(isFuturo&&!temDados?'0.4':'1')+';transition:all 0.15s';
+      btn.style.cssText = 'padding:10px 6px;border-radius:10px;text-align:center;cursor:pointer;border:2px solid '+(isSel?'var(--ink)':temDados?'var(--sage)':'var(--border)')+';background:'+(isSel?'var(--ink)':temDados?'rgba(52,211,153,.14)':'#0B1A36')+';transition:all 0.15s';
       var ml = document.createElement('div'); ml.style.cssText='font-size:13px;font-weight:600;color:'+(isSel?'var(--cream)':'var(--ink)'); ml.textContent=months[mes];
       var al = document.createElement('div'); al.style.cssText='font-size:10px;color:'+(isSel?'#ccc':'#999')+';margin-top:2px'; al.textContent=ano;
       btn.appendChild(ml); btn.appendChild(al);
@@ -4496,7 +4021,7 @@ function renderMesSeletorHist() {
   }
   container.appendChild(grid);
   var lbl = document.createElement('div');
-  lbl.style.cssText = "text-align:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--ink);padding:8px 0 4px";
+  lbl.style.cssText = "text-align:center;font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;font-weight:600;color:var(--ink);padding:8px 0 4px";
   var mSel = mesFiltroAdmin?mesFiltroAdmin.mes:agora.getMonth();
   var aSel = mesFiltroAdmin?mesFiltroAdmin.ano:agora.getFullYear();
   lbl.textContent = 'Visualizando: '+monthsFull[mSel]+' de '+aSel;
@@ -4521,15 +4046,7 @@ var s21Desbloqueado = true;
 
 function verificarPinS21() {
   var val = document.getElementById('s21PinInput').value;
-  if (val.length !== 5) return;
-  conferirPin(val).then(function(ok) { if (ok) verificarPinS21Ok(); else verificarPinS21Erro(); });
-}
-function verificarPinS21Erro() {
-  var e = document.getElementById('s21PinError'); if (e) e.style.display = 'block';
-  document.getElementById('s21PinInput').value = '';
-}
-function verificarPinS21Ok() {
-  {
+  if (val === getAdminPin()) {
     s21Desbloqueado = true;
     document.getElementById('s21LockScreen').style.display = 'none';
     document.getElementById('s21Conteudo').style.display = 'block';
@@ -4541,6 +4058,9 @@ function verificarPinS21Ok() {
       o.value = g; o.textContent = g;
       sel.appendChild(o);
     });
+  } else if (val.length === 5) {
+    document.getElementById('s21PinError').style.display = 'block';
+    document.getElementById('s21PinInput').value = '';
   }
 }
 
@@ -4605,28 +4125,13 @@ function getAnoServicoLabel(anoInicio) {
 // Offset de anos para navegacao alem dos 5 anos padrao
 var s21AnoOffset = 0;
 
-// S-21 mostra 3 anos de servico: o atual (verde), o anterior (azul, ja enviado)
-// e o retrasado (vermelho, pode ser apagado com as duas chaves).
-function getUltimosAnosServico(n, temDados) {
-  var a = getAnoInicioAtual();
-  var anos = [a - 2, a - 1, a];
-  // O ano vermelho so aparece enquanto ainda tiver relatorios; depois de apagado, some
-  if (typeof temDados === 'function' && !temDados(a - 2)) anos.shift();
+function getUltimosAnosServico(n) {
+  var anoAtual = getAnoInicioAtual() + s21AnoOffset;
+  var anos = [];
+  for (var i = 0; i < n; i++) {
+    anos.push(anoAtual + i);
+  }
   return anos;
-}
-function temRelatoriosNoAno(anoInicio, filtro) {
-  var meses = getAnosServico(anoInicio);
-  return RELATORIOS.some(function(r) {
-    if (filtro && !filtro(r)) return false;
-    var d = new Date(r.envio);
-    return meses.some(function(m){ return d.getMonth() === m.mes && d.getFullYear() === m.ano; });
-  });
-}
-function corAnoS21(anoInicio) {
-  var a = getAnoInicioAtual();
-  if (anoInicio >= a) return '#2E7D32';      // atual: verde
-  if (anoInicio === a - 1) return '#1565C0'; // anterior: azul
-  return '#C0392B';                          // mais antigo: vermelho
 }
 
 // Busca relatorio do publicador em determinado mes/ano
@@ -4665,7 +4170,7 @@ function carregarPublicadoresS21() {
   var sel = document.getElementById('s21PublicadorSelect');
   sel.innerHTML = '<option value="">— Selecione o publicador —</option>';
   document.getElementById('s21CardContainer').innerHTML = '';
-  var listaS21 = listaS21Grupo(grupo);
+  var listaS21 = grupo === '__inativos' ? lerLista('inativos') : MEMBROS[grupo];
   if (!grupo || !listaS21) return;
   listaS21.forEach(function(m) {
     var o = document.createElement('option');
@@ -4680,7 +4185,14 @@ function abrirS21() {
   var grupo = document.getElementById('s21GrupoSelect').value;
   var membroId = parseInt(document.getElementById('s21PublicadorSelect').value);
   if (!membroId || !grupo) return;
-  var membro = (listaS21Grupo(grupo) || []).find(function(m){ return parseInt(m.id) === membroId; });
+  // Debug: log relatorios encontrados para este membro
+  var mesesDebug = getAnosServico();
+  console.log('Abrindo S21 para membroId:', membroId, 'grupo:', grupo);
+  console.log('Total RELATÓRIOS:', RELATORIOS.length);
+  RELATORIOS.forEach(function(r) {
+    console.log('  relatorio:', r.id, typeof r.id, r.nome, new Date(r.envio).toLocaleDateString(), 'participou:', r.participou, 'estudos:', r.estudos, 'horas:', r.horas);
+  });
+  var membro = (grupo === '__inativos' ? lerLista('inativos') : (MEMBROS[grupo] || [])).find(function(m){ return parseInt(m.id) === membroId; });
   if (!membro) return;
 
   var dados = carregarS21Dados();
@@ -4702,8 +4214,8 @@ function abrirS21() {
   });
 
   // Seletor de ano de servico (5 anos)
-  var anos = getUltimosAnosServico(5, function(a){ return temRelatoriosNoAno(a, function(r){ return parseInt(r.id) === membroId; }); });
-  var anoSelecionado = anos[anos.length - 1]; // começa pelo ano atual
+  var anos = getUltimosAnosServico(5);
+  var anoSelecionado = anos[0]; // começa pelo mais recente
 
   // Tabs de ano
   var anoTabsWrap = document.createElement('div');
@@ -4713,13 +4225,10 @@ function abrirS21() {
     anoSelecionado = anoInicio;
     // Atualiza estilo das tabs
     anoTabsWrap.querySelectorAll('button').forEach(function(b) {
-      if (!b.dataset.ano) return;
       var isAtivo = parseInt(b.dataset.ano) === anoInicio;
-      var cor = corAnoS21(parseInt(b.dataset.ano));
-      b.style.background = isAtivo ? cor : 'white';
-      b.style.color = isAtivo ? 'white' : cor;
-      b.style.borderColor = cor;
-      b.style.fontWeight = isAtivo ? '700' : '600';
+      b.style.background = isAtivo ? 'var(--ink)' : '#0B1A36';
+      b.style.color = isAtivo ? 'var(--cream)' : 'var(--ink)';
+      b.style.borderColor = isAtivo ? 'var(--ink)' : 'var(--border)';
     });
     // Renderiza a tabela do ano selecionado
     var tabelaContainer = document.getElementById('s21TabelaContainer');
@@ -4743,9 +4252,7 @@ function abrirS21() {
       '<th>Observações</th>' +
       '</tr></thead>';
     var tbody = document.createElement('tbody');
-    var totEstudos = 0, totHoras = 0, totCred = 0;
-    // Credito de horas: so pioneiro regular ou pioneiro auxiliar continuo
-    var ehPioneiro = !!(info.pionReg || info.auxCont);
+    var totEstudos = 0, totHoras = 0;
 
     meses.forEach(function(m) {
       var chaveRel = m.mes + '_' + m.ano;
@@ -4756,11 +4263,10 @@ function abrirS21() {
       var obsBase = rel ? (rel.obs || '') : '';
       var naoParticipou = rel && !participou;
       var isAux = rel && (rel.categoria === 'Auxiliar' || rel.categoria === 'Pioneiro Auxiliar');
-      var cred = ehPioneiro ? creditoRel(rel) : 0;
-      if (rel) { totEstudos += estudos; totHoras += horas; totCred += cred; }
+      if (rel) { totEstudos += estudos; totHoras += horas; }
 
       var tr = document.createElement('tr');
-      if (naoParticipou) tr.style.background = '#FFF5F5';
+      if (naoParticipou) tr.style.background = 'rgba(251,113,133,.10)';
 
       var tdMes = document.createElement('td');
       tdMes.style.cssText = 'text-align:left;padding-left:8px;font-weight:500';
@@ -4809,20 +4315,6 @@ function abrirS21() {
         tdObs.appendChild(inpObs3);
       }
 
-      // Credito de horas fica na coluna Observacoes (nao se mistura com as horas de campo)
-      if (ehPioneiro) {
-        var credWrap = document.createElement('div');
-        credWrap.style.cssText = 'display:flex;align-items:center;gap:5px;margin-top:4px;font-size:11px;color:#8a6d00';
-        credWrap.innerHTML = '<span>Crédito de horas:</span>';
-        var inpCred = document.createElement('input');
-        inpCred.type = 'number'; inpCred.id = 's21_cred_' + m.mes + '_' + m.ano;
-        inpCred.value = cred || ''; inpCred.min = '0'; inpCred.placeholder = '0';
-        inpCred.title = 'Crédito de horas (escola de pioneiros, assembleia, congresso, hospedagem...)';
-        inpCred.style.cssText = 'width:52px;font-size:11px;border:1px dashed #C9A227;border-radius:4px;padding:2px 4px';
-        credWrap.appendChild(inpCred);
-        tdObs.appendChild(credWrap);
-      }
-
       tr.appendChild(tdMes); tr.appendChild(tdPart); tr.appendChild(tdEst);
       tr.appendChild(tdAux); tr.appendChild(tdHrs); tr.appendChild(tdObs);
       tbody.appendChild(tr);
@@ -4832,8 +4324,7 @@ function abrirS21() {
     var trTotal = document.createElement('tr');
     trTotal.className = 's21-total-row';
     trTotal.innerHTML = '<td colspan="2" style="text-align:right">Total</td>' +
-      '<td id="s21_tot_est_' + meses[0].ano + '">' + totEstudos + '</td><td></td><td id="s21_tot_hrs_' + meses[0].ano + '">' + totHoras + '</td>' +
-      '<td id="s21_tot_obs_' + meses[0].ano + '" style="text-align:left;font-size:12px">' + textoCreditoTotal(totCred, totHoras) + '</td>';
+      '<td>' + totEstudos + '</td><td></td><td>' + totHoras + '</td><td></td>';
     tbody.appendChild(trTotal);
     table.appendChild(tbody);
     tabelaContainer.appendChild(table);
@@ -4878,11 +4369,11 @@ function abrirS21() {
     btnBar2.appendChild(btnPrint2);
     btnBar2.appendChild(btnWA2);
     btnBar2.appendChild(btnGm2);
-    // Apagar: so o ano em vermelho (o atual e o anterior ficam protegidos)
-    if (anoInicio < getAnoInicioAtual() - 1) {
+    // Apagar: so anos de servico ja encerrados (nunca o atual)
+    if (anoInicio < getAnoInicioAtual()) {
       var btnDel2 = document.createElement('button');
       btnDel2.textContent = '🗑️ Apagar ' + anoLabel;
-      btnDel2.style.cssText = estBtn + 'background:white;color:var(--red);border:1.5px solid var(--red)';
+      btnDel2.style.cssText = estBtn + 'background:#0B1A36;color:var(--red);border:1.5px solid var(--red)';
       btnDel2.onclick = (function(ai, ms){ return function(){
         apagarAnoS21(membroId, membro.nome, ai, ms);
       }; })(anoInicio, meses);
@@ -4891,16 +4382,37 @@ function abrirS21() {
     tabelaContainer.appendChild(btnBar2);
   }
 
+  // Botao: anos anteriores
+  var btnPrev = document.createElement('button');
+  btnPrev.textContent = '◀';
+  btnPrev.title = 'Anos anteriores';
+  btnPrev.style.cssText = 'padding:8px 12px;border:2px solid var(--border);border-radius:8px;background:#0B1A36;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;font-family:"Inter",sans-serif';
+  btnPrev.onclick = function() {
+    s21AnoOffset -= 5;
+    abrirS21();
+  };
+  anoTabsWrap.appendChild(btnPrev);
+
   // Cria botoes de anos
   anos.forEach(function(ano) {
     var btn = document.createElement('button');
     btn.textContent = getAnoServicoLabel(ano);
     btn.dataset.ano = ano;
-    btn.style.cssText = 'padding:8px 14px;border:2px solid var(--border);border-radius:8px;background:white;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.15s;font-family:"DM Sans",sans-serif';
+    btn.style.cssText = 'padding:8px 14px;border:2px solid var(--border);border-radius:8px;background:#0B1A36;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.15s;font-family:"Inter",sans-serif';
     btn.onclick = (function(a){ return function(){ renderTabelaAno(a); }; })(ano);
     anoTabsWrap.appendChild(btn);
   });
 
+  // Botao: proximos anos
+  var btnNext = document.createElement('button');
+  btnNext.textContent = '▶';
+  btnNext.title = 'Próximos anos';
+  btnNext.style.cssText = 'padding:8px 12px;border:2px solid var(--border);border-radius:8px;background:#0B1A36;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;font-family:"Inter",sans-serif';
+  btnNext.onclick = function() {
+    s21AnoOffset += 5;
+    abrirS21();
+  };
+  anoTabsWrap.appendChild(btnNext);
 
   var card = document.createElement('div');
   card.className = 's21-card';
@@ -4934,12 +4446,6 @@ function abrirS21() {
   grid.appendChild(campo('Nome', 'nome', info.nome));
   grid.appendChild(campo('Data de Nascimento', 'nascimento', info.nascimento));
   grid.appendChild(campo('Data de Batismo', 'batismo', info.batismo));
-  var _mudou = lerLista('inativos').some(function(x){ return parseInt(x.id) === membroId && x.mudouSe; });
-  var campoCh = campo('Chegou à congregação em (MM/AAAA)', 'chegada', info.chegada);
-  if (_mudou) campoCh.style.display = 'none'; // controle interno: some quando o publicador se mudou
-  campoCh.querySelector('input').placeholder = 'Ex.: 10/2026 (deixe vazio se sempre foi daqui)';
-  campoCh.title = 'Relatórios anteriores a este mês ficam no S-21 para consulta, mas não entram nos totais da congregação.';
-  grid.appendChild(campoCh);
 
   // Sexo
   var sexoDiv = document.createElement('div');
@@ -4968,12 +4474,6 @@ function abrirS21() {
   checks.appendChild(chk('Servo ministerial', 'servo', info.servo));
   checks.appendChild(chk('Pioneiro regular', 'pionReg', info.pionReg));
   checks.appendChild(chk('Pioneiro especial', 'pionEsp', info.pionEsp));
-  // Controle interno (nao sai no cartao impresso/enviado): libera o credito de horas
-  var chkAuxC = chk('Pioneiro auxiliar contínuo', 'auxCont', info.auxCont);
-  chkAuxC.title = 'Só para controle: libera o crédito de horas no S-21. Não aparece no cartão impresso nem enviado.';
-  chkAuxC.querySelector('label').style.color = '#8a6d00';
-  chkAuxC.querySelector('input').addEventListener('change', function(){ s21SalvarAgora(); setTimeout(abrirS21, 50); });
-  checks.appendChild(chkAuxC);
   checks.appendChild(chk('Missionário em campo', 'miss', info.miss));
   checks.appendChild(chk('Outras ovelhas', 'outrasOvelhas', info.outrasOvelhas));
   checks.appendChild(chk('Ungido', 'ungido', info.ungido));
@@ -5003,31 +4503,11 @@ function abrirS21() {
   ind.style.cssText = 'font-size:12px;font-weight:600;text-align:right;margin:-4px 0 8px;color:var(--sage)';
   ind.textContent = 'Os dados são salvos automaticamente';
   card.insertBefore(ind, card.children[1] || null);
-  // Mudou-se: no cartao de quem esta num grupo (ativo) ou envio do S-21 para quem ja se mudou
-  var barMud = document.createElement('div');
-  barMud.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:-2px 0 10px';
-  if (grupo === '__mudados') {
-    var infoM = lerLista('inativos').find(function(x){ return parseInt(x.id) === membroId; }) || {};
-    barMud.innerHTML = '<span style="font-size:12px;font-weight:700;color:#8a5a00;background:#FBF0D9;border-radius:6px;padding:7px 10px">🚚 Mudou-se' + (infoM.mudouPara ? ' para ' + esc(infoM.mudouPara) : '') + '</span>';
-    var bEnv = document.createElement('button'); bEnv.type = 'button';
-    bEnv.textContent = '📧 Enviar S-21';
-    bEnv.style.cssText = 'padding:8px 14px;background:#D44638;color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer';
-    bEnv.onclick = function(){ enviarS21Mudanca(membroId); };
-    barMud.appendChild(bEnv);
-  } else if (grupo !== '__inativos') {
-    var bMud = document.createElement('button'); bMud.type = 'button';
-    bMud.textContent = '🚚 Mudou-se';
-    bMud.title = 'Use quando o publicador se mudar para outra congregação';
-    bMud.style.cssText = 'padding:8px 14px;background:white;color:#8a5a00;border:1.5px solid #8a5a00;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer';
-    bMud.onclick = function(){ s21SalvarAgora(); marcarMudouSeDoGrupo(grupo, membroId); };
-    barMud.appendChild(bMud);
-  }
-  if (barMud.childNodes.length) card.insertBefore(barMud, card.children[2] || null);
   s21CartaoAberto = membroId;
   card.addEventListener('input', s21AgendarSalvar);
   card.addEventListener('change', s21AgendarSalvar);
-  // Abre automaticamente o ano atual
-  renderTabelaAno(anos[anos.length - 1]);
+  // Abre automaticamente o ano mais recente
+  renderTabelaAno(anos[0]);
 }
 
 function imprimirS21Ano(nome, info, anoInicio, meses, relPorMes) {
@@ -5067,11 +4547,10 @@ function imprimirS21Ano(nome, info, anoInicio, meses, relPorMes) {
   win.document.write('</div>');
   // Tabela
   win.document.write('<table><thead><tr><th>Mês</th><th>Participou no Ministério</th><th>Estudos Bíblicos</th><th>Pioneiro Auxiliar</th><th>Horas</th><th>Observações</th></tr></thead><tbody>');
-  var totEst = 0, totHrs = 0, totCredP = 0;
+  var totEst = 0, totHrs = 0;
   meses.forEach(function(m) {
     var chave = m.mes + '_' + m.ano;
     var rel = relPorMes[chave] || null;
-    if (info.pionReg || info.auxCont) totCredP += creditoRel(rel);
     var participou = rel ? (rel.participou===true||rel.participou==='true') : false;
     var est = rel ? (parseInt(rel.estudos)||0) : 0;
     var hrs = rel ? (parseInt(rel.horas)||0) : 0;
@@ -5090,7 +4569,7 @@ function imprimirS21Ano(nome, info, anoInicio, meses, relPorMes) {
     win.document.write('<td style="text-align:left">' + obsHtml + '</td>');
     win.document.write('</tr>');
   });
-  win.document.write('<tr class="total"><td colspan="2" style="text-align:right">Total</td><td>' + totEst + '</td><td></td><td>' + totHrs + '</td><td style="text-align:left">' + textoCreditoTotal(totCredP, totHrs) + '</td></tr>');
+  win.document.write('<tr class="total"><td colspan="2" style="text-align:right">Total</td><td>' + totEst + '</td><td></td><td>' + totHrs + '</td><td></td></tr>');
   win.document.write('</tbody></table>');
   win.document.write('<div class="rodape">S-21-T 11/23</div>');
   win.document.write('<br><button onclick="window.print()">Imprimir / Salvar PDF</button>');
@@ -5109,12 +4588,12 @@ function autoSalvarDadosPessoaisS21(membroId) {
   var dados = carregarS21Dados();
   var key = getS21Key(membroId);
   var infoAtual = dados[key] || {};
-  var campos = ['nome','nascimento','batismo','chegada'];
+  var campos = ['nome','nascimento','batismo'];
   campos.forEach(function(c) {
     var el = document.getElementById('s21_' + c);
     if (el) infoAtual[c] = el.value;
   });
-  var checks = ['anciao','servo','pionReg','pionEsp','miss','outrasOvelhas','ungido','auxCont'];
+  var checks = ['anciao','servo','pionReg','pionEsp','miss','outrasOvelhas','ungido'];
   checks.forEach(function(c) {
     var el = document.getElementById('s21_' + c);
     if (el) infoAtual[c] = el.checked;
@@ -5148,26 +4627,6 @@ function textoS21Ano(nome, anoInicio, meses, relPorMes) {
   return L.join('\n');
 }
 
-// Apaga um ano de servico inteiro de uma categoria (Regulares, Auxiliares ou Publicadores).
-// Os dados pessoais do S-21 (nascimento, batismo etc.) e os outros anos continuam.
-function apagarAnoCategoriaS21(cat, c, anoInicio) {
-  var meses = getAnosServico(anoInicio);
-  var anoLabel = getAnoServicoLabel(anoInicio);
-  var noAno = function(r) {
-    if (r.categoria !== c.cat) return false;
-    var d = new Date(r.envio);
-    return meses.some(function(m){ return d.getMonth() === m.mes && d.getFullYear() === m.ano; });
-  };
-  var qtd = RELATORIOS.filter(noAno).length;
-  if (qtd === 0) { alert('Não há relatórios de ' + c.label + ' no ' + anoLabel + '. Nada para apagar.'); return; }
-  exigirChave('apagar ' + qtd + ' relatório' + (qtd > 1 ? 's' : '') + ' de ' + c.label + ' do ' + anoLabel + ' (os dados pessoais do S-21 e os outros anos continuam)', function() {
-    RELATORIOS = RELATORIOS.filter(function(r){ return !noAno(r); });
-    salvarDados(); // grava no aparelho e apaga na nuvem
-    mostrarBannerS3(anoLabel + ' de ' + c.label + ' apagado.');
-    renderS21ResumoCat(cat); // volta ao ano atual; o ano apagado some das abas
-  });
-}
-
 function apagarAnoS21(membroId, nome, anoInicio, meses) {
   var noAno = function(r) {
     if (parseInt(r.id) !== parseInt(membroId)) return false;
@@ -5185,26 +4644,10 @@ function apagarAnoS21(membroId, nome, anoInicio, meses) {
   });
 }
 
-// Credito de horas (pioneiros): usa o campo "credito" do relatorio; se nao houver,
-// le da observacao ("Credito: 17h", "credito 30 horas" ou, nos regulares, "Equipe de assembleia 5 horas").
-function creditoRel(rel) {
-  if (!rel) return 0;
-  if (rel.credito !== undefined && rel.credito !== null && rel.credito !== '') return parseInt(rel.credito) || 0;
-  var obs = String(rel.obs || '');
-  var m = /cr[ée]dito\D{0,3}(\d+)/i.exec(obs);
-  if (m) return parseInt(m[1]) || 0;
-  if (rel.categoria === 'Regular') { m = /(\d+)\s*h(?:oras?)?\b/i.exec(obs); if (m) return parseInt(m[1]) || 0; }
-  return 0;
-}
-function textoCreditoTotal(cred, horas) {
-  return cred > 0 ? 'Crédito de horas ' + cred + '+' + horas + '= ' + (cred + horas) : '';
-}
-
 function salvarCartaoS21(membroId, grupo, meses) {
   var dados = carregarS21Dados();
   var key = getS21Key(membroId);
-  var info = Object.assign({}, dados[key] || {}, {
-    chegada: document.getElementById('s21_chegada') ? document.getElementById('s21_chegada').value : ((dados[key] || {}).chegada || ''),
+  var info = {
     nome: document.getElementById('s21_nome') ? document.getElementById('s21_nome').value : '',
     nascimento: document.getElementById('s21_nascimento') ? document.getElementById('s21_nascimento').value : '',
     batismo: document.getElementById('s21_batismo') ? document.getElementById('s21_batismo').value : '',
@@ -5216,44 +4659,21 @@ function salvarCartaoS21(membroId, grupo, meses) {
     miss: document.getElementById('s21_miss') ? document.getElementById('s21_miss').checked : false,
     outrasOvelhas: document.getElementById('s21_outrasOvelhas') ? document.getElementById('s21_outrasOvelhas').checked : false,
     ungido: document.getElementById('s21_ungido') ? document.getElementById('s21_ungido').checked : false,
-    auxCont: document.getElementById('s21_auxCont') ? document.getElementById('s21_auxCont').checked : !!((dados[key] || {}).auxCont),
-  });
+  };
   dados[key] = info;
   salvarS21Dados(dados);
-  // Grava os meses do ano (participou, estudos, auxiliar, horas, credito, observacao)
-  var membroObj = (listaS21Grupo(grupo) || []).find(function(x){ return parseInt(x.id) === membroId; }) || {};
-  var agoraIso = new Date().toISOString(), mudouAlgo = false;
-  var totEst = 0, totHrs = 0, totCred = 0;
+  // Update totals
+  var totEst = 0, totHrs = 0;
   meses.forEach(function(m) {
-    var g = function(p){ return document.getElementById('s21_' + p + '_' + m.mes + '_' + m.ano); };
-    if (!g('part')) return;
-    var part = g('part').checked, aux = g('aux') && g('aux').checked;
-    var est = parseInt(g('est').value) || 0, hrs = parseInt(g('hrs').value) || 0;
-    var cEl = g('cred'), cred = cEl ? (parseInt(cEl.value) || 0) : null;
-    var obs = g('obs') ? g('obs').value : '';
-    totEst += est; totHrs += hrs; totCred += (cred || 0);
-    var idx = RELATORIOS.findIndex(function(r){ var d = new Date(r.envio); return parseInt(r.id) === membroId && d.getMonth() === m.mes && d.getFullYear() === m.ano; });
-    var rel = idx >= 0 ? RELATORIOS[idx] : null;
-    if (!rel && !part && !est && !hrs && !cred && !obs) return; // mes vazio: nada a gravar
-    var cat = info.pionReg ? 'Regular' : (aux ? 'Auxiliar' : 'Publicador');
-    if (rel && rel.categoria === 'Regular' && !aux) cat = 'Regular';
-    var novo = Object.assign({}, rel || { id: membroId, nome: membroObj.nome || info.nome, grupo: grupo,
-      envio: new Date(m.ano, m.mes, 15, 12, 0, 0).toISOString(), enviadoEm: agoraIso,
-      mesRef: m.ano + '-' + String(m.mes + 1).padStart(2, '0') }, {
-      participou: part, estudos: est, horas: hrs, obs: obs, categoria: cat });
-    if (cred !== null) novo.credito = cred;
-    if (JSON.stringify(novo) !== JSON.stringify(rel)) {
-      if (idx >= 0) RELATORIOS[idx] = novo; else RELATORIOS.push(novo);
-      mudouAlgo = true;
-    }
+    var e = document.getElementById('s21_est_' + m.mes + '_' + m.ano);
+    var h = document.getElementById('s21_hrs_' + m.mes + '_' + m.ano);
+    totEst += e ? (parseInt(e.value)||0) : 0;
+    totHrs += h ? (parseInt(h.value)||0) : 0;
   });
-  if (mudouAlgo) salvarDados();
-  var tObs = document.getElementById('s21_tot_obs_' + meses[0].ano);
-  var tHrs = document.getElementById('s21_tot_hrs_' + meses[0].ano);
-  var tEst = document.getElementById('s21_tot_est_' + meses[0].ano);
-  if (tEst) tEst.textContent = totEst;
-  if (tHrs) tHrs.textContent = totHrs;
-  if (tObs) tObs.textContent = textoCreditoTotal(totCred, totHrs);
+  var te = document.getElementById('s21_tot_est');
+  var th = document.getElementById('s21_tot_hrs');
+  if (te) te.textContent = totEst;
+  if (th) th.textContent = totHrs;
   // Mostra confirmacao visual
   var banner = document.createElement('div');
   banner.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--sage);color:white;padding:10px 24px;border-radius:8px;font-size:13px;font-weight:500;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,0.2)';
@@ -5357,18 +4777,15 @@ var S3_MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho",
 
 function verificarPinS3() {
   var val = document.getElementById('s3PinInput').value;
-  if (val.length !== 5) return;
-  conferirPin(val).then(function(ok) {
-    if (ok) {
-      s3Desbloqueado = true;
-      document.getElementById('s3LockScreen').style.display = 'none';
-      document.getElementById('s3Conteudo').style.display = 'block';
-      inicializarS3();
-    } else {
-      document.getElementById('s3PinError').style.display = 'block';
-      document.getElementById('s3PinInput').value = '';
-    }
-  });
+  if (val === getAdminPin()) {
+    s3Desbloqueado = true;
+    document.getElementById('s3LockScreen').style.display = 'none';
+    document.getElementById('s3Conteudo').style.display = 'block';
+    inicializarS3();
+  } else if (val.length === 5) {
+    document.getElementById('s3PinError').style.display = 'block';
+    document.getElementById('s3PinInput').value = '';
+  }
 }
 
 function bloquearS3() {
@@ -5442,7 +4859,7 @@ function salvarS3MesData(mesKey, mesData) {
 function sincronizarMesS88(mesKey, mesData) {
   // Calcula totais do mes para o S-88
   function calcTipo(vals) {
-    var pre = (vals||[]).filter(function(v){ return v!==null&&v!==undefined&&v!==''&&(parseInt(v)||0)>0; });
+    var pre = (vals||[]).filter(function(v){ return v!==null&&v!==undefined&&v!==''; });
     var total = pre.reduce(function(a,b){ return a+(parseInt(b)||0); }, 0);
     return { qtd: pre.length, total: total, media: pre.length>0?total/pre.length:0 };
   }
@@ -5527,7 +4944,7 @@ function renderS3Tabela() {
 
   // Calcula totais e medias
   function calcRow(vals) {
-    var preenchidos = vals.filter(function(v){ return v !== null && v !== undefined && v !== '' && (parseInt(v)||0) > 0; });
+    var preenchidos = vals.filter(function(v){ return v !== null && v !== undefined && v !== ''; });
     var total = preenchidos.reduce(function(s,v){ return s + (parseInt(v)||0); }, 0);
     var media = preenchidos.length > 0 ? fmtMedia(total / preenchidos.length) : null;
     return { total: total, media: media, count: preenchidos.length };
@@ -5538,26 +4955,23 @@ function renderS3Tabela() {
     return '<strong>' + val + '</strong>';
   }
 
-  var OCAS_CURTA = { 'Visita do superintendente': 'Visita sup.', 'Discurso especial': 'Disc. especial', 'Reunião especial': 'Reun. especial', 'Celebração': 'Celebração', 'Assembleia': 'Assembleia', 'Congresso': 'Congresso' };
   function makeRow(label, vals, bgLabel, bgData, tipo) {
     var calc = calcRow(vals);
-    var ocs = (mesData.ocasiao && mesData.ocasiao[tipo]) || [];
     var tr = document.createElement('tr');
     var totalCell = calc.count > 0 ? '<strong style="color:var(--warm)">' + calc.total + '</strong>' : '<span style="color:#ccc">—</span>';
     var mediaCell = calc.media !== null ? '<strong style="color:var(--sage)">' + calc.media + '</strong>' : '<span style="color:#ccc">—</span>';
     tr.innerHTML =
       '<td style="padding:12px 10px;background:' + bgLabel + ';font-weight:600;font-size:13px;border-bottom:1px solid var(--border)">' + label + '</td>' +
       vals.map(function(v, i) {
-        return '<td onclick="editarCelulaS3(\'' + mesKey + '\',\'' + tipo + '\',' + i + ')" title="Toque para corrigir ou apagar" style="cursor:pointer;padding:12px 8px;text-align:center;background:' + bgData + ';border-bottom:1px solid var(--border);border-left:1px solid var(--border)">' + celVal(v) +
-          (ocs[i] ? '<div style="font-size:10px;color:#8a5a00;font-weight:600;margin-top:2px">' + (OCAS_CURTA[ocs[i]] || ocs[i]) + '</div>' : '') + '</td>';
+        return '<td onclick="editarCelulaS3(\'' + mesKey + '\',\'' + tipo + '\',' + i + ')" title="Toque para corrigir ou apagar" style="cursor:pointer;padding:12px 8px;text-align:center;background:' + bgData + ';border-bottom:1px solid var(--border);border-left:1px solid var(--border)">' + celVal(v) + '</td>';
       }).join('') +
-      '<td style="padding:12px 8px;text-align:center;background:#FBF5E5;border-bottom:1px solid var(--border);border-left:1px solid var(--border)">' + totalCell + '</td>' +
-      '<td style="padding:12px 8px;text-align:center;background:#FBF5E5;border-bottom:1px solid var(--border);border-left:1px solid var(--border)">' + mediaCell + '</td>';
+      '<td style="padding:12px 8px;text-align:center;background:rgba(56,189,248,.12);border-bottom:1px solid var(--border);border-left:1px solid var(--border)">' + totalCell + '</td>' +
+      '<td style="padding:12px 8px;text-align:center;background:rgba(56,189,248,.12);border-bottom:1px solid var(--border);border-left:1px solid var(--border)">' + mediaCell + '</td>';
     tbody.appendChild(tr);
   }
 
-  makeRow('Reunião do Meio da Semana', mesData.semana, '#EAF2EE', '#FAFAF7', 'semana');
-  makeRow('Reunião do Fim de Semana',  mesData.fds,    '#EEF3FB', 'white', 'fds');
+  makeRow('Reunião do Meio da Semana', mesData.semana, 'rgba(52,211,153,.14)', '#0D1F3F', 'semana');
+  makeRow('Reunião do Fim de Semana',  mesData.fds,    'rgba(56,189,248,.12)', '#0B1A36', 'fds');
   var dicaS3 = document.createElement('div');
   dicaS3.style.cssText = 'font-size:11px;color:#999;margin:6px 0 10px';
   dicaS3.textContent = 'Toque em qualquer semana da tabela para corrigir ou apagar o número.';
@@ -5568,8 +4982,8 @@ function renderS3Tabela() {
   for (var i=0;i<5;i++) {
     var s = (mesData.semana[i] !== null && mesData.semana[i] !== undefined && mesData.semana[i] !== '') ? parseInt(mesData.semana[i])||0 : null;
     var f = (mesData.fds[i] !== null && mesData.fds[i] !== undefined && mesData.fds[i] !== '') ? parseInt(mesData.fds[i])||0 : null;
-    if (s) allVals.push(s);
-    if (f) allVals.push(f);
+    if (s !== null) allVals.push(s);
+    if (f !== null) allVals.push(f);
   }
   var totalGeral = allVals.reduce(function(a,b){return a+b;},0);
   var mediaGeral = allVals.length > 0 ? fmtMedia(totalGeral/allVals.length) : null;
@@ -5629,7 +5043,7 @@ function editarCelulaS3(mesKey, tipo, idx) {
     '<button id="editS3Cancelar" style="flex:1;padding:11px;border:none;border-radius:8px;background:var(--border);font-size:14px;cursor:pointer">Cancelar</button>' +
     '<button id="editS3Salvar" style="flex:1;padding:11px;border:none;border-radius:8px;background:var(--ink);color:var(--cream);font-size:14px;font-weight:600;cursor:pointer">Salvar</button>' +
     '</div>' +
-    (temValor ? '<button id="editS3Apagar" style="width:100%;margin-top:8px;padding:10px;border:1.5px solid var(--red);border-radius:8px;background:white;color:var(--red);font-size:13px;font-weight:600;cursor:pointer">Apagar este número (não houve reunião)</button>' : '') +
+    (temValor ? '<button id="editS3Apagar" style="width:100%;margin-top:8px;padding:10px;border:1.5px solid var(--red);border-radius:8px;background:#0B1A36;color:var(--red);font-size:13px;font-weight:600;cursor:pointer">Apagar este número (não houve reunião)</button>' : '') +
     '</div>';
   document.body.appendChild(bg);
   var inp = document.getElementById('editS3Valor');
@@ -5670,7 +5084,7 @@ function finalizarMesS3() {
 
   // Calcula totais
   function calcTipo(vals) {
-    var pre = (vals||[]).filter(function(v){ return v!==null&&v!==undefined&&v!==''&&(parseInt(v)||0)>0; });
+    var pre = (vals||[]).filter(function(v){ return v!==null&&v!==undefined&&v!==''; });
     var total = pre.reduce(function(a,b){ return a+(parseInt(b)||0); }, 0);
     var media = pre.length>0 ? fmtMedia(total/pre.length) : '—';
     return { qtd: pre.length, total: total, media: media };
@@ -5712,38 +5126,6 @@ function finalizarMesS3() {
   setTimeout(function(){ if(banner.parentNode) banner.parentNode.removeChild(banner); }, 4000);
 }
 
-function escolherSemanaS3(n) {
-  var sel = document.getElementById('s3SemanaNum'); if (sel) sel.value = String(n);
-  document.querySelectorAll('#s3SemanaBtns button').forEach(function(b) {
-    var on = b.getAttribute('data-sem') === String(n);
-    b.style.cssText = 'flex:1;min-height:40px;padding:8px 0;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:"DM Sans",sans-serif;' +
-      (on ? 'background:var(--ink);color:var(--cream);border:1.5px solid var(--ink)' : 'background:white;color:var(--ink);border:1.5px solid var(--border)');
-  });
-}
-// A data escolhe a semana (1a a 5a), o tipo (sabado/domingo = fim de semana) e o mes
-function aoMudarDataS3() {
-  var inp = document.getElementById('s3DataReuniao');
-  if (!inp || !inp.value) { escolherSemanaS3(parseInt((document.getElementById('s3SemanaNum') || {}).value) || 1); return; }
-  var p = inp.value.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
-  escolherSemanaS3(Math.min(5, Math.ceil(d.getDate() / 7)));
-  var tipo = document.getElementById('s3TipoReuniao');
-  if (tipo) tipo.value = (d.getDay() === 0 || d.getDay() === 6) ? 'fds' : 'semana';
-  var mesSel = document.getElementById('s3MesSelect');
-  var mk = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-  if (mesSel && Array.prototype.some.call(mesSel.options, function(o){ return o.value === mk; }) && mesSel.value !== mk) {
-    mesSel.value = mk;
-    if (typeof renderS3Tabela === 'function') renderS3Tabela();
-  }
-}
-document.addEventListener('DOMContentLoaded', function() {
-  var inp = document.getElementById('s3DataReuniao');
-  if (inp && !inp.value) {
-    var h = new Date();
-    inp.value = h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
-  }
-  aoMudarDataS3();
-});
-
 function enviarS3() {
   if (!podeEditar()) { avisoSoResponsavel('registrar assistência pelo painel'); return; }
   var mesKey = document.getElementById('s3MesSelect').value;
@@ -5751,21 +5133,14 @@ function enviarS3() {
   var semana = parseInt(document.getElementById('s3SemanaNum').value) - 1; // 0-4
   var assistencia = parseInt(document.getElementById('s3Assistencia').value);
 
-  var ocasiao = (document.getElementById('s3Ocasiao') || {}).value || '';
-  var semReuniao = (ocasiao === 'Assembleia' || ocasiao === 'Congresso');
-
   if (!mesKey) { alert('Selecione o mês.'); return; }
-  if (semReuniao && isNaN(assistencia)) assistencia = null; // semana sem reuniao: so marca a ocasiao
-  else if (isNaN(assistencia) || assistencia < 0) { alert('Digite a assistência.'); return; }
+  if (isNaN(assistencia) || assistencia < 0) { alert('Digite a assistência.'); return; }
 
   var mesData = getS3MesData(mesKey);
-  if (!mesData.ocasiao) mesData.ocasiao = { semana: [null,null,null,null,null], fds: [null,null,null,null,null] };
-  if (semReuniao && assistencia === null) {
-    mesData.ocasiao.semana[semana] = ocasiao;
-    mesData.ocasiao.fds[semana] = ocasiao;
+  if (tipo === 'semana') {
+    mesData.semana[semana] = assistencia;
   } else {
-    mesData[tipo === 'semana' ? 'semana' : 'fds'][semana] = assistencia;
-    mesData.ocasiao[tipo === 'semana' ? 'semana' : 'fds'][semana] = ocasiao || null;
+    mesData.fds[semana] = assistencia;
   }
   salvarS3MesData(mesKey, mesData);
 
@@ -5774,13 +5149,11 @@ function enviarS3() {
   var semanas = ['1a','2a','3a','4a','5a'];
   var msg = document.getElementById('s3EnvioMsg');
   msg.style.display = 'block';
-  msg.textContent = 'Registrado: ' + tipos[tipo] + ' - ' + semanas[semana] + ' Semana - ' +
-    (assistencia === null ? ocasiao + ' (sem reunião)' : assistencia + ' presentes' + (ocasiao ? ' - ' + ocasiao : ''));
+  msg.textContent = 'Registrado: ' + tipos[tipo] + ' - ' + semanas[semana] + ' Semana - ' + assistencia + ' presentes';
   setTimeout(function(){ msg.style.display='none'; }, 3000);
 
   // Limpa campo assistencia
   document.getElementById('s3Assistencia').value = '';
-  if (document.getElementById('s3Ocasiao')) document.getElementById('s3Ocasiao').value = '';
 
   // Atualiza tabela
   renderS3Tabela();
@@ -5792,7 +5165,7 @@ function imprimirS3(mesKey, nomeMes, cong) {
   if (!win) { alert('O navegador bloqueou a janela de impressão. Permita pop-ups para este site e tente de novo.'); return; }
 
   function calcRow2(vals) {
-    var pre = vals.filter(function(v){ return v!==null&&v!==undefined&&v!==''&&(parseInt(v)||0)>0; });
+    var pre = vals.filter(function(v){ return v!==null&&v!==undefined&&v!==''; });
     var total = pre.reduce(function(a,b){return a+(parseInt(b)||0);},0);
     var media = pre.length>0 ? fmtMedia(total/pre.length) : '—';
     return {total: pre.length>0?total:'—', media: media};
@@ -5841,8 +5214,8 @@ function imprimirS3(mesKey, nomeMes, cong) {
   // Total geral
   var allVals2 = [];
   for(var i=0;i<5;i++){
-    if((parseInt(mesData.semana[i])||0)>0) allVals2.push(parseInt(mesData.semana[i]));
-    if((parseInt(mesData.fds[i])||0)>0) allVals2.push(parseInt(mesData.fds[i]));
+    if(mesData.semana[i]!==null&&mesData.semana[i]!==''&&mesData.semana[i]!==undefined) allVals2.push(parseInt(mesData.semana[i])||0);
+    if(mesData.fds[i]!==null&&mesData.fds[i]!==''&&mesData.fds[i]!==undefined) allVals2.push(parseInt(mesData.fds[i])||0);
   }
   var tg = allVals2.length>0 ? allVals2.reduce(function(a,b){return a+b;},0) : '—';
   var mg = allVals2.length>0 ? fmtMedia(tg/allVals2.length) : '—';
@@ -5879,33 +5252,47 @@ function renderS21ResumoCat(cat, anoInicioParam) {
 
   // Seletor de 5 anos
   var anoAtualInicio = (new Date().getMonth() >= 8) ? new Date().getFullYear() : new Date().getFullYear() - 1;
-  // 3 anos: retrasado (vermelho, pode apagar), anterior (azul) e atual (verde)
   var anoInicio = anoInicioParam !== undefined ? anoInicioParam : anoAtualInicio;
 
   // Tabs de anos com navegacao
   var anoTabsDiv = document.createElement('div');
   anoTabsDiv.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;align-items:center';
 
-  var catNome = { reg: 'Regular', aux: 'Auxiliar', pub: 'Publicador' }[cat];
-  getUltimosAnosServico(3, function(a){ return temRelatoriosNoAno(a, function(r){ return r.categoria === catNome; }); }).forEach(function(a) {
-    var cor = corAnoS21(a), ativo = (a === anoInicio);
-    var btn = document.createElement('button');
-    btn.textContent = getAnoServicoLabel(a);
-    btn.style.cssText = 'padding:8px 14px;border:2px solid ' + cor + ';border-radius:8px;background:' +
-      (ativo ? cor : 'white') + ';color:' + (ativo ? 'white' : cor) +
-      ';font-size:13px;font-weight:' + (ativo ? '700' : '600') + ';cursor:pointer;font-family:"DM Sans",sans-serif';
-    btn.onclick = function() { renderS21ResumoCat(cat, a); };
-    anoTabsDiv.appendChild(btn);
-  });
+  // Botao anterior
+  var btnPrevCat = document.createElement('button');
+  btnPrevCat.textContent = '◀';
+  btnPrevCat.style.cssText = 'padding:8px 12px;border:2px solid var(--border);border-radius:8px;background:#0B1A36;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer';
+  btnPrevCat.onclick = function() { s21AnoOffset -= 5; renderS21ResumoCat(cat); };
+  anoTabsDiv.appendChild(btnPrevCat);
+
+  for (var i = 0; i < 5; i++) {
+    (function(a) {
+      var btn = document.createElement('button');
+      btn.textContent = getAnoServicoLabel(a);
+      btn.style.cssText = 'padding:8px 14px;border:2px solid ' +
+        (a === anoInicio ? 'var(--ink)' : 'var(--border)') +
+        ';border-radius:8px;background:' + (a === anoInicio ? 'var(--ink)' : '#0B1A36') +
+        ';color:' + (a === anoInicio ? 'var(--cream)' : 'var(--ink)') +
+        ';font-size:13px;font-weight:500;cursor:pointer;font-family:"Inter",sans-serif';
+      btn.onclick = function() { renderS21ResumoCat(cat, a); };
+      anoTabsDiv.appendChild(btn);
+    })(anoAtualInicio + i);
+  }
+
+  // Botao proximo
+  var btnNextCat = document.createElement('button');
+  btnNextCat.textContent = '▶';
+  btnNextCat.style.cssText = 'padding:8px 12px;border:2px solid var(--border);border-radius:8px;background:#0B1A36;color:var(--ink);font-size:13px;font-weight:700;cursor:pointer';
+  btnNextCat.onclick = function() { s21AnoOffset += 5; renderS21ResumoCat(cat); };
+  anoTabsDiv.appendChild(btnNextCat);
 
   container.appendChild(anoTabsDiv);
 
   // Usa todos os relatorios do ano de servico selecionado
   var mesesAnoSel = getAnosServico(anoInicio);
-  var CH = mapaChegadas();
   var relAno = RELATORIOS.filter(function(r) {
     var d = new Date(r.envio);
-    return contaNaCongregacao(r, CH) && mesesAnoSel.some(function(m){ return d.getMonth()===m.mes && d.getFullYear()===m.ano; });
+    return mesesAnoSel.some(function(m){ return d.getMonth()===m.mes && d.getFullYear()===m.ano; });
   });
   var rel = relAno;
 
@@ -5958,7 +5345,7 @@ function renderS21ResumoCat(cat, anoInicioParam) {
   titulo.innerHTML =
     '<div style="font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--ink)">REGISTRO DE PUBLICADOR DE CONGREGAÇÃO</div>' +
     '<div style="font-size:13px;color:' + c.cor + ';font-weight:600;margin-top:4px">' + c.label.toUpperCase() + '</div>' +
-    '<div style="font-size:11px;color:#888;margin-top:2px">' + getAnoServicoLabel(anoInicio) + ' (Set/' + anoInicio + ' - Ago/' + (anoInicio + 1) + ')</div>';
+    '<div style="font-size:11px;color:#888;margin-top:2px">Mês de referência: ' + mesAtual + '</div>';
   card.appendChild(titulo);
 
   // Cards de totais
@@ -5966,28 +5353,29 @@ function renderS21ResumoCat(cat, anoInicioParam) {
   totaisGrid.style.cssText = 'display:grid;grid-template-columns:' + (c.mostrarHoras ? '1fr 1fr 1fr' : '1fr 1fr') + ';gap:10px;margin-bottom:16px';
 
   function statCard(valor, label, sub, cor) {
-    return '<div style="background:white;border:1.5px solid var(--border);border-top:3px solid '+cor+';border-radius:10px;padding:14px;text-align:center">' +
+    return '<div style="background:#0B1A36;border:1.5px solid var(--border);border-top:3px solid '+cor+';border-radius:10px;padding:14px;text-align:center">' +
       '<div style="font-size:32px;font-weight:700;color:'+cor+';line-height:1">'+valor+'</div>' +
-      '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#666;margin-top:4px">'+label+'</div>' +
+      '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#9FB3CF;margin-top:4px">'+label+'</div>' +
       '<div style="font-size:11px;color:#aaa;margin-top:2px">'+sub+'</div>' +
       '</div>';
   }
 
   var totaisHTML = '';
   if (c.mostrarHoras) {
-    totaisHTML += statCard(totalHoras, 'Total de Horas', 'horas no ano', c.cor);
+    totaisHTML += statCard(totalHoras, 'Total de Horas', 'horas no mês', c.cor);
   }
-  totaisHTML += statCard(totalEstudos, 'Estudos Bíblicos', 'soma dos meses', c.cor);
-  totaisHTML += statCard(qtdEnviaram, 'Relatórios', 'entregues no ano', c.cor);
+  totaisHTML += statCard(totalEstudos, 'Estudos Bíblicos', 'estudos no mês', c.cor);
+  totaisHTML += statCard(qtdEnviaram, 'Entregaram', 'de ' + totalMembros + ' cadastrados', c.cor);
   totaisGrid.innerHTML = totaisHTML;
   card.appendChild(totaisGrid);
 
-  // Tabela S-21 com 12 meses do ano de servico escolhido nas abas
+  // Tabela S-21 com 12 meses do ano de servico
+  var anoInicio = agora.getMonth() >= 8 ? agora.getFullYear() : agora.getFullYear() - 1;
   var mesesAno = getAnosServico(anoInicio);
 
   var tabelaLabel = document.createElement('div');
   tabelaLabel.style.cssText = 'font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--warm);margin-bottom:8px;font-weight:600';
-  tabelaLabel.textContent = 'Registro Mensal — ' + getAnoServicoLabel(anoInicio);
+  tabelaLabel.textContent = 'Registro Mensal — Ano de Serviço ' + getAnoServicoLabel(anoInicio);
   card.appendChild(tabelaLabel);
 
   var table = document.createElement('table');
@@ -6009,7 +5397,7 @@ function renderS21ResumoCat(cat, anoInicioParam) {
     // Relatorios desta categoria neste mes
     var relMes = RELATORIOS.filter(function(r) {
       var d = new Date(r.envio);
-      return r.categoria === c.cat && d.getMonth() === m.mes && d.getFullYear() === m.ano && contaNaCongregacao(r, CH);
+      return r.categoria === c.cat && d.getMonth() === m.mes && d.getFullYear() === m.ano;
     });
     var partMes = relMes.filter(function(r){ return r.participou === true; });
     var hMes = partMes.reduce(function(s,r){ return s+(parseInt(r.horas)||0); }, 0);
@@ -6021,7 +5409,7 @@ function renderS21ResumoCat(cat, anoInicioParam) {
     totMesEst += eMes;
 
     var tr = document.createElement('tr');
-    if (isMesAtual) tr.style.background = '#FFFFF0';
+    if (isMesAtual) tr.style.background = 'rgba(56,189,248,.08)';
 
     var obsTexto = relMes.length > 0
       ? relMes.length + ' ' + c.label.toLowerCase() + (relMes.length !== 1 ? 's' : '') +
@@ -6040,7 +5428,7 @@ function renderS21ResumoCat(cat, anoInicioParam) {
       '<td style="' + (partMes.length > 0 ? 'color:var(--sage);font-weight:600' : 'color:#ccc') + '">' + (partMes.length > 0 ? partMes.length : '—') + '</td>' +
       tdHorasCell +
       '<td style="' + (eMes > 0 ? 'color:var(--sage);font-weight:600' : 'color:#ccc') + '">' + (eMes > 0 ? eMes : '—') + '</td>' +
-      '<td style="font-size:11px;color:#777;font-style:italic;text-align:left;padding-left:6px">' + obsTexto + '</td>';
+      '<td style="font-size:11px;color:#9FB3CF;font-style:italic;text-align:left;padding-left:6px">' + obsTexto + '</td>';
 
     tbody.appendChild(tr);
   });
@@ -6066,9 +5454,9 @@ function renderS21ResumoCat(cat, anoInicioParam) {
   var btnPrint = document.createElement('button');
   btnPrint.className = 's21-btn s21-btn-print';
   btnPrint.textContent = '🖨️ Imprimir / PDF';
-  btnPrint.onclick = (function(ch, cc, co, th, te, qe, tm, ai){ return function(){
-    imprimirResumoCategoria(ch, cc, co, th, te, qe, tm, ai);
-  }; })(cat, c, obs, totalHoras, totalEstudos, qtdEnviaram, totalMembros, anoInicio);
+  btnPrint.onclick = (function(ch, cc, co, th, te, qe, tm){ return function(){
+    imprimirResumoCategoria(ch, cc, co, th, te, qe, tm);
+  }; })(cat, c, obs, totalHoras, totalEstudos, qtdEnviaram, totalMembros);
 
   var btnWA = document.createElement('button');
   btnWA.className = 's21-btn';
@@ -6110,15 +5498,6 @@ function renderS21ResumoCat(cat, anoInicioParam) {
   btnBar.appendChild(btnPrint);
   btnBar.appendChild(btnWA);
   btnBar.appendChild(btnGmail);
-  // Apagar o ano inteiro desta categoria: so o ano em vermelho
-  if (anoInicio < anoAtualInicio - 1) {
-    var btnDelCat = document.createElement('button');
-    btnDelCat.className = 's21-btn';
-    btnDelCat.style.cssText = 'padding:10px 16px;background:white;color:var(--red);border:1.5px solid var(--red);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer';
-    btnDelCat.textContent = '🗑️ Apagar ' + getAnoServicoLabel(anoInicio);
-    btnDelCat.onclick = (function(cc, ai){ return function(){ apagarAnoCategoriaS21(cat, cc, ai); }; })(c, anoInicio);
-    btnBar.appendChild(btnDelCat);
-  }
   card.appendChild(btnBar);
 
   var footer = document.createElement('div');
@@ -6129,7 +5508,7 @@ function renderS21ResumoCat(cat, anoInicioParam) {
   container.appendChild(card);
 }
 
-function imprimirResumoCategoria(cat, c, obs, totalHoras, totalEstudos, qtdEnviaram, totalMembros, anoSel) {
+function imprimirResumoCategoria(cat, c, obs, totalHoras, totalEstudos, qtdEnviaram, totalMembros) {
   var agora = new Date();
   var months = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
   var mesAtual = months[agora.getMonth()] + ' de ' + agora.getFullYear();
@@ -6156,25 +5535,25 @@ function imprimirResumoCategoria(cat, c, obs, totalHoras, totalEstudos, qtdEnvia
     '</style></head><body>');
   win.document.write('<h2>REGISTRO DE PUBLICADOR DE CONGREGAÇÃO</h2>');
   win.document.write('<h3>' + c.label.toUpperCase() + '</h3>');
-  var anoInicio = (anoSel !== undefined) ? anoSel : (agora.getMonth() >= 8 ? agora.getFullYear() : agora.getFullYear() - 1);
-  win.document.write('<h4>' + getAnoServicoLabel(anoInicio) + ' (Set/' + anoInicio + ' - Ago/' + (anoInicio + 1) + ')</h4>');
+  win.document.write('<h4>Mês de referência: ' + mesAtual + '</h4>');
   win.document.write('<div class="totais">');
   if (c.mostrarHoras) win.document.write('<div class="tot-card"><div class="tot-val">' + totalHoras + '</div><div class="tot-lbl">Total de Horas</div></div>');
   win.document.write('<div class="tot-card"><div class="tot-val">' + totalEstudos + '</div><div class="tot-lbl">Estudos Bíblicos</div></div>');
-  win.document.write('<div class="tot-card"><div class="tot-val">' + qtdEnviaram + '</div><div class="tot-lbl">Relatórios no ano</div></div>');
+  win.document.write('<div class="tot-card"><div class="tot-val">' + qtdEnviaram + '</div><div class="tot-lbl">Entregaram /' + totalMembros + '</div></div>');
   win.document.write('</div>');
 
-  // Tabela anual (ano escolhido)
+  // Tabela anual
+  var anoInicio = agora.getMonth() >= 8 ? agora.getFullYear() : agora.getFullYear() - 1;
   var mesesAno = getAnosServico(anoInicio);
   win.document.write('<table><thead><tr><th>Mês</th><th>Entregaram</th><th>Participaram</th>');
   if (c.mostrarHoras) win.document.write('<th>Horas</th>');
   win.document.write('<th>Estudos</th><th>Observações</th></tr></thead><tbody>');
 
-  var totH=0, totE=0, totEntr=0, CHp = mapaChegadas();
+  var totH=0, totE=0, totEntr=0;
   mesesAno.forEach(function(m) {
     var relMes = RELATORIOS.filter(function(r) {
       var d = new Date(r.envio);
-      return r.categoria === c.cat && d.getMonth()===m.mes && d.getFullYear()===m.ano && contaNaCongregacao(r, CHp);
+      return r.categoria === c.cat && d.getMonth()===m.mes && d.getFullYear()===m.ano;
     });
     var partMes = relMes.filter(function(r){ return r.participou===true; });
     var hMes = partMes.reduce(function(s,r){ return s+(parseInt(r.horas)||0); }, 0);
@@ -6208,7 +5587,7 @@ function abrirS21Cat(cat) {
   var grupo = document.getElementById('s21' + cat + 'GrupoSelect').value;
   var membroId = parseInt(document.getElementById('s21' + cat + 'PublicadorSelect').value);
   if (!membroId || !grupo) return;
-  var membro = (listaS21Grupo(grupo) || []).find(function(m){ return parseInt(m.id) === membroId; });
+  var membro = (grupo === '__inativos' ? lerLista('inativos') : (MEMBROS[grupo] || [])).find(function(m){ return parseInt(m.id) === membroId; });
   if (!membro) return;
 
   // Titulo especifico por categoria
@@ -6314,7 +5693,7 @@ function abrirS21Cat(cat) {
     // Atualiza estilo tabs
     anoTabsWrap.querySelectorAll('button').forEach(function(b) {
       var isAtivo = parseInt(b.dataset.ano) === anoInicio;
-      b.style.background = isAtivo ? 'var(--ink)' : 'white';
+      b.style.background = isAtivo ? 'var(--ink)' : '#0B1A36';
       b.style.color = isAtivo ? 'var(--cream)' : 'var(--ink)';
       b.style.borderColor = isAtivo ? 'var(--ink)' : 'var(--border)';
     });
@@ -6351,7 +5730,7 @@ function abrirS21Cat(cat) {
       if (rel) { totEst += estudos; totHrs += horas; }
 
       var tr = document.createElement('tr');
-      if (naoParticipou) tr.style.background = '#FFF5F5';
+      if (naoParticipou) tr.style.background = 'rgba(251,113,133,.10)';
 
       var tdMes = document.createElement('td');
       tdMes.style.cssText = 'text-align:left;padding-left:8px;font-weight:500';
@@ -6419,7 +5798,7 @@ function abrirS21Cat(cat) {
     var btn = document.createElement('button');
     btn.textContent = getAnoServicoLabel(ano);
     btn.dataset.ano = ano;
-    btn.style.cssText = 'padding:8px 14px;border:2px solid var(--border);border-radius:8px;background:white;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;font-family:"DM Sans",sans-serif';
+    btn.style.cssText = 'padding:8px 14px;border:2px solid var(--border);border-radius:8px;background:#0B1A36;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;font-family:"Inter",sans-serif';
     btn.onclick = (function(a){ return function(){ renderTabelaCat(a); }; })(ano);
     anoTabsWrap.appendChild(btn);
   });
@@ -6470,7 +5849,7 @@ function calcMesS3Int(mes, ano){
   var md = s3['s3_'+mesKey];
   if(!md) return null;
   function calcTipo(vals){
-    var pre=(vals||[]).filter(function(v){return v!==null&&v!==undefined&&v!==''&&(parseInt(v)||0)>0;});
+    var pre=(vals||[]).filter(function(v){return v!==null&&v!==undefined&&v!=='';});
     var total=pre.reduce(function(a,b){return a+(parseInt(b)||0);},0);
     return {qtd:pre.length,total:total,media:pre.length>0?total/pre.length:0};
   }
@@ -6488,7 +5867,8 @@ function sincronizarS88(){
   if(!s88[key]) s88[key]={};
   meses.forEach(function(m){
     var calc = calcMesS3Int(m.mes,m.ano);
-    if(calc) s88[key][m.label]=calc; // meses sem S-3 (ex.: importados) ficam como estao
+    if(calc) s88[key][m.label]=calc;
+    else delete s88[key][m.label];
   });
   setS88Int(s88);
   mostrarBannerS3('S-88 sincronizado com S-3!');
@@ -6499,71 +5879,18 @@ function inicializarS88(){
   // Congregacao
   var cong = localStorage.getItem('s3_congregacao')||'';
   document.getElementById('s88CongInput').value = cong;
-  // Anos do S-88 (historico de 36 meses):
-  // verde = atual, azul = anterior, amarelo = retrasado,
-  // vermelho = o 4o ano (so aparece se tiver dados; pode ser apagado com as duas chaves)
+  // Select de anos
   var anoAtual = getAnoInicioAtualInt();
   var sel = document.getElementById('s88AnoSelect');
-  var selAntes = parseInt(sel.value);
   sel.innerHTML = '';
-  var s88 = getS88Int();
-  function temDadosS88(a){ var d = s88['ano_'+(a+1)]; return !!(d && Object.keys(d).length); }
-  var anos = [];
-  if (temDadosS88(anoAtual-3)) anos.push(anoAtual-3);
-  if (temDadosS88(anoAtual-2)) anos.push(anoAtual-2);
-  anos.push(anoAtual-1, anoAtual);
-  anos.forEach(function(a){
+  for(var i=0;i<5;i++){
+    var a = anoAtual+i;
     var o = document.createElement('option');
-    o.value = a; o.textContent = 'Ano de Serviço '+(a+1);
+    o.value = a;
+    o.textContent = 'Ano de Serviço '+(a+1);
     sel.appendChild(o);
-  });
-  sel.value = (anos.indexOf(selAntes) >= 0) ? selAntes : anoAtual;
-  desenharBotoesAnoS88(anos);
-  sincronizarS88();
-}
-
-function corAnoS88(a){
-  var atual = getAnoInicioAtualInt();
-  if (a >= atual) return '#2E7D32';      // verde: atual
-  if (a === atual-1) return '#1565C0';   // azul: ano passado
-  if (a === atual-2) return '#B8860B';   // amarelo: retrasado
-  return '#C0392B';                      // vermelho: pode apagar
-}
-
-function desenharBotoesAnoS88(anos){
-  var box = document.getElementById('s88AnoBotoes');
-  var sel = document.getElementById('s88AnoSelect');
-  if (!box) return;
-  box.innerHTML = '';
-  var atual = getAnoInicioAtualInt(), escolhido = parseInt(sel.value);
-  anos.forEach(function(a){
-    var cor = corAnoS88(a), ativo = (a === escolhido);
-    var b = document.createElement('button'); b.type = 'button';
-    b.textContent = 'Ano de Serviço '+(a+1);
-    b.style.cssText = 'padding:8px 14px;border:2px solid '+cor+';border-radius:8px;background:'+(ativo?cor:'white')+
-      ';color:'+(ativo?'white':cor)+';font-size:13px;font-weight:'+(ativo?'700':'600')+';cursor:pointer;font-family:"DM Sans",sans-serif';
-    b.onclick = function(){ sel.value = a; desenharBotoesAnoS88(anos); renderS88(); };
-    box.appendChild(b);
-  });
-  if (escolhido < atual-2) {
-    var del = document.createElement('button'); del.type = 'button';
-    del.textContent = '🗑️ Apagar Ano de Serviço '+(escolhido+1);
-    del.style.cssText = 'padding:8px 14px;background:white;color:#C0392B;border:1.5px solid #C0392B;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer';
-    del.onclick = function(){ apagarAnoS88(escolhido); };
-    box.appendChild(del);
   }
-}
-
-function apagarAnoS88(anoInicio){
-  var label = 'Ano de Serviço '+(anoInicio+1);
-  exigirChave('apagar o S-88 inteiro do '+label+' (os outros anos continuam)', function(){
-    var s88 = getS88Int();
-    delete s88['ano_'+(anoInicio+1)];
-    setS88Int(s88);
-    document.getElementById('s88AnoSelect').value = getAnoInicioAtualInt();
-    mostrarBannerS3('S-88 do '+label+' apagado.');
-    inicializarS88();
-  });
+  sincronizarS88();
 }
 
 function renderS88(){
@@ -6601,10 +5928,10 @@ function renderS88(){
     var tbl = document.createElement('table');
     tbl.style.cssText = 'width:100%;border-collapse:collapse;font-size:11px';
     tbl.innerHTML = '<thead><tr>' +
-      '<th style="background:#2d2926;color:white;padding:7px 5px;text-align:left;padding-left:8px;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #444;width:38%">Ano de serviço</th>' +
-      '<th style="background:#2d2926;color:white;padding:7px 5px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #444">Qtd.<br>Reuniões</th>' +
-      '<th style="background:#2d2926;color:white;padding:7px 5px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #444">Assist.<br>Total</th>' +
-      '<th style="background:var(--gold);color:var(--ink);padding:7px 5px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #444">Média<br>Semanal</th>' +
+      '<th style="background:#0D1F3F;color:white;padding:7px 5px;text-align:left;padding-left:8px;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #BFCBDD;width:38%">Ano de serviço</th>' +
+      '<th style="background:#0D1F3F;color:white;padding:7px 5px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #BFCBDD">Qtd.<br>Reuniões</th>' +
+      '<th style="background:#0D1F3F;color:white;padding:7px 5px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #BFCBDD">Assist.<br>Total</th>' +
+      '<th style="background:var(--gold);color:var(--ink);padding:7px 5px;text-align:center;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #BFCBDD">Média<br>Semanal</th>' +
       '</tr></thead>';
 
     var tbody = document.createElement('tbody');
@@ -6620,7 +5947,7 @@ function renderS88(){
 
       var tdQtd=document.createElement('td'); tdQtd.style.cssText='padding:6px 5px;border-bottom:1px solid var(--border);border-left:1px solid var(--border);text-align:center';
       var tdTot=document.createElement('td'); tdTot.style.cssText='padding:6px 5px;border-bottom:1px solid var(--border);border-left:1px solid var(--border);text-align:center';
-      var tdMed=document.createElement('td'); tdMed.style.cssText='padding:6px 5px;border-bottom:1px solid var(--border);border-left:1px solid var(--border);text-align:center;background:#FBF5E5;color:var(--warm);font-weight:600';
+      var tdMed=document.createElement('td'); tdMed.style.cssText='padding:6px 5px;border-bottom:1px solid var(--border);border-left:1px solid var(--border);text-align:center;background:rgba(56,189,248,.12);color:var(--warm);font-weight:600';
 
       if(d&&d.qtd>0){
         tdQtd.style.color='var(--sage)'; tdQtd.style.fontWeight='600'; tdQtd.textContent=d.qtd;
@@ -6726,11 +6053,8 @@ switchAdminTab = function(tab) {
       Object.keys(MEMBROS).forEach(function(g) {
         var o = document.createElement('option'); o.value=g; o.textContent=g; sel.appendChild(o);
       });
-      if (listaS21Grupo('__inativos').length) {
+      if (lerLista('inativos').length) {
         var oi = document.createElement('option'); oi.value = '__inativos'; oi.textContent = 'Inativos'; sel.appendChild(oi);
-      }
-      if (listaS21Grupo('__mudados').length) {
-        var om = document.createElement('option'); om.value = '__mudados'; om.textContent = 'Mudaram-se'; sel.appendChild(om);
       }
     }
   }

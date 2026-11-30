@@ -4,64 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Relatório de Serviço</title>
-<link rel="apple-touch-icon" href="icone-relatorio-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-relatorio-192.png">
-<link rel="manifest" href="manifest-relatorio.json">
-<meta name="apple-mobile-web-app-title" content="Relatório">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#3D8FD6">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream:#F5F0E8;--ink:#1A1714;--warm:#8B5E3C;--gold:#C9A84C;
-    --sage:#5C7A6B;--dust:#D4C5B0;--red:#C0392B;--border:#E0D8CC;--card:#FDFAF5;
+    --cream:#040A18;--ink:#E8F1FF;--warm:#93C5FD;--gold:#38BDF8;
+    --sage:#34D399;--dust:#A9C4EC;--red:#FB7185;--border:#1E3A66;--card:#0B1A36;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;font-size:14px;}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;font-size:14px;}
 
   .header{background:var(--ink);color:var(--cream);padding:16px 20px;text-align:center;}
-  .header h1{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;}
+  .header h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:21px;font-weight:600;}
   .header p{font-size:10px;color:var(--dust);margin-top:3px;letter-spacing:1.2px;text-transform:uppercase;}
   .month-badge{display:inline-block;background:var(--gold);color:var(--ink);padding:3px 12px;border-radius:12px;font-size:11px;font-weight:500;margin-top:6px;}
 
   .container{padding:20px 20px 60px;max-width:480px;margin:0 auto;}
 
   .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
-  .card-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+  .card-title{font-family:'Space Grotesk',Inter,sans-serif;font-size:17px;font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
 
   .form-row{margin-bottom:14px;}
   label{display:block;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--warm);margin-bottom:5px;}
-  select,input[type=number],textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:white;appearance:none;}
+  select,input[type=number],textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);background:#0B1A36;appearance:none;}
   select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);}
   textarea{resize:vertical;min-height:70px;}
 
   .toggle-group{display:flex;gap:8px;}
-  .toggle-btn{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:8px;background:white;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;color:#888;text-align:center;transition:all 0.2s;}
-  .toggle-btn.active-yes{border-color:var(--sage);background:#EAF2EE;color:var(--sage);}
-  .toggle-btn.active-no{border-color:var(--red);background:#FDECEA;color:var(--red);}
+  .toggle-btn{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;color:#888;text-align:center;transition:all 0.2s;}
+  .toggle-btn.active-yes{border-color:var(--sage);background:rgba(52,211,153,.14);color:var(--sage);}
+  .toggle-btn.active-no{border-color:var(--red);background:rgba(251,113,133,.14);color:var(--red);}
 
   .pill-group{display:flex;gap:8px;flex-wrap:wrap;}
-  .pill{padding:8px 14px;border:1.5px solid var(--border);border-radius:20px;background:white;cursor:pointer;font-size:13px;color:#888;transition:all 0.2s;}
-  .pill.active{border-color:var(--gold);background:#FBF5E5;color:var(--warm);font-weight:500;}
-
-  /* Grade de meses do relatorio */
-  .ano-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-  .ano-nav button{width:36px;height:32px;border:1.5px solid var(--border);border-radius:8px;background:white;color:var(--warm);font-size:16px;cursor:pointer;}
-  .ano-nav button:disabled{opacity:.3;cursor:default;}
-  .ano-nav span{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;}
-  .mes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
-  .mes-cel{position:relative;padding:9px 2px 8px;border:1.5px solid var(--border);border-radius:9px;background:white;text-align:center;font-size:13px;color:#777;cursor:pointer;font-family:'DM Sans',sans-serif;}
-  .mes-cel:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-  .mes-cel.ref{border:2px solid var(--gold);color:var(--ink);font-weight:600;}
-  .mes-cel.ref::after{content:'atual';display:block;font-size:9px;color:var(--warm);font-weight:600;margin-top:1px;}
-  .mes-cel.enviado{color:var(--sage);}
-  .mes-cel.enviado::before{content:'✓';position:absolute;top:2px;right:5px;font-size:10px;}
-  .mes-cel.active{background:var(--ink);border-color:var(--ink);color:var(--cream);}
-  .mes-cel.active::after{color:var(--gold);}
-  .mes-cel:disabled{opacity:.35;cursor:default;}
+  .pill{padding:8px 14px;border:1.5px solid var(--border);border-radius:20px;background:#0B1A36;cursor:pointer;font-size:13px;color:#888;transition:all 0.2s;}
+  .pill.active{border-color:var(--gold);background:rgba(56,189,248,.12);color:var(--warm);font-weight:500;}
 
   .numeric-fields{display:none;}
   .numeric-fields.visible{display:block;animation:fadeIn 0.3s ease;}
@@ -69,21 +46,65 @@
 
   .horas-row{display:none;}
 
-  .btn-enviar{width:100%;padding:15px;background:var(--ink);color:var(--cream);border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;margin-top:4px;}
-  .btn-enviar:active{background:#333;}
+  .btn-enviar{width:100%;padding:15px;background:var(--ink);color:var(--cream);border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;cursor:pointer;margin-top:4px;}
+  .btn-enviar:active{background:#CBD5E1;}
 
   /* SUCESSO */
   .success-screen{display:none;text-align:center;padding:40px 20px;}
   .success-screen .icon{font-size:52px;margin-bottom:12px;}
-  .success-screen h2{font-family:'Cormorant Garamond',serif;font-size:23px;margin-bottom:8px;}
-  .success-screen p{font-size:13px;color:#777;}
-  .success-detail{margin-top:16px;padding:12px 16px;background:#EAF2EE;border-radius:10px;font-size:13px;color:var(--sage);font-weight:500;line-height:1.6;}
-  .btn-novo{margin-top:20px;padding:11px 26px;background:transparent;border:2px solid var(--ink);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;color:var(--ink);}
+  .success-screen h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:23px;margin-bottom:8px;}
+  .success-screen p{font-size:13px;color:#9FB3CF;}
+  .success-detail{margin-top:16px;padding:12px 16px;background:rgba(52,211,153,.14);border-radius:10px;font-size:13px;color:var(--sage);font-weight:500;line-height:1.6;}
+  .btn-novo{margin-top:20px;padding:11px 26px;background:transparent;border:2px solid var(--ink);border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;cursor:pointer;color:var(--ink);}
 
   /* AVISO sem grupos */
-  .aviso{background:#FBF5E5;border:1px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--warm);text-align:center;}
+  .aviso{background:rgba(56,189,248,.12);border:1px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--warm);text-align:center;}
 
   .rodape{text-align:center;font-size:10px;color:#bbb;margin-top:20px;}
+
+/* ===== VISUAL FUTURISTA (azul) ===== */
+:root{--cream:#040A18;--ink:#E8F1FF;--warm:#93C5FD;--gold:#38BDF8;--sage:#34D399;--dust:#A9C4EC;--red:#FB7185;--blue:#38BDF8;--card:#0B1A36;--border:#1E3A66;--gray:#0D1F3F;--fx-cyan:#38BDF8;--fx-glow:0 0 0 1px rgba(125,211,252,.9),0 8px 30px rgba(56,189,248,.5)}
+html,body{background-color:#040A18!important;color:#E8F1FF}
+body{font-family:Inter,system-ui,sans-serif!important;background-image:linear-gradient(rgba(56,189,248,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.06) 1px,transparent 1px)!important;background-size:30px 30px!important;background-attachment:fixed}
+h1,h2,h3,.card-title,.section-divider{font-family:'Space Grotesk',Inter,sans-serif!important}
+.header,.app-header,header.top{background:linear-gradient(180deg,rgba(18,60,140,.6),rgba(4,10,24,.2))!important;border-bottom:1px solid rgba(56,189,248,.25)!important;color:#E8F1FF!important}
+.header p{color:#A9C4EC!important}
+.month-badge{background:rgba(56,189,248,.16)!important;color:#BAE6FD!important;border:1px solid rgba(56,189,248,.55)}
+.card,.stat-card,.s21-card,.success-screen{background:rgba(11,26,54,.82)!important;border:1px solid rgba(56,189,248,.26)!important;box-shadow:0 0 0 1px rgba(2,6,16,.4),0 10px 30px rgba(0,0,0,.35)!important;backdrop-filter:blur(6px);border-radius:16px}
+.stat-value{font-family:'Space Grotesk',sans-serif!important;color:#E0F2FE!important}
+.stat-label,label,.form-row label{color:#93C5FD!important}
+input,select,textarea{background:#0A1834!important;color:#E8F1FF!important;border:1px solid #1E3A66!important;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#38BDF8!important;box-shadow:0 0 0 3px rgba(56,189,248,.25)!important}
+input::placeholder,textarea::placeholder{color:#6F8DB8}
+option{background:#0A1834;color:#E8F1FF}
+.pill,.toggle-btn,.tipo-btn,.semana-btn,.mode-btn,.admin-tab,.filter-btn{background:#0B1A36!important;color:#A9C4EC!important;border-color:#1E3A66!important}
+.pill.active,.tipo-btn.active,.semana-btn.active,.mode-btn.active,.admin-tab.active,.filter-btn.active{background:rgba(56,189,248,.18)!important;color:#E0F2FE!important;border-color:#38BDF8!important;box-shadow:0 0 16px rgba(56,189,248,.35)}
+.toggle-btn.active-yes{background:rgba(52,211,153,.16)!important;color:#A7F3D0!important;border-color:#34D399!important;box-shadow:0 0 16px rgba(52,211,153,.3)}
+.toggle-btn.active-no{background:rgba(251,113,133,.14)!important;color:#FECDD3!important;border-color:#FB7185!important;box-shadow:0 0 16px rgba(251,113,133,.25)}
+.mode-toggle,.admin-tabs{background:rgba(11,26,54,.85)!important;border:1px solid #1E3A66}
+/* botoes de envio em destaque */
+.btn-enviar,.btn-submit{background:#38BDF8!important;color:#03122B!important;border:none!important;min-height:62px;border-radius:18px!important;font:700 18px 'Space Grotesk',sans-serif!important;letter-spacing:.5px;text-transform:uppercase;box-shadow:var(--fx-glow)!important;transition:transform .15s,box-shadow .15s}
+.btn-enviar:hover,.btn-submit:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #BAE6FD,0 12px 40px rgba(56,189,248,.7)!important}
+.btn-enviar:active,.btn-submit:active{transform:translateY(1px)}
+.btn-novo{background:transparent!important;color:#7DD3FC!important;border:1px solid rgba(125,211,252,.55)!important}
+/* antigos fundos escuros viram botoes ciano */
+[style*="background:var(--ink)"],[style*="background: var(--ink)"],[style*="background:#E8F1FF"],[style*="background: rgb(232, 241, 255)"]{background:#38BDF8!important;color:#03122B!important}
+[style*="background:var(--ink)"] *,[style*="background: var(--ink)"] *{color:inherit}
+[style*="background:var(--sage)"],[style*="background: var(--sage)"]{color:#03221A!important}
+[style*="background:var(--red)"],[style*="background: var(--red)"]{color:#2A0510!important}
+[style*="background:var(--blue)"],[style*="background: var(--blue)"],[style*="background:var(--gold)"],[style*="background: var(--gold)"],[style*="background:var(--warm)"],[style*="background: var(--warm)"]{color:#03122B!important}
+[style*="background:#25D366"],[style*="background: #25D366"]{color:#04210F!important}
+table{color:#E8F1FF}
+th{background:#0F2A55!important;color:#BAE6FD!important;border-color:#1E3A66!important}
+td{border-color:#1E3A66!important}
+.s21-table td,.s21-table th{border-color:#1E3A66!important}
+.s21-total-row td,.total-row td{background:rgba(56,189,248,.14)!important;color:#E0F2FE!important}
+.member-name.pending-open{color:#CBD5E1!important}
+.status-dot.black{background:#94A3B8!important}
+.section-divider{color:#BAE6FD!important;border-color:rgba(56,189,248,.3)!important}
+a{color:#7DD3FC}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1E3A66;border-radius:8px}::-webkit-scrollbar-track{background:#06101F}
+@media print{html,body{background:#fff!important;background-image:none!important;color:#000!important}*{box-shadow:none!important;text-shadow:none!important}.card,.stat-card,.s21-card{background:#fff!important;border-color:#999!important}th{background:#1A3A5C!important;color:#fff!important}td,div,span,p,h1,h2,h3,label{color:#000!important}}
 </style>
 <!-- ===== NUVEM (Firebase Realtime Database) ===== -->
 <script src="config.js"></script>
@@ -115,7 +136,8 @@
   function caminhosDoPapel() {
     if (!adminNuvem) return ['membros', 's3', 'config'];
     var c = ['membros', 'relatorios', 's3', 's88', 'config', 's21', 'inativos', 'contatos', 'remocoes', 'visitas61'];
-    c.push(ehDono() ? 'acesso' : 'acesso/chave'); // ajudantes so leem a chave (embaralhada)
+    if (ehDono()) c.push('acesso');
+    else c.push('acesso/chave', 'acesso/pin');     // ajudantes so leem a chave e o PIN (embaralhados)
     return c;
   }
 
@@ -151,11 +173,11 @@
       if (slot) {
         if (el.parentNode !== slot) slot.appendChild(el);
         el.style.cssText = 'display:inline-block;padding:6px 13px;border-radius:16px;' +
-          'font:600 12px DM Sans,Arial,sans-serif;color:#fff;white-space:nowrap';
+          'font:600 12px Inter,Arial,sans-serif;color:#fff;white-space:nowrap';
       } else {
         if (el.parentNode !== document.body) document.body.appendChild(el);
         el.style.cssText = 'position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));' +
-          'z-index:9999;padding:6px 13px;border-radius:16px;font:600 12px DM Sans,Arial,sans-serif;' +
+          'z-index:9999;padding:6px 13px;border-radius:16px;font:600 12px Inter,Arial,sans-serif;' +
           'color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none';
       }
       el.textContent = '\u25CF ' + texto;
@@ -221,7 +243,7 @@
   }
 
   // ---- Aparelho -> nuvem (so envia o que mudou) ----
-  function erro(e) { console.warn('Nuvem:', e); status('Erro ao salvar na nuvem', '#C0392B'); }
+  function erro(e) { console.warn('Nuvem:', e); status('Erro ao salvar na nuvem', '#FB7185'); }
 
   function enviarRelatorios(valor, permitirApagar) {
     var arr; try { arr = JSON.parse(valor) || []; } catch (e) { return; }
@@ -316,7 +338,7 @@
   }
 
   function pintarOnline() {
-    status(!adminNuvem ? 'Online' : (ehDono() ? 'Online - Responsável' : 'Online - Ajudante'), '#5C7A6B');
+    status(!adminNuvem ? 'Online' : (ehDono() ? 'Online - Responsável' : 'Online - Ajudante'), '#34D399');
   }
 
   function iniciar() {
@@ -332,7 +354,7 @@
     if (N.pronto) return;
     console.warn('Nuvem indisponível:', motivo);
     N.pronto = true; N.online = false; db = null;
-    status(motivo === 'permissao' ? 'Banco sem permissão: confira as regras' : 'Offline: dados só neste aparelho', '#C0392B');
+    status(motivo === 'permissao' ? 'Banco sem permissão: confira as regras' : 'Offline: dados só neste aparelho', '#FB7185');
     avisar(true);
   }
 
@@ -355,6 +377,7 @@
       }
       else if (c === 'acesso') cache.acesso = (v && typeof v === 'object') ? v : {};
       else if (c === 'acesso/chave') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.chave = v; else delete cache.acesso.chave; }
+      else if (c === 'acesso/pin') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.pin = v; else delete cache.acesso.pin; }
       else if (c === 's21') cache.s21 = (v && typeof v === 'object') ? v : {};
       else if (LISTAS[c]) cache.listas[c] = (v && typeof v === 'object') ? v : {};
       recebido[c] = true;
@@ -370,9 +393,10 @@
       }
     }, function (e) {
       var perm = e && /permission/i.test(String(e.message || e.code));
+      if (c === 'acesso/pin') { recebido[c] = true; if (!N.pronto && prontoPapel()) iniciar(); return; }
       if (!N.pronto) semNuvem(perm ? 'permissao' : e);
-      else if (perm && adminNuvem && !ehDono()) status('Conta não autorizada: peça ao responsável', '#C0392B');
-      else status(perm ? 'Sem permissão para ler ' + ({relatorios:'relatórios', s88:'S-88', membros:'grupos', s3:'S-3', config:'configurações', s21:'S-21', 'acesso/chave':'a chave', inativos:'inativos', contatos:'contatos', remocoes:'remoções', visitas61:'S-61'}[c] || c) : 'Erro de conexão', '#C0392B');
+      else if (perm && adminNuvem && !ehDono()) status('Conta não autorizada: peça ao responsável', '#FB7185');
+      else status(perm ? 'Sem permissão para ler ' + ({relatorios:'relatórios', s88:'S-88', membros:'grupos', s3:'S-3', config:'configurações', s21:'S-21', 'acesso/chave':'a chave', inativos:'inativos', contatos:'contatos', remocoes:'remoções', visitas61:'S-61'}[c] || c) : 'Erro de conexão', '#FB7185');
     });
   }
 
@@ -388,19 +412,19 @@
     var bg = document.createElement('div');
     bg.id = 'nuvemLogin';
     bg.style.cssText = 'position:fixed;inset:0;background:rgba(26,23,20,.7);z-index:2147483000;display:flex;' +
-      'align-items:center;justify-content:center;padding:20px;font-family:DM Sans,Arial,sans-serif';
-    var est = 'width:100%;padding:11px 12px;border:1.5px solid #E0D8CC;border-radius:8px;font-size:15px;margin-top:4px;box-sizing:border-box';
-    bg.innerHTML = '<div style="background:#FDFAF5;border-radius:14px;padding:24px;width:100%;max-width:330px;box-shadow:0 8px 32px rgba(0,0,0,.3)">' +
-      '<div style="font-size:18px;font-weight:600;margin-bottom:4px;color:#1A1714">' + (opc.titulo || 'Login do administrador') + '</div>' +
+      'align-items:center;justify-content:center;padding:20px;font-family:Inter,Arial,sans-serif';
+    var est = 'width:100%;padding:11px 12px;border:1.5px solid #1E3A66;border-radius:8px;font-size:15px;margin-top:4px;box-sizing:border-box';
+    bg.innerHTML = '<div style="background:#0B1A36;border-radius:14px;padding:24px;width:100%;max-width:330px;box-shadow:0 8px 32px rgba(0,0,0,.3)">' +
+      '<div style="font-size:18px;font-weight:600;margin-bottom:4px;color:#E8F1FF">' + (opc.titulo || 'Login do administrador') + '</div>' +
       '<div style="font-size:12px;color:#888;margin-bottom:16px">' + (opc.texto || 'Necessário uma vez neste aparelho para ver os relatórios da congregação.') + '</div>' +
-      '<label style="font-size:11px;font-weight:600;color:#8B5E3C;text-transform:uppercase;letter-spacing:1px">E-mail</label>' +
+      '<label style="font-size:11px;font-weight:600;color:#93C5FD;text-transform:uppercase;letter-spacing:1px">E-mail</label>' +
       '<input id="nuvemEmail" type="email" autocomplete="username" style="' + est + '">' +
-      '<label style="display:block;margin-top:12px;font-size:11px;font-weight:600;color:#8B5E3C;text-transform:uppercase;letter-spacing:1px">Senha</label>' +
+      '<label style="display:block;margin-top:12px;font-size:11px;font-weight:600;color:#93C5FD;text-transform:uppercase;letter-spacing:1px">Senha</label>' +
       '<input id="nuvemSenha" type="password" autocomplete="current-password" style="' + est + '">' +
-      '<div id="nuvemErro" style="color:#C0392B;font-size:12px;margin-top:8px;display:none"></div>' +
+      '<div id="nuvemErro" style="color:#FB7185;font-size:12px;margin-top:8px;display:none"></div>' +
       '<div style="display:flex;gap:8px;margin-top:16px">' +
-      '<button id="nuvemCancelar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#E0D8CC;font-size:14px;cursor:pointer">Agora não</button>' +
-      '<button id="nuvemEntrar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#1A1714;color:#F5F0E8;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>' +
+      '<button id="nuvemCancelar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#1E3A66;font-size:14px;cursor:pointer">Agora não</button>' +
+      '<button id="nuvemEntrar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#E8F1FF;color:#040A18;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>' +
       '</div></div>';
     document.body.appendChild(bg);
     var em = document.getElementById('nuvemEmail'), se = document.getElementById('nuvemSenha'),
@@ -460,11 +484,11 @@
     if (auth) auth.signOut().then(function () { location.reload(); });
   };
 
-  status('Conectando...', '#8B5E3C');
+  status('Conectando...', '#93C5FD');
   try {
     if (!CFG_OK) {
       N.pronto = true; N.online = false;
-      status('Sistema não configurado (config.js)', '#C0392B');
+      status('Sistema não configurado (config.js)', '#FB7185');
       avisar(true);
       return;
     }
@@ -491,6 +515,7 @@
 })();
 </script>
 <!-- ===== FIM NUVEM ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -527,7 +552,7 @@
     <!-- NOME -->
     <div class="form-row">
       <label>Nome</label>
-      <select id="nomeSelect" onchange="montarMeses()">
+      <select id="nomeSelect">
         <option value="">— Selecione primeiro o grupo —</option>
       </select>
     </div>
@@ -540,7 +565,6 @@
         <div class="pill" onclick="selectCategoria(this,'Auxiliar')">Pioneiro Auxiliar</div>
         <div class="pill" onclick="selectCategoria(this,'Publicador')">Publicador</div>
       </div>
-      <div style="font-size:12px;color:#8a5a00;margin-top:6px">Foi pioneiro auxiliar este mês (15 ou 30 horas)? Escolha <b>Pioneiro Auxiliar</b> para informar as horas.</div>
     </div>
 
     <!-- PARTICIPOU -->
@@ -642,58 +666,34 @@ function salvarDados() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
 }
 
-// ---- Mes do relatorio: todos os meses do ano, com o mes de referencia em destaque ----
-var mesRef = null;   // { ano, mes } escolhido
-var anoGrade = null; // ano mostrado na grade
-// Mes de referencia: ate o dia 20 e o mes que passou; depois, o mes corrente
-function mesReferencia() {
+// ---- Mes do relatorio (anterior ou atual) ----
+var mesRef = null; // { ano, mes }
+function opcoesMes() {
   var h = new Date();
-  var d = h.getDate() <= 20 ? new Date(h.getFullYear(), h.getMonth() - 1, 1) : new Date(h.getFullYear(), h.getMonth(), 1);
-  return { ano: d.getFullYear(), mes: d.getMonth() };
+  var ant = new Date(h.getFullYear(), h.getMonth() - 1, 1);
+  return [{ ano: ant.getFullYear(), mes: ant.getMonth() }, { ano: h.getFullYear(), mes: h.getMonth() }];
 }
 function montarMeses() {
-  var ref = mesReferencia(), h = new Date(), box = document.getElementById('mesGroup');
-  if (!mesRef) mesRef = ref;
-  if (anoGrade === null) anoGrade = mesRef.ano;
-  var anoMin = ref.ano - 1, anoMax = h.getFullYear(); // da para voltar ate o ano anterior
-  box.className = '';
+  var ops = opcoesMes(), box = document.getElementById('mesGroup');
   box.innerHTML = '';
-  var nav = document.createElement('div'); nav.className = 'ano-nav';
-  var ant = document.createElement('button'); ant.type = 'button'; ant.textContent = '‹'; ant.setAttribute('aria-label', 'Ano anterior');
-  var prox = document.createElement('button'); prox.type = 'button'; prox.textContent = '›'; prox.setAttribute('aria-label', 'Próximo ano');
-  var tit = document.createElement('span'); tit.textContent = anoGrade;
-  ant.disabled = anoGrade <= anoMin; prox.disabled = anoGrade >= anoMax;
-  ant.onclick = function() { anoGrade--; montarMeses(); };
-  prox.onclick = function() { anoGrade++; montarMeses(); };
-  nav.appendChild(ant); nav.appendChild(tit); nav.appendChild(prox);
-  box.appendChild(nav);
-  var membroSel = parseInt((document.getElementById('nomeSelect') || {}).value);
-  var grade = document.createElement('div'); grade.className = 'mes-grid';
-  for (var m = 0; m < 12; m++) {
-    (function(mes) {
-      var b = document.createElement('button'); b.type = 'button';
-      var futuro = anoGrade > h.getFullYear() || (anoGrade === h.getFullYear() && mes > h.getMonth());
-      var cls = 'mes-cel';
-      if (anoGrade === ref.ano && mes === ref.mes) cls += ' ref';
-      if (mesRef.ano === anoGrade && mesRef.mes === mes) cls += ' active';
-      if (membroSel && jaEnviouMes(membroSel, anoGrade, mes)) cls += ' enviado';
-      b.className = cls;
-      b.textContent = MESES[mes].slice(0, 3);
-      b.title = MESES[mes] + ' de ' + anoGrade;
-      b.disabled = futuro;
-      b.onclick = function() { mesRef = { ano: anoGrade, mes: mes }; montarMeses(); loadMembros(); };
-      grade.appendChild(b);
-    })(m);
-  }
-  box.appendChild(grade);
+  // Ate o dia 10 o normal e relatar o mes que passou
+  // Prazo: dia 10 do mes seguinte. Ate o dia 20 o formulario ainda vem no mes anterior,
+  // para que um relatorio atrasado nao caia no mes errado.
+  if (!mesRef) mesRef = new Date().getDate() <= 20 ? ops[0] : ops[1];
+  ops.forEach(function(o) {
+    var p = document.createElement('div');
+    p.className = 'pill' + (o.ano === mesRef.ano && o.mes === mesRef.mes ? ' active' : '');
+    p.textContent = MESES[o.mes] + ' de ' + o.ano;
+    p.onclick = function() { mesRef = o; montarMeses(); loadMembros(); };
+    box.appendChild(p);
+  });
   document.getElementById('monthBadge').textContent = 'Relatório de ' + MESES[mesRef.mes] + ' de ' + mesRef.ano;
   var pz = new Date(mesRef.ano, mesRef.mes + 1, 10, 23, 59, 59), info = document.getElementById('prazoInfo');
   if (info) {
     var atrasado = new Date() > pz;
-    info.textContent = 'Selecionado: ' + MESES[mesRef.mes] + ' de ' + mesRef.ano + '. Prazo: até ' + pz.getDate() + ' de ' + MESES[pz.getMonth()] +
-      (pz.getFullYear() !== h.getFullYear() ? ' de ' + pz.getFullYear() : '') +
+    info.textContent = 'Prazo para enviar: até ' + pz.getDate() + ' de ' + MESES[pz.getMonth()] +
       (atrasado ? ' (prazo encerrado: envie o quanto antes)' : '');
-    info.style.color = atrasado ? '#C0392B' : '#999';
+    info.style.color = atrasado ? '#FB7185' : '#999';
   }
 }
 // Data usada para agrupar o relatorio no mes escolhido
@@ -703,13 +703,13 @@ function dataDoMesRef() {
   return new Date(mesRef.ano, mesRef.mes, 15, 12, 0, 0);
 }
 
-function jaEnviouMes(membroId, ano, mes) {
+function jaEnviouEsteMes(membroId) {
   return RELATORIOS.some(function(r) {
     var d = new Date(r.envio);
-    return parseInt(r.id) === parseInt(membroId) && d.getMonth() === mes && d.getFullYear() === ano;
+    return parseInt(r.id) === parseInt(membroId) &&
+      d.getMonth() === mesRef.mes && d.getFullYear() === mesRef.ano;
   });
 }
-function jaEnviouEsteMes(membroId) { return jaEnviouMes(membroId, mesRef.ano, mesRef.mes); }
 
 function popularGrupos() {
   var sel = document.getElementById('grupoSelect');
@@ -739,7 +739,6 @@ function popularGrupos() {
 function loadMembros() {
   var grupo = document.getElementById('grupoSelect').value;
   var sel = document.getElementById('nomeSelect');
-  var antes = sel.value; // mantem o nome escolhido ao trocar de mes
   sel.innerHTML = '';
   if (!grupo || !MEMBROS[grupo]) {
     sel.innerHTML = '<option value="">— Selecione primeiro o grupo —</option>';
@@ -756,7 +755,6 @@ function loadMembros() {
     o.value = m.id;
     var enviou = jaEnviouEsteMes(m.id);
     o.textContent = enviou ? m.nome + ' (já enviou ' + MESES[mesRef.mes] + ')' : m.nome;
-    if (String(m.id) === antes) o.selected = true;
     sel.appendChild(o);
   });
 }
@@ -798,7 +796,7 @@ function enviar() {
   if (participouValue === null) { alert('Indique se participou de atividade.'); return; }
 
   carregarDados(); // pega a versao mais recente vinda da nuvem
-  var membro = MEMBROS[grupo] && MEMBROS[grupo].find(function(m){ return parseInt(m.id) === nomeId; });
+  var membro = MEMBROS[grupo] && MEMBROS[grupo].find(function(m){ return m.id === nomeId; });
   if (!membro) { alert('Publicador não encontrado.'); return; }
 
   var isPioneiro = categoriaValue === 'Regular' || categoriaValue === 'Auxiliar';

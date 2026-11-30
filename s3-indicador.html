@@ -4,26 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Assistência às Reuniões</title>
-<link rel="apple-touch-icon" href="icone-assistencia-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-assistencia-192.png">
-<link rel="manifest" href="manifest-assistencia.json">
-<meta name="apple-mobile-web-app-title" content="Assistência">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#8DC63F">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #F5F0E8;
-    --ink: #1A1714;
-    --warm: #8B5E3C;
-    --gold: #C9A84C;
-    --sage: #5C7A6B;
-    --dust: #D4C5B0;
-    --red: #C0392B;
-    --blue: #2980B9;
-    --card: #FDFAF5;
-    --border: #E0D8CC;
+    --cream: #040A18;
+    --ink: #E8F1FF;
+    --warm: #93C5FD;
+    --gold: #38BDF8;
+    --sage: #34D399;
+    --dust: #A9C4EC;
+    --red: #FB7185;
+    --blue: #38BDF8;
+    --card: #0B1A36;
+    --border: #1E3A66;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -31,7 +24,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     background: var(--cream);
     color: var(--ink);
     min-height: 100vh;
@@ -46,7 +39,7 @@
     text-align: center;
   }
   .header h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 20px;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -72,7 +65,7 @@
   }
 
   .card-title {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 17px;
     font-weight: 600;
     color: var(--ink);
@@ -99,10 +92,10 @@
     padding: 10px 14px;
     border: 1.5px solid var(--border);
     border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     color: var(--ink);
-    background: white;
+    background: #0B1A36;
     transition: border-color 0.2s;
     appearance: none;
   }
@@ -133,9 +126,9 @@
     padding: 12px 8px;
     border: 2px solid var(--border);
     border-radius: 10px;
-    background: white;
+    background: #0B1A36;
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 13px;
     color: #888;
     text-align: center;
@@ -165,9 +158,9 @@
     padding: 10px 4px;
     border: 2px solid var(--border);
     border-radius: 8px;
-    background: white;
+    background: #0B1A36;
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 12px;
     font-weight: 500;
     color: #888;
@@ -177,7 +170,7 @@
 
   .semana-btn.active {
     border-color: var(--gold);
-    background: #FBF5E5;
+    background: rgba(56,189,248,.12);
     color: var(--warm);
   }
 
@@ -190,9 +183,9 @@
     text-align: center;
     border: 2px solid var(--border);
     border-radius: 12px;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     color: var(--ink);
-    background: white;
+    background: #0B1A36;
     letter-spacing: 2px;
   }
 
@@ -217,7 +210,7 @@
     color: var(--cream);
     border: none;
     border-radius: 12px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
@@ -226,7 +219,7 @@
     letter-spacing: 0.3px;
   }
 
-  .btn-enviar:active { background: #333; transform: scale(0.98); }
+  .btn-enviar:active { background: #CBD5E1; transform: scale(0.98); }
 
   /* SUCESSO */
   .success-screen {
@@ -238,17 +231,17 @@
   .success-screen .icon { font-size: 56px; margin-bottom: 14px; }
 
   .success-screen h2 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Space Grotesk', Inter, sans-serif;
     font-size: 24px;
     margin-bottom: 8px;
   }
 
-  .success-screen p { font-size: 13px; color: #777; margin-bottom: 4px; }
+  .success-screen p { font-size: 13px; color: #9FB3CF; margin-bottom: 4px; }
 
   .success-detail {
     margin-top: 20px;
     padding: 14px 16px;
-    background: #EAF2EE;
+    background: rgba(52,211,153,.14);
     border-radius: 10px;
     font-size: 13px;
     color: var(--sage);
@@ -261,7 +254,7 @@
     background: transparent;
     border: 2px solid var(--ink);
     border-radius: 10px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     cursor: pointer;
     transition: all 0.2s;
@@ -272,7 +265,7 @@
 
   /* INFO BOXES */
   .info-box {
-    background: #EAF2EE;
+    background: rgba(52,211,153,.14);
     border: 1px solid var(--sage);
     border-radius: 8px;
     padding: 10px 14px;
@@ -298,7 +291,7 @@
     margin-top: 10px;
   }
   .hist-item {
-    background: white;
+    background: #0B1A36;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 8px 10px;
@@ -306,6 +299,50 @@
   }
   .hist-item .h-label { color: #999; font-size: 10px; margin-bottom: 2px; }
   .hist-item .h-val { font-weight: 600; font-size: 15px; color: var(--ink); }
+
+/* ===== VISUAL FUTURISTA (azul) ===== */
+:root{--cream:#040A18;--ink:#E8F1FF;--warm:#93C5FD;--gold:#38BDF8;--sage:#34D399;--dust:#A9C4EC;--red:#FB7185;--blue:#38BDF8;--card:#0B1A36;--border:#1E3A66;--gray:#0D1F3F;--fx-cyan:#38BDF8;--fx-glow:0 0 0 1px rgba(125,211,252,.9),0 8px 30px rgba(56,189,248,.5)}
+html,body{background-color:#040A18!important;color:#E8F1FF}
+body{font-family:Inter,system-ui,sans-serif!important;background-image:linear-gradient(rgba(56,189,248,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.06) 1px,transparent 1px)!important;background-size:30px 30px!important;background-attachment:fixed}
+h1,h2,h3,.card-title,.section-divider{font-family:'Space Grotesk',Inter,sans-serif!important}
+.header,.app-header,header.top{background:linear-gradient(180deg,rgba(18,60,140,.6),rgba(4,10,24,.2))!important;border-bottom:1px solid rgba(56,189,248,.25)!important;color:#E8F1FF!important}
+.header p{color:#A9C4EC!important}
+.month-badge{background:rgba(56,189,248,.16)!important;color:#BAE6FD!important;border:1px solid rgba(56,189,248,.55)}
+.card,.stat-card,.s21-card,.success-screen{background:rgba(11,26,54,.82)!important;border:1px solid rgba(56,189,248,.26)!important;box-shadow:0 0 0 1px rgba(2,6,16,.4),0 10px 30px rgba(0,0,0,.35)!important;backdrop-filter:blur(6px);border-radius:16px}
+.stat-value{font-family:'Space Grotesk',sans-serif!important;color:#E0F2FE!important}
+.stat-label,label,.form-row label{color:#93C5FD!important}
+input,select,textarea{background:#0A1834!important;color:#E8F1FF!important;border:1px solid #1E3A66!important;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#38BDF8!important;box-shadow:0 0 0 3px rgba(56,189,248,.25)!important}
+input::placeholder,textarea::placeholder{color:#6F8DB8}
+option{background:#0A1834;color:#E8F1FF}
+.pill,.toggle-btn,.tipo-btn,.semana-btn,.mode-btn,.admin-tab,.filter-btn{background:#0B1A36!important;color:#A9C4EC!important;border-color:#1E3A66!important}
+.pill.active,.tipo-btn.active,.semana-btn.active,.mode-btn.active,.admin-tab.active,.filter-btn.active{background:rgba(56,189,248,.18)!important;color:#E0F2FE!important;border-color:#38BDF8!important;box-shadow:0 0 16px rgba(56,189,248,.35)}
+.toggle-btn.active-yes{background:rgba(52,211,153,.16)!important;color:#A7F3D0!important;border-color:#34D399!important;box-shadow:0 0 16px rgba(52,211,153,.3)}
+.toggle-btn.active-no{background:rgba(251,113,133,.14)!important;color:#FECDD3!important;border-color:#FB7185!important;box-shadow:0 0 16px rgba(251,113,133,.25)}
+.mode-toggle,.admin-tabs{background:rgba(11,26,54,.85)!important;border:1px solid #1E3A66}
+/* botoes de envio em destaque */
+.btn-enviar,.btn-submit{background:#38BDF8!important;color:#03122B!important;border:none!important;min-height:62px;border-radius:18px!important;font:700 18px 'Space Grotesk',sans-serif!important;letter-spacing:.5px;text-transform:uppercase;box-shadow:var(--fx-glow)!important;transition:transform .15s,box-shadow .15s}
+.btn-enviar:hover,.btn-submit:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #BAE6FD,0 12px 40px rgba(56,189,248,.7)!important}
+.btn-enviar:active,.btn-submit:active{transform:translateY(1px)}
+.btn-novo{background:transparent!important;color:#7DD3FC!important;border:1px solid rgba(125,211,252,.55)!important}
+/* antigos fundos escuros viram botoes ciano */
+[style*="background:var(--ink)"],[style*="background: var(--ink)"],[style*="background:#E8F1FF"],[style*="background: rgb(232, 241, 255)"]{background:#38BDF8!important;color:#03122B!important}
+[style*="background:var(--ink)"] *,[style*="background: var(--ink)"] *{color:inherit}
+[style*="background:var(--sage)"],[style*="background: var(--sage)"]{color:#03221A!important}
+[style*="background:var(--red)"],[style*="background: var(--red)"]{color:#2A0510!important}
+[style*="background:var(--blue)"],[style*="background: var(--blue)"],[style*="background:var(--gold)"],[style*="background: var(--gold)"],[style*="background:var(--warm)"],[style*="background: var(--warm)"]{color:#03122B!important}
+[style*="background:#25D366"],[style*="background: #25D366"]{color:#04210F!important}
+table{color:#E8F1FF}
+th{background:#0F2A55!important;color:#BAE6FD!important;border-color:#1E3A66!important}
+td{border-color:#1E3A66!important}
+.s21-table td,.s21-table th{border-color:#1E3A66!important}
+.s21-total-row td,.total-row td{background:rgba(56,189,248,.14)!important;color:#E0F2FE!important}
+.member-name.pending-open{color:#CBD5E1!important}
+.status-dot.black{background:#94A3B8!important}
+.section-divider{color:#BAE6FD!important;border-color:rgba(56,189,248,.3)!important}
+a{color:#7DD3FC}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1E3A66;border-radius:8px}::-webkit-scrollbar-track{background:#06101F}
+@media print{html,body{background:#fff!important;background-image:none!important;color:#000!important}*{box-shadow:none!important;text-shadow:none!important}.card,.stat-card,.s21-card{background:#fff!important;border-color:#999!important}th{background:#1A3A5C!important;color:#fff!important}td,div,span,p,h1,h2,h3,label{color:#000!important}}
 </style>
 <!-- ===== NUVEM (Firebase Realtime Database) ===== -->
 <script src="config.js"></script>
@@ -337,7 +374,8 @@
   function caminhosDoPapel() {
     if (!adminNuvem) return ['membros', 's3', 'config'];
     var c = ['membros', 'relatorios', 's3', 's88', 'config', 's21', 'inativos', 'contatos', 'remocoes', 'visitas61'];
-    c.push(ehDono() ? 'acesso' : 'acesso/chave'); // ajudantes so leem a chave (embaralhada)
+    if (ehDono()) c.push('acesso');
+    else c.push('acesso/chave', 'acesso/pin');     // ajudantes so leem a chave e o PIN (embaralhados)
     return c;
   }
 
@@ -373,11 +411,11 @@
       if (slot) {
         if (el.parentNode !== slot) slot.appendChild(el);
         el.style.cssText = 'display:inline-block;padding:6px 13px;border-radius:16px;' +
-          'font:600 12px DM Sans,Arial,sans-serif;color:#fff;white-space:nowrap';
+          'font:600 12px Inter,Arial,sans-serif;color:#fff;white-space:nowrap';
       } else {
         if (el.parentNode !== document.body) document.body.appendChild(el);
         el.style.cssText = 'position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));' +
-          'z-index:9999;padding:6px 13px;border-radius:16px;font:600 12px DM Sans,Arial,sans-serif;' +
+          'z-index:9999;padding:6px 13px;border-radius:16px;font:600 12px Inter,Arial,sans-serif;' +
           'color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none';
       }
       el.textContent = '\u25CF ' + texto;
@@ -443,7 +481,7 @@
   }
 
   // ---- Aparelho -> nuvem (so envia o que mudou) ----
-  function erro(e) { console.warn('Nuvem:', e); status('Erro ao salvar na nuvem', '#C0392B'); }
+  function erro(e) { console.warn('Nuvem:', e); status('Erro ao salvar na nuvem', '#FB7185'); }
 
   function enviarRelatorios(valor, permitirApagar) {
     var arr; try { arr = JSON.parse(valor) || []; } catch (e) { return; }
@@ -538,7 +576,7 @@
   }
 
   function pintarOnline() {
-    status(!adminNuvem ? 'Online' : (ehDono() ? 'Online - Responsável' : 'Online - Ajudante'), '#5C7A6B');
+    status(!adminNuvem ? 'Online' : (ehDono() ? 'Online - Responsável' : 'Online - Ajudante'), '#34D399');
   }
 
   function iniciar() {
@@ -554,7 +592,7 @@
     if (N.pronto) return;
     console.warn('Nuvem indisponível:', motivo);
     N.pronto = true; N.online = false; db = null;
-    status(motivo === 'permissao' ? 'Banco sem permissão: confira as regras' : 'Offline: dados só neste aparelho', '#C0392B');
+    status(motivo === 'permissao' ? 'Banco sem permissão: confira as regras' : 'Offline: dados só neste aparelho', '#FB7185');
     avisar(true);
   }
 
@@ -577,6 +615,7 @@
       }
       else if (c === 'acesso') cache.acesso = (v && typeof v === 'object') ? v : {};
       else if (c === 'acesso/chave') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.chave = v; else delete cache.acesso.chave; }
+      else if (c === 'acesso/pin') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.pin = v; else delete cache.acesso.pin; }
       else if (c === 's21') cache.s21 = (v && typeof v === 'object') ? v : {};
       else if (LISTAS[c]) cache.listas[c] = (v && typeof v === 'object') ? v : {};
       recebido[c] = true;
@@ -592,9 +631,10 @@
       }
     }, function (e) {
       var perm = e && /permission/i.test(String(e.message || e.code));
+      if (c === 'acesso/pin') { recebido[c] = true; if (!N.pronto && prontoPapel()) iniciar(); return; }
       if (!N.pronto) semNuvem(perm ? 'permissao' : e);
-      else if (perm && adminNuvem && !ehDono()) status('Conta não autorizada: peça ao responsável', '#C0392B');
-      else status(perm ? 'Sem permissão para ler ' + ({relatorios:'relatórios', s88:'S-88', membros:'grupos', s3:'S-3', config:'configurações', s21:'S-21', 'acesso/chave':'a chave', inativos:'inativos', contatos:'contatos', remocoes:'remoções', visitas61:'S-61'}[c] || c) : 'Erro de conexão', '#C0392B');
+      else if (perm && adminNuvem && !ehDono()) status('Conta não autorizada: peça ao responsável', '#FB7185');
+      else status(perm ? 'Sem permissão para ler ' + ({relatorios:'relatórios', s88:'S-88', membros:'grupos', s3:'S-3', config:'configurações', s21:'S-21', 'acesso/chave':'a chave', inativos:'inativos', contatos:'contatos', remocoes:'remoções', visitas61:'S-61'}[c] || c) : 'Erro de conexão', '#FB7185');
     });
   }
 
@@ -610,19 +650,19 @@
     var bg = document.createElement('div');
     bg.id = 'nuvemLogin';
     bg.style.cssText = 'position:fixed;inset:0;background:rgba(26,23,20,.7);z-index:2147483000;display:flex;' +
-      'align-items:center;justify-content:center;padding:20px;font-family:DM Sans,Arial,sans-serif';
-    var est = 'width:100%;padding:11px 12px;border:1.5px solid #E0D8CC;border-radius:8px;font-size:15px;margin-top:4px;box-sizing:border-box';
-    bg.innerHTML = '<div style="background:#FDFAF5;border-radius:14px;padding:24px;width:100%;max-width:330px;box-shadow:0 8px 32px rgba(0,0,0,.3)">' +
-      '<div style="font-size:18px;font-weight:600;margin-bottom:4px;color:#1A1714">' + (opc.titulo || 'Login do administrador') + '</div>' +
+      'align-items:center;justify-content:center;padding:20px;font-family:Inter,Arial,sans-serif';
+    var est = 'width:100%;padding:11px 12px;border:1.5px solid #1E3A66;border-radius:8px;font-size:15px;margin-top:4px;box-sizing:border-box';
+    bg.innerHTML = '<div style="background:#0B1A36;border-radius:14px;padding:24px;width:100%;max-width:330px;box-shadow:0 8px 32px rgba(0,0,0,.3)">' +
+      '<div style="font-size:18px;font-weight:600;margin-bottom:4px;color:#E8F1FF">' + (opc.titulo || 'Login do administrador') + '</div>' +
       '<div style="font-size:12px;color:#888;margin-bottom:16px">' + (opc.texto || 'Necessário uma vez neste aparelho para ver os relatórios da congregação.') + '</div>' +
-      '<label style="font-size:11px;font-weight:600;color:#8B5E3C;text-transform:uppercase;letter-spacing:1px">E-mail</label>' +
+      '<label style="font-size:11px;font-weight:600;color:#93C5FD;text-transform:uppercase;letter-spacing:1px">E-mail</label>' +
       '<input id="nuvemEmail" type="email" autocomplete="username" style="' + est + '">' +
-      '<label style="display:block;margin-top:12px;font-size:11px;font-weight:600;color:#8B5E3C;text-transform:uppercase;letter-spacing:1px">Senha</label>' +
+      '<label style="display:block;margin-top:12px;font-size:11px;font-weight:600;color:#93C5FD;text-transform:uppercase;letter-spacing:1px">Senha</label>' +
       '<input id="nuvemSenha" type="password" autocomplete="current-password" style="' + est + '">' +
-      '<div id="nuvemErro" style="color:#C0392B;font-size:12px;margin-top:8px;display:none"></div>' +
+      '<div id="nuvemErro" style="color:#FB7185;font-size:12px;margin-top:8px;display:none"></div>' +
       '<div style="display:flex;gap:8px;margin-top:16px">' +
-      '<button id="nuvemCancelar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#E0D8CC;font-size:14px;cursor:pointer">Agora não</button>' +
-      '<button id="nuvemEntrar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#1A1714;color:#F5F0E8;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>' +
+      '<button id="nuvemCancelar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#1E3A66;font-size:14px;cursor:pointer">Agora não</button>' +
+      '<button id="nuvemEntrar" style="flex:1;padding:11px;border:none;border-radius:8px;background:#E8F1FF;color:#040A18;font-size:14px;font-weight:600;cursor:pointer">Entrar</button>' +
       '</div></div>';
     document.body.appendChild(bg);
     var em = document.getElementById('nuvemEmail'), se = document.getElementById('nuvemSenha'),
@@ -682,11 +722,11 @@
     if (auth) auth.signOut().then(function () { location.reload(); });
   };
 
-  status('Conectando...', '#8B5E3C');
+  status('Conectando...', '#93C5FD');
   try {
     if (!CFG_OK) {
       N.pronto = true; N.online = false;
-      status('Sistema não configurado (config.js)', '#C0392B');
+      status('Sistema não configurado (config.js)', '#FB7185');
       avisar(true);
       return;
     }
@@ -713,6 +753,7 @@
 })();
 </script>
 <!-- ===== FIM NUVEM ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -755,9 +796,8 @@
     <!-- DATA -->
     <div class="form-row">
       <label>Data da Reunião</label>
-      <div id="mesRapido" style="display:flex;gap:6px;margin-bottom:8px"></div>
       <input type="date" id="dataReuniao" onchange="aoMudarData()">
-      <div style="font-size:11px;color:#999;margin-top:4px">O mês e a semana são escolhidos pela data. Confira abaixo. Para corrigir o mês passado, toque em "Mês anterior".</div>
+      <div style="font-size:11px;color:#999;margin-top:4px">O mês e a semana são escolhidos pela data. Confira abaixo.</div>
     </div>
 
     <!-- SEMANA -->
@@ -778,21 +818,6 @@
       <input type="number" class="assistencia-input" id="assistenciaInput"
         min="0" max="9999" placeholder="0" inputmode="numeric">
       <div class="assistencia-hint">Presencial + Transmissão</div>
-    </div>
-
-    <!-- OCASIAO ESPECIAL -->
-    <div class="form-row">
-      <label>Ocasião especial (opcional)</label>
-      <select id="ocasiaoSel" style="width:100%;padding:12px;font-size:15px;border:1.5px solid var(--border);border-radius:10px;background:white">
-        <option value="">Reunião normal</option>
-        <option>Visita do superintendente</option>
-        <option>Discurso especial</option>
-        <option>Reunião especial</option>
-        <option>Celebração</option>
-        <option>Assembleia</option>
-        <option>Congresso</option>
-      </select>
-      <div style="font-size:11px;color:#999;margin-top:4px">Só para saber que naquela semana houve essa ocasião. Em semana de <b>assembleia</b> ou <b>congresso</b> não há reunião: escolha a ocasião e deixe o número de presentes em branco.</div>
     </div>
 
     <button class="btn-enviar" onclick="enviar()">✅ Registrar Assistência</button>
@@ -837,21 +862,6 @@ document.addEventListener('DOMContentLoaded', function() {
   var inp = document.getElementById('dataReuniao');
   inp.value = hoje;
   inp.max = hoje; // nao permite data futura
-  // Permite voltar ate o 1o dia do mes anterior (para o indicador corrigir o mes passado)
-  var ant = new Date(agora.getFullYear(), agora.getMonth() - 1, 1);
-  inp.min = ant.getFullYear() + '-' + String(ant.getMonth()+1).padStart(2,'0') + '-01';
-  var box = document.getElementById('mesRapido');
-  [['Mês anterior (' + MESES[ant.getMonth()] + ')', ant], ['Este mês (' + MESES[agora.getMonth()] + ')', agora]].forEach(function(p, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = p[0];
-    b.style.cssText = 'flex:1;padding:8px;border:1.5px solid var(--border);border-radius:8px;background:white;font-size:13px;cursor:pointer';
-    b.onclick = function() {
-      var d = i === 0 ? new Date(ant.getFullYear(), ant.getMonth() + 1, 0) : agora; // ultimo dia do mes anterior ou hoje
-      inp.value = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-      aoMudarData();
-      if (i === 0) alert('Mês anterior: agora escolha no calendário a data exata da reunião que quer corrigir.');
-    };
-    box.appendChild(b);
-  });
   aoMudarData();
 
   renderHistorico();
@@ -921,28 +931,8 @@ function salvarS3MesData(mesKey, mesData) {
 }
 
 // ── ENVIAR ────────────────────────────────────────────────────────────────
-var OCASIAO_CURTA = { 'Visita do superintendente': 'Visita sup.', 'Discurso especial': 'Disc. especial', 'Reunião especial': 'Reun. especial',
-  'Celebração': 'Celebração', 'Assembleia': 'Assembleia', 'Congresso': 'Congresso' };
-
 function enviar() {
-  var ocasiao = document.getElementById('ocasiaoSel').value;
-  var semReuniao = (ocasiao === 'Assembleia' || ocasiao === 'Congresso');
-  var txtAss = document.getElementById('assistenciaInput').value;
-  var assistencia = parseInt(txtAss);
-  if (semReuniao && txtAss === '') {
-    // Semana sem reuniao: grava so a ocasiao (nao entra na media nem no S-88)
-    var mk = getMesKey(), md = getS3MesData(mk);
-    if (!md.ocasiao) md.ocasiao = { semana: [null,null,null,null,null], fds: [null,null,null,null,null] };
-    md.ocasiao.semana[semanaAtual] = ocasiao;
-    md.ocasiao.fds[semanaAtual] = ocasiao;
-    salvarS3MesData(mk, md);
-    document.getElementById('successDetail').innerHTML = '<strong>' + ocasiao + '</strong><br>' + (semanaAtual + 1) + 'a semana de ' +
-      document.getElementById('mesBadge').textContent + '<br>Semana marcada sem reunião.';
-    document.getElementById('formCard').style.display = 'none';
-    document.getElementById('successCard').style.display = 'block';
-    renderHistorico();
-    return;
-  }
+  var assistencia = parseInt(document.getElementById('assistenciaInput').value);
   if (isNaN(assistencia) || assistencia < 0) {
     alert('Digite o número de presentes.');
     return;
@@ -950,8 +940,6 @@ function enviar() {
 
   var mesKey = getMesKey();
   var mesData = getS3MesData(mesKey);
-  if (!mesData.ocasiao) mesData.ocasiao = { semana: [null,null,null,null,null], fds: [null,null,null,null,null] };
-  mesData.ocasiao[tipoAtual][semanaAtual] = ocasiao || null;
   var jaTinha = mesData[tipoAtual][semanaAtual];
   if (jaTinha !== null && jaTinha !== undefined && jaTinha !== '' && parseInt(jaTinha) !== assistencia) {
     var nomeT = tipoAtual === 'semana' ? 'meio da semana' : 'fim de semana';
@@ -975,8 +963,7 @@ function enviar() {
   document.getElementById('successDetail').innerHTML =
     '<strong>' + tipos[tipoAtual] + '</strong><br>' +
     semanas[semanaAtual] + ' semana de ' + document.getElementById('mesBadge').textContent + (dataFmt ? ' — ' + dataFmt : '') + '<br>' +
-    (ocasiao ? '<span style="color:#8a5a00;font-weight:600">' + ocasiao + '</span><br>' : '') +
-    '<span style="font-size:22px;color:var(--ink);font-family:\'Cormorant Garamond\',serif">' + assistencia + '</span> presentes';
+    '<span style="font-size:22px;color:var(--ink);font-family:\'Space Grotesk\',serif">' + assistencia + '</span> presentes';
 
   document.getElementById('formCard').style.display = 'none';
   document.getElementById('successCard').style.display = 'block';
@@ -988,7 +975,6 @@ function novoRegistro() {
   document.getElementById('formCard').style.display = 'block';
   document.getElementById('successCard').style.display = 'none';
   document.getElementById('assistenciaInput').value = '';
-  document.getElementById('ocasiaoSel').value = '';
   document.getElementById('assistenciaInput').focus();
 }
 
@@ -1016,8 +1002,7 @@ function renderHistorico() {
 
   rows.forEach(function(row) {
     var vals = mesData[row.key];
-    var ocs = (mesData.ocasiao && mesData.ocasiao[row.key]) || [];
-    var preenchidos = vals.filter(function(v){ return v !== null && v !== undefined && (parseInt(v)||0) > 0; });
+    var preenchidos = vals.filter(function(v){ return v !== null && v !== undefined; });
     var total = preenchidos.reduce(function(a,b){ return a + (parseInt(b)||0); }, 0);
     var media = preenchidos.length > 0 ? fmtMedia(total/preenchidos.length) : null;
 
@@ -1030,17 +1015,16 @@ function renderHistorico() {
     for (var i=0;i<5;i++) {
       var v = vals[i];
       var hasVal = v !== null && v !== undefined;
-      html += '<div style="text-align:center;padding:8px 4px;border-radius:6px;background:' + (hasVal ? '#EAF2EE' : 'white') + ';border:1px solid ' + (hasVal ? 'var(--sage)' : 'var(--border)') + '">';
+      html += '<div style="text-align:center;padding:8px 4px;border-radius:6px;background:' + (hasVal ? 'rgba(52,211,153,.14)' : '#0B1A36') + ';border:1px solid ' + (hasVal ? 'var(--sage)' : 'var(--border)') + '">';
       html += '<div style="font-size:9px;color:#999;margin-bottom:2px">' + semLabels[i] + '</div>';
       html += '<div style="font-size:14px;font-weight:' + (hasVal ? '600' : '400') + ';color:' + (hasVal ? 'var(--sage)' : '#ccc') + '">' + (hasVal ? v : '—') + '</div>';
-      if (ocs[i]) html += '<div style="font-size:9px;color:#8a5a00;font-weight:600;margin-top:2px;line-height:1.1">' + (OCASIAO_CURTA[ocs[i]] || ocs[i]) + '</div>';
       html += '</div>';
     }
     html += '</div>';
     if (preenchidos.length > 0) {
       html += '<div style="display:flex;gap:8px">';
-      html += '<div style="flex:1;background:#FBF5E5;border-radius:6px;padding:6px;text-align:center"><div style="font-size:10px;color:#999">Total</div><div style="font-weight:600;color:var(--warm)">' + total + '</div></div>';
-      html += '<div style="flex:1;background:#FBF5E5;border-radius:6px;padding:6px;text-align:center"><div style="font-size:10px;color:#999">Média</div><div style="font-weight:600;color:var(--warm)">' + media + '</div></div>';
+      html += '<div style="flex:1;background:rgba(56,189,248,.12);border-radius:6px;padding:6px;text-align:center"><div style="font-size:10px;color:#999">Total</div><div style="font-weight:600;color:var(--warm)">' + total + '</div></div>';
+      html += '<div style="flex:1;background:rgba(56,189,248,.12);border-radius:6px;padding:6px;text-align:center"><div style="font-size:10px;color:#999">Média</div><div style="font-weight:600;color:var(--warm)">' + media + '</div></div>';
       html += '</div>';
     }
     html += '</div>';
@@ -1049,9 +1033,9 @@ function renderHistorico() {
   if (countGeral > 0) {
     var mediaGeral = fmtMedia(totalGeral / countGeral);
     html += '<div style="background:var(--ink);color:var(--cream);border-radius:8px;padding:10px;display:flex;gap:8px;margin-top:4px">';
-    html += '<div style="flex:1;text-align:center"><div style="font-size:10px;color:var(--dust);margin-bottom:2px">TOTAL DO MÊS</div><div style="font-size:20px;font-weight:600;font-family:\'Cormorant Garamond\',serif">' + totalGeral + '</div></div>';
-    html += '<div style="width:1px;background:#444"></div>';
-    html += '<div style="flex:1;text-align:center"><div style="font-size:10px;color:var(--dust);margin-bottom:2px">MÉDIA GERAL</div><div style="font-size:20px;font-weight:600;font-family:\'Cormorant Garamond\',serif">' + mediaGeral + '</div></div>';
+    html += '<div style="flex:1;text-align:center"><div style="font-size:10px;color:var(--dust);margin-bottom:2px">TOTAL DO MÊS</div><div style="font-size:20px;font-weight:600;font-family:\'Space Grotesk\',serif">' + totalGeral + '</div></div>';
+    html += '<div style="width:1px;background:#BFCBDD"></div>';
+    html += '<div style="flex:1;text-align:center"><div style="font-size:10px;color:var(--dust);margin-bottom:2px">MÉDIA GERAL</div><div style="font-size:20px;font-weight:600;font-family:\'Space Grotesk\',serif">' + mediaGeral + '</div></div>';
     html += '</div>';
   } else {
     html += '<div style="color:#bbb;font-size:13px;text-align:center;padding:10px 0">Nenhum registro ainda este mês.</div>';
