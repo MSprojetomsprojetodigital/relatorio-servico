@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Relatório de Serviço</title>
+<link rel="apple-touch-icon" href="icone-relatorio-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-relatorio-192.png">
+<link rel="manifest" href="manifest-relatorio.json">
+<meta name="apple-mobile-web-app-title" content="Relatório">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3D8FD6">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -40,6 +47,22 @@
   .pill{padding:8px 14px;border:1.5px solid var(--border);border-radius:20px;background:#0B1A36;cursor:pointer;font-size:13px;color:#888;transition:all 0.2s;}
   .pill.active{border-color:var(--gold);background:rgba(56,189,248,.12);color:var(--warm);font-weight:500;}
 
+  /* Grade de meses do relatorio */
+  .ano-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .ano-nav button{width:36px;height:32px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36;color:var(--warm);font-size:16px;cursor:pointer;}
+  .ano-nav button:disabled{opacity:.3;cursor:default;}
+  .ano-nav span{font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;}
+  .mes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .mes-cel{position:relative;padding:9px 2px 8px;border:1.5px solid var(--border);border-radius:9px;background:#0B1A36;text-align:center;font-size:13px;color:#9FB3CF;cursor:pointer;font-family:'Inter',sans-serif;}
+  .mes-cel:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .mes-cel.ref{border:2px solid var(--gold);color:var(--ink);font-weight:600;}
+  .mes-cel.ref::after{content:'atual';display:block;font-size:9px;color:var(--warm);font-weight:600;margin-top:1px;}
+  .mes-cel.enviado{color:var(--sage);}
+  .mes-cel.enviado::before{content:'✓';position:absolute;top:2px;right:5px;font-size:10px;}
+  .mes-cel.active{background:var(--ink);border-color:var(--ink);color:var(--cream);}
+  .mes-cel.active::after{color:var(--gold);}
+  .mes-cel:disabled{opacity:.35;cursor:default;}
+
   .numeric-fields{display:none;}
   .numeric-fields.visible{display:block;animation:fadeIn 0.3s ease;}
   @keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
@@ -60,7 +83,7 @@
   /* AVISO sem grupos */
   .aviso{background:rgba(56,189,248,.12);border:1px solid var(--gold);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--warm);text-align:center;}
 
-  .rodape{text-align:center;font-size:10px;color:#bbb;margin-top:20px;}
+  .rodape{text-align:center;font-size:10px;color:#1E3A66;margin-top:20px;}
 
 /* ===== VISUAL FUTURISTA (azul) ===== */
 :root{--cream:#040A18;--ink:#E8F1FF;--warm:#93C5FD;--gold:#38BDF8;--sage:#34D399;--dust:#A9C4EC;--red:#FB7185;--blue:#38BDF8;--card:#0B1A36;--border:#1E3A66;--gray:#0D1F3F;--fx-cyan:#38BDF8;--fx-glow:0 0 0 1px rgba(125,211,252,.9),0 8px 30px rgba(56,189,248,.5)}
@@ -95,6 +118,9 @@ option{background:#0A1834;color:#E8F1FF}
 [style*="background:var(--blue)"],[style*="background: var(--blue)"],[style*="background:var(--gold)"],[style*="background: var(--gold)"],[style*="background:var(--warm)"],[style*="background: var(--warm)"]{color:#03122B!important}
 [style*="background:#25D366"],[style*="background: #25D366"]{color:#04210F!important}
 table{color:#E8F1FF}
+button{color:#E8F1FF}
+.mes-cel.active{background:rgba(56,189,248,.2)!important;border-color:#38BDF8!important;color:#E0F2FE!important;box-shadow:0 0 16px rgba(56,189,248,.35)}
+.mes-cel{color:#A9C4EC}
 th{background:#0F2A55!important;color:#BAE6FD!important;border-color:#1E3A66!important}
 td{border-color:#1E3A66!important}
 .s21-table td,.s21-table th{border-color:#1E3A66!important}
@@ -136,8 +162,7 @@ a{color:#7DD3FC}
   function caminhosDoPapel() {
     if (!adminNuvem) return ['membros', 's3', 'config'];
     var c = ['membros', 'relatorios', 's3', 's88', 'config', 's21', 'inativos', 'contatos', 'remocoes', 'visitas61'];
-    if (ehDono()) c.push('acesso');
-    else c.push('acesso/chave', 'acesso/pin');     // ajudantes so leem a chave e o PIN (embaralhados)
+    c.push(ehDono() ? 'acesso' : 'acesso/chave'); // ajudantes so leem a chave (embaralhada)
     return c;
   }
 
@@ -377,7 +402,6 @@ a{color:#7DD3FC}
       }
       else if (c === 'acesso') cache.acesso = (v && typeof v === 'object') ? v : {};
       else if (c === 'acesso/chave') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.chave = v; else delete cache.acesso.chave; }
-      else if (c === 'acesso/pin') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.pin = v; else delete cache.acesso.pin; }
       else if (c === 's21') cache.s21 = (v && typeof v === 'object') ? v : {};
       else if (LISTAS[c]) cache.listas[c] = (v && typeof v === 'object') ? v : {};
       recebido[c] = true;
@@ -393,7 +417,6 @@ a{color:#7DD3FC}
       }
     }, function (e) {
       var perm = e && /permission/i.test(String(e.message || e.code));
-      if (c === 'acesso/pin') { recebido[c] = true; if (!N.pronto && prontoPapel()) iniciar(); return; }
       if (!N.pronto) semNuvem(perm ? 'permissao' : e);
       else if (perm && adminNuvem && !ehDono()) status('Conta não autorizada: peça ao responsável', '#FB7185');
       else status(perm ? 'Sem permissão para ler ' + ({relatorios:'relatórios', s88:'S-88', membros:'grupos', s3:'S-3', config:'configurações', s21:'S-21', 'acesso/chave':'a chave', inativos:'inativos', contatos:'contatos', remocoes:'remoções', visitas61:'S-61'}[c] || c) : 'Erro de conexão', '#FB7185');
@@ -552,7 +575,7 @@ a{color:#7DD3FC}
     <!-- NOME -->
     <div class="form-row">
       <label>Nome</label>
-      <select id="nomeSelect">
+      <select id="nomeSelect" onchange="montarMeses()">
         <option value="">— Selecione primeiro o grupo —</option>
       </select>
     </div>
@@ -565,6 +588,7 @@ a{color:#7DD3FC}
         <div class="pill" onclick="selectCategoria(this,'Auxiliar')">Pioneiro Auxiliar</div>
         <div class="pill" onclick="selectCategoria(this,'Publicador')">Publicador</div>
       </div>
+      <div style="font-size:12px;color:#8a5a00;margin-top:6px">Foi pioneiro auxiliar este mês (15 ou 30 horas)? Escolha <b>Pioneiro Auxiliar</b> para informar as horas.</div>
     </div>
 
     <!-- PARTICIPOU -->
@@ -598,7 +622,7 @@ a{color:#7DD3FC}
 
     <!-- OBSERVACOES -->
     <div class="form-row">
-      <label>Observações <span style="color:#bbb;font-size:10px;text-transform:none">(opcional)</span></label>
+      <label>Observações <span style="color:#1E3A66;font-size:10px;text-transform:none">(opcional)</span></label>
       <textarea id="obsInput" placeholder="Alguma observação para este mês..."></textarea>
     </div>
 
@@ -666,32 +690,56 @@ function salvarDados() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
 }
 
-// ---- Mes do relatorio (anterior ou atual) ----
-var mesRef = null; // { ano, mes }
-function opcoesMes() {
+// ---- Mes do relatorio: todos os meses do ano, com o mes de referencia em destaque ----
+var mesRef = null;   // { ano, mes } escolhido
+var anoGrade = null; // ano mostrado na grade
+// Mes de referencia: ate o dia 20 e o mes que passou; depois, o mes corrente
+function mesReferencia() {
   var h = new Date();
-  var ant = new Date(h.getFullYear(), h.getMonth() - 1, 1);
-  return [{ ano: ant.getFullYear(), mes: ant.getMonth() }, { ano: h.getFullYear(), mes: h.getMonth() }];
+  var d = h.getDate() <= 20 ? new Date(h.getFullYear(), h.getMonth() - 1, 1) : new Date(h.getFullYear(), h.getMonth(), 1);
+  return { ano: d.getFullYear(), mes: d.getMonth() };
 }
 function montarMeses() {
-  var ops = opcoesMes(), box = document.getElementById('mesGroup');
+  var ref = mesReferencia(), h = new Date(), box = document.getElementById('mesGroup');
+  if (!mesRef) mesRef = ref;
+  if (anoGrade === null) anoGrade = mesRef.ano;
+  var anoMin = ref.ano - 1, anoMax = h.getFullYear(); // da para voltar ate o ano anterior
+  box.className = '';
   box.innerHTML = '';
-  // Ate o dia 10 o normal e relatar o mes que passou
-  // Prazo: dia 10 do mes seguinte. Ate o dia 20 o formulario ainda vem no mes anterior,
-  // para que um relatorio atrasado nao caia no mes errado.
-  if (!mesRef) mesRef = new Date().getDate() <= 20 ? ops[0] : ops[1];
-  ops.forEach(function(o) {
-    var p = document.createElement('div');
-    p.className = 'pill' + (o.ano === mesRef.ano && o.mes === mesRef.mes ? ' active' : '');
-    p.textContent = MESES[o.mes] + ' de ' + o.ano;
-    p.onclick = function() { mesRef = o; montarMeses(); loadMembros(); };
-    box.appendChild(p);
-  });
+  var nav = document.createElement('div'); nav.className = 'ano-nav';
+  var ant = document.createElement('button'); ant.type = 'button'; ant.textContent = '‹'; ant.setAttribute('aria-label', 'Ano anterior');
+  var prox = document.createElement('button'); prox.type = 'button'; prox.textContent = '›'; prox.setAttribute('aria-label', 'Próximo ano');
+  var tit = document.createElement('span'); tit.textContent = anoGrade;
+  ant.disabled = anoGrade <= anoMin; prox.disabled = anoGrade >= anoMax;
+  ant.onclick = function() { anoGrade--; montarMeses(); };
+  prox.onclick = function() { anoGrade++; montarMeses(); };
+  nav.appendChild(ant); nav.appendChild(tit); nav.appendChild(prox);
+  box.appendChild(nav);
+  var membroSel = parseInt((document.getElementById('nomeSelect') || {}).value);
+  var grade = document.createElement('div'); grade.className = 'mes-grid';
+  for (var m = 0; m < 12; m++) {
+    (function(mes) {
+      var b = document.createElement('button'); b.type = 'button';
+      var futuro = anoGrade > h.getFullYear() || (anoGrade === h.getFullYear() && mes > h.getMonth());
+      var cls = 'mes-cel';
+      if (anoGrade === ref.ano && mes === ref.mes) cls += ' ref';
+      if (mesRef.ano === anoGrade && mesRef.mes === mes) cls += ' active';
+      if (membroSel && jaEnviouMes(membroSel, anoGrade, mes)) cls += ' enviado';
+      b.className = cls;
+      b.textContent = MESES[mes].slice(0, 3);
+      b.title = MESES[mes] + ' de ' + anoGrade;
+      b.disabled = futuro;
+      b.onclick = function() { mesRef = { ano: anoGrade, mes: mes }; montarMeses(); loadMembros(); };
+      grade.appendChild(b);
+    })(m);
+  }
+  box.appendChild(grade);
   document.getElementById('monthBadge').textContent = 'Relatório de ' + MESES[mesRef.mes] + ' de ' + mesRef.ano;
   var pz = new Date(mesRef.ano, mesRef.mes + 1, 10, 23, 59, 59), info = document.getElementById('prazoInfo');
   if (info) {
     var atrasado = new Date() > pz;
-    info.textContent = 'Prazo para enviar: até ' + pz.getDate() + ' de ' + MESES[pz.getMonth()] +
+    info.textContent = 'Selecionado: ' + MESES[mesRef.mes] + ' de ' + mesRef.ano + '. Prazo: até ' + pz.getDate() + ' de ' + MESES[pz.getMonth()] +
+      (pz.getFullYear() !== h.getFullYear() ? ' de ' + pz.getFullYear() : '') +
       (atrasado ? ' (prazo encerrado: envie o quanto antes)' : '');
     info.style.color = atrasado ? '#FB7185' : '#999';
   }
@@ -703,13 +751,13 @@ function dataDoMesRef() {
   return new Date(mesRef.ano, mesRef.mes, 15, 12, 0, 0);
 }
 
-function jaEnviouEsteMes(membroId) {
+function jaEnviouMes(membroId, ano, mes) {
   return RELATORIOS.some(function(r) {
     var d = new Date(r.envio);
-    return parseInt(r.id) === parseInt(membroId) &&
-      d.getMonth() === mesRef.mes && d.getFullYear() === mesRef.ano;
+    return parseInt(r.id) === parseInt(membroId) && d.getMonth() === mes && d.getFullYear() === ano;
   });
 }
+function jaEnviouEsteMes(membroId) { return jaEnviouMes(membroId, mesRef.ano, mesRef.mes); }
 
 function popularGrupos() {
   var sel = document.getElementById('grupoSelect');
@@ -739,6 +787,7 @@ function popularGrupos() {
 function loadMembros() {
   var grupo = document.getElementById('grupoSelect').value;
   var sel = document.getElementById('nomeSelect');
+  var antes = sel.value; // mantem o nome escolhido ao trocar de mes
   sel.innerHTML = '';
   if (!grupo || !MEMBROS[grupo]) {
     sel.innerHTML = '<option value="">— Selecione primeiro o grupo —</option>';
@@ -755,6 +804,7 @@ function loadMembros() {
     o.value = m.id;
     var enviou = jaEnviouEsteMes(m.id);
     o.textContent = enviou ? m.nome + ' (já enviou ' + MESES[mesRef.mes] + ')' : m.nome;
+    if (String(m.id) === antes) o.selected = true;
     sel.appendChild(o);
   });
 }
@@ -796,7 +846,7 @@ function enviar() {
   if (participouValue === null) { alert('Indique se participou de atividade.'); return; }
 
   carregarDados(); // pega a versao mais recente vinda da nuvem
-  var membro = MEMBROS[grupo] && MEMBROS[grupo].find(function(m){ return m.id === nomeId; });
+  var membro = MEMBROS[grupo] && MEMBROS[grupo].find(function(m){ return parseInt(m.id) === nomeId; });
   if (!membro) { alert('Publicador não encontrado.'); return; }
 
   var isPioneiro = categoriaValue === 'Regular' || categoriaValue === 'Auxiliar';

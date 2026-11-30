@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Assistência às Reuniões</title>
+<link rel="apple-touch-icon" href="icone-assistencia-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-assistencia-192.png">
+<link rel="manifest" href="manifest-assistencia.json">
+<meta name="apple-mobile-web-app-title" content="Assistência">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8DC63F">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -278,7 +285,7 @@
   .rodape {
     text-align: center;
     font-size: 10px;
-    color: #bbb;
+    color: #1E3A66;
     margin-top: 24px;
     letter-spacing: 0.5px;
   }
@@ -333,6 +340,9 @@ option{background:#0A1834;color:#E8F1FF}
 [style*="background:var(--blue)"],[style*="background: var(--blue)"],[style*="background:var(--gold)"],[style*="background: var(--gold)"],[style*="background:var(--warm)"],[style*="background: var(--warm)"]{color:#03122B!important}
 [style*="background:#25D366"],[style*="background: #25D366"]{color:#04210F!important}
 table{color:#E8F1FF}
+button{color:#E8F1FF}
+.mes-cel.active{background:rgba(56,189,248,.2)!important;border-color:#38BDF8!important;color:#E0F2FE!important;box-shadow:0 0 16px rgba(56,189,248,.35)}
+.mes-cel{color:#A9C4EC}
 th{background:#0F2A55!important;color:#BAE6FD!important;border-color:#1E3A66!important}
 td{border-color:#1E3A66!important}
 .s21-table td,.s21-table th{border-color:#1E3A66!important}
@@ -374,8 +384,7 @@ a{color:#7DD3FC}
   function caminhosDoPapel() {
     if (!adminNuvem) return ['membros', 's3', 'config'];
     var c = ['membros', 'relatorios', 's3', 's88', 'config', 's21', 'inativos', 'contatos', 'remocoes', 'visitas61'];
-    if (ehDono()) c.push('acesso');
-    else c.push('acesso/chave', 'acesso/pin');     // ajudantes so leem a chave e o PIN (embaralhados)
+    c.push(ehDono() ? 'acesso' : 'acesso/chave'); // ajudantes so leem a chave (embaralhada)
     return c;
   }
 
@@ -615,7 +624,6 @@ a{color:#7DD3FC}
       }
       else if (c === 'acesso') cache.acesso = (v && typeof v === 'object') ? v : {};
       else if (c === 'acesso/chave') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.chave = v; else delete cache.acesso.chave; }
-      else if (c === 'acesso/pin') { cache.acesso = cache.acesso || {}; if (typeof v === 'string') cache.acesso.pin = v; else delete cache.acesso.pin; }
       else if (c === 's21') cache.s21 = (v && typeof v === 'object') ? v : {};
       else if (LISTAS[c]) cache.listas[c] = (v && typeof v === 'object') ? v : {};
       recebido[c] = true;
@@ -631,7 +639,6 @@ a{color:#7DD3FC}
       }
     }, function (e) {
       var perm = e && /permission/i.test(String(e.message || e.code));
-      if (c === 'acesso/pin') { recebido[c] = true; if (!N.pronto && prontoPapel()) iniciar(); return; }
       if (!N.pronto) semNuvem(perm ? 'permissao' : e);
       else if (perm && adminNuvem && !ehDono()) status('Conta não autorizada: peça ao responsável', '#FB7185');
       else status(perm ? 'Sem permissão para ler ' + ({relatorios:'relatórios', s88:'S-88', membros:'grupos', s3:'S-3', config:'configurações', s21:'S-21', 'acesso/chave':'a chave', inativos:'inativos', contatos:'contatos', remocoes:'remoções', visitas61:'S-61'}[c] || c) : 'Erro de conexão', '#FB7185');
@@ -796,8 +803,9 @@ a{color:#7DD3FC}
     <!-- DATA -->
     <div class="form-row">
       <label>Data da Reunião</label>
+      <div id="mesRapido" style="display:flex;gap:6px;margin-bottom:8px"></div>
       <input type="date" id="dataReuniao" onchange="aoMudarData()">
-      <div style="font-size:11px;color:#999;margin-top:4px">O mês e a semana são escolhidos pela data. Confira abaixo.</div>
+      <div style="font-size:11px;color:#999;margin-top:4px">O mês e a semana são escolhidos pela data. Confira abaixo. Para corrigir o mês passado, toque em "Mês anterior".</div>
     </div>
 
     <!-- SEMANA -->
@@ -818,6 +826,21 @@ a{color:#7DD3FC}
       <input type="number" class="assistencia-input" id="assistenciaInput"
         min="0" max="9999" placeholder="0" inputmode="numeric">
       <div class="assistencia-hint">Presencial + Transmissão</div>
+    </div>
+
+    <!-- OCASIAO ESPECIAL -->
+    <div class="form-row">
+      <label>Ocasião especial (opcional)</label>
+      <select id="ocasiaoSel" style="width:100%;padding:12px;font-size:15px;border:1.5px solid var(--border);border-radius:10px;background:#0B1A36">
+        <option value="">Reunião normal</option>
+        <option>Visita do superintendente</option>
+        <option>Discurso especial</option>
+        <option>Reunião especial</option>
+        <option>Celebração</option>
+        <option>Assembleia</option>
+        <option>Congresso</option>
+      </select>
+      <div style="font-size:11px;color:#999;margin-top:4px">Só para saber que naquela semana houve essa ocasião. Em semana de <b>assembleia</b> ou <b>congresso</b> não há reunião: escolha a ocasião e deixe o número de presentes em branco.</div>
     </div>
 
     <button class="btn-enviar" onclick="enviar()">✅ Registrar Assistência</button>
@@ -862,6 +885,21 @@ document.addEventListener('DOMContentLoaded', function() {
   var inp = document.getElementById('dataReuniao');
   inp.value = hoje;
   inp.max = hoje; // nao permite data futura
+  // Permite voltar ate o 1o dia do mes anterior (para o indicador corrigir o mes passado)
+  var ant = new Date(agora.getFullYear(), agora.getMonth() - 1, 1);
+  inp.min = ant.getFullYear() + '-' + String(ant.getMonth()+1).padStart(2,'0') + '-01';
+  var box = document.getElementById('mesRapido');
+  [['Mês anterior (' + MESES[ant.getMonth()] + ')', ant], ['Este mês (' + MESES[agora.getMonth()] + ')', agora]].forEach(function(p, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = p[0];
+    b.style.cssText = 'flex:1;padding:8px;border:1.5px solid var(--border);border-radius:8px;background:#0B1A36;font-size:13px;cursor:pointer';
+    b.onclick = function() {
+      var d = i === 0 ? new Date(ant.getFullYear(), ant.getMonth() + 1, 0) : agora; // ultimo dia do mes anterior ou hoje
+      inp.value = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      aoMudarData();
+      if (i === 0) alert('Mês anterior: agora escolha no calendário a data exata da reunião que quer corrigir.');
+    };
+    box.appendChild(b);
+  });
   aoMudarData();
 
   renderHistorico();
@@ -931,8 +969,28 @@ function salvarS3MesData(mesKey, mesData) {
 }
 
 // ── ENVIAR ────────────────────────────────────────────────────────────────
+var OCASIAO_CURTA = { 'Visita do superintendente': 'Visita sup.', 'Discurso especial': 'Disc. especial', 'Reunião especial': 'Reun. especial',
+  'Celebração': 'Celebração', 'Assembleia': 'Assembleia', 'Congresso': 'Congresso' };
+
 function enviar() {
-  var assistencia = parseInt(document.getElementById('assistenciaInput').value);
+  var ocasiao = document.getElementById('ocasiaoSel').value;
+  var semReuniao = (ocasiao === 'Assembleia' || ocasiao === 'Congresso');
+  var txtAss = document.getElementById('assistenciaInput').value;
+  var assistencia = parseInt(txtAss);
+  if (semReuniao && txtAss === '') {
+    // Semana sem reuniao: grava so a ocasiao (nao entra na media nem no S-88)
+    var mk = getMesKey(), md = getS3MesData(mk);
+    if (!md.ocasiao) md.ocasiao = { semana: [null,null,null,null,null], fds: [null,null,null,null,null] };
+    md.ocasiao.semana[semanaAtual] = ocasiao;
+    md.ocasiao.fds[semanaAtual] = ocasiao;
+    salvarS3MesData(mk, md);
+    document.getElementById('successDetail').innerHTML = '<strong>' + ocasiao + '</strong><br>' + (semanaAtual + 1) + 'a semana de ' +
+      document.getElementById('mesBadge').textContent + '<br>Semana marcada sem reunião.';
+    document.getElementById('formCard').style.display = 'none';
+    document.getElementById('successCard').style.display = 'block';
+    renderHistorico();
+    return;
+  }
   if (isNaN(assistencia) || assistencia < 0) {
     alert('Digite o número de presentes.');
     return;
@@ -940,6 +998,8 @@ function enviar() {
 
   var mesKey = getMesKey();
   var mesData = getS3MesData(mesKey);
+  if (!mesData.ocasiao) mesData.ocasiao = { semana: [null,null,null,null,null], fds: [null,null,null,null,null] };
+  mesData.ocasiao[tipoAtual][semanaAtual] = ocasiao || null;
   var jaTinha = mesData[tipoAtual][semanaAtual];
   if (jaTinha !== null && jaTinha !== undefined && jaTinha !== '' && parseInt(jaTinha) !== assistencia) {
     var nomeT = tipoAtual === 'semana' ? 'meio da semana' : 'fim de semana';
@@ -963,6 +1023,7 @@ function enviar() {
   document.getElementById('successDetail').innerHTML =
     '<strong>' + tipos[tipoAtual] + '</strong><br>' +
     semanas[semanaAtual] + ' semana de ' + document.getElementById('mesBadge').textContent + (dataFmt ? ' — ' + dataFmt : '') + '<br>' +
+    (ocasiao ? '<span style="color:#8a5a00;font-weight:600">' + ocasiao + '</span><br>' : '') +
     '<span style="font-size:22px;color:var(--ink);font-family:\'Space Grotesk\',serif">' + assistencia + '</span> presentes';
 
   document.getElementById('formCard').style.display = 'none';
@@ -975,6 +1036,7 @@ function novoRegistro() {
   document.getElementById('formCard').style.display = 'block';
   document.getElementById('successCard').style.display = 'none';
   document.getElementById('assistenciaInput').value = '';
+  document.getElementById('ocasiaoSel').value = '';
   document.getElementById('assistenciaInput').focus();
 }
 
@@ -1002,7 +1064,8 @@ function renderHistorico() {
 
   rows.forEach(function(row) {
     var vals = mesData[row.key];
-    var preenchidos = vals.filter(function(v){ return v !== null && v !== undefined; });
+    var ocs = (mesData.ocasiao && mesData.ocasiao[row.key]) || [];
+    var preenchidos = vals.filter(function(v){ return v !== null && v !== undefined && (parseInt(v)||0) > 0; });
     var total = preenchidos.reduce(function(a,b){ return a + (parseInt(b)||0); }, 0);
     var media = preenchidos.length > 0 ? fmtMedia(total/preenchidos.length) : null;
 
@@ -1018,6 +1081,7 @@ function renderHistorico() {
       html += '<div style="text-align:center;padding:8px 4px;border-radius:6px;background:' + (hasVal ? 'rgba(52,211,153,.14)' : '#0B1A36') + ';border:1px solid ' + (hasVal ? 'var(--sage)' : 'var(--border)') + '">';
       html += '<div style="font-size:9px;color:#999;margin-bottom:2px">' + semLabels[i] + '</div>';
       html += '<div style="font-size:14px;font-weight:' + (hasVal ? '600' : '400') + ';color:' + (hasVal ? 'var(--sage)' : '#ccc') + '">' + (hasVal ? v : '—') + '</div>';
+      if (ocs[i]) html += '<div style="font-size:9px;color:#8a5a00;font-weight:600;margin-top:2px;line-height:1.1">' + (OCASIAO_CURTA[ocs[i]] || ocs[i]) + '</div>';
       html += '</div>';
     }
     html += '</div>';
@@ -1038,7 +1102,7 @@ function renderHistorico() {
     html += '<div style="flex:1;text-align:center"><div style="font-size:10px;color:var(--dust);margin-bottom:2px">MÉDIA GERAL</div><div style="font-size:20px;font-weight:600;font-family:\'Space Grotesk\',serif">' + mediaGeral + '</div></div>';
     html += '</div>';
   } else {
-    html += '<div style="color:#bbb;font-size:13px;text-align:center;padding:10px 0">Nenhum registro ainda este mês.</div>';
+    html += '<div style="color:#1E3A66;font-size:13px;text-align:center;padding:10px 0">Nenhum registro ainda este mês.</div>';
   }
 
   container.innerHTML = html;
