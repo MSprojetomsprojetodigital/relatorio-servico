@@ -3582,7 +3582,8 @@ function renderMemberListEm(list) {
     sec.innerHTML = `<div class="group-header">📍 ${grupo}</div>`;
 
     MEMBROS[grupo].forEach(m => {
-      const naoChegou = aindaNaoChegou(m.id);
+      if (aindaNaoChegou(m.id)) return; // so aparece a partir do mes de chegada
+      const naoChegou = false;
       const status = naoChegou ? 'nao-chegou' : getStatusColor(m.id);
       const dot = naoChegou ? 'cinza' : getDotClass(m.id);
       const umAno = mesFiltroAdmin && fazUmAnoBatismo(m.id, mesFiltroAdmin.ano, mesFiltroAdmin.mes);
