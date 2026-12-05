@@ -130,6 +130,11 @@ td{border-color:#1E3A66!important}
 .section-divider{color:#BAE6FD!important;border-color:rgba(56,189,248,.3)!important}
 a{color:#7DD3FC}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1E3A66;border-radius:8px}::-webkit-scrollbar-track{background:#06101F}
+
+.aviso-regular{margin-top:10px;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(250,204,21,.14);border:1px solid #FACC15;color:#FDE68A;font-size:14px;line-height:1.4}
+.aviso-regular b{color:#FDE047}
+.aviso-regular span{flex:1}
+.aviso-regular button{background:transparent;border:1px solid rgba(250,204,21,.6);color:#FDE047;border-radius:8px;width:30px;height:30px;font-size:15px;cursor:pointer;flex:none}
 @media print{html,body{background:#fff!important;background-image:none!important;color:#000!important}*{box-shadow:none!important;text-shadow:none!important}.card,.stat-card,.s21-card{background:#fff!important;border-color:#999!important}th{background:#1A3A5C!important;color:#fff!important}td,div,span,p,h1,h2,h3,label{color:#000!important}}
 </style>
 <!-- ===== NUVEM (Firebase Realtime Database) ===== -->
@@ -575,7 +580,7 @@ a{color:#7DD3FC}
     <!-- NOME -->
     <div class="form-row">
       <label>Nome</label>
-      <select id="nomeSelect" onchange="montarMeses()">
+      <select id="nomeSelect" onchange="montarMeses(); conferirAvisoRegular()">
         <option value="">— Selecione primeiro o grupo —</option>
       </select>
     </div>
@@ -588,7 +593,11 @@ a{color:#7DD3FC}
         <div class="pill" onclick="selectCategoria(this,'Auxiliar')">Pioneiro Auxiliar</div>
         <div class="pill" onclick="selectCategoria(this,'Publicador')">Publicador</div>
       </div>
-      <div style="font-size:12px;color:#8a5a00;margin-top:6px">Foi pioneiro auxiliar este mês (15 ou 30 horas)? Escolha <b>Pioneiro Auxiliar</b> para informar as horas.</div>
+      <div style="font-size:12px;color:#FBBF24;margin-top:6px">Foi pioneiro auxiliar este mês (15 ou 30 horas)? Escolha <b>Pioneiro Auxiliar</b> para informar as horas.</div>
+      <div id="avisoRegular" class="aviso-regular" style="display:none">
+        <span>⚠️ Seu nome não consta na lista de pioneiros regulares. Não seria <b>Pioneiro Auxiliar</b>?</span>
+        <button type="button" onclick="fecharAvisoRegular()" aria-label="Fechar">✕</button>
+      </div>
     </div>
 
     <!-- PARTICIPOU -->
@@ -809,11 +818,38 @@ function loadMembros() {
   });
 }
 
+
+// ===== Aviso: escolheu Pioneiro Regular mas nao esta na lista (v32) =====
+var REGULARES = null, _regOuvindo = false, _avisoRegFechadoPara = null;
+function ouvirRegulares() {
+  if (_regOuvindo) return;
+  try {
+    firebase.database().ref('config/regulares').on('value', function(s) {
+      var v = s.val();
+      REGULARES = (typeof v === 'string') ? v.split(',').filter(Boolean).map(function(x) { return parseInt(x); }) : null;
+      conferirAvisoRegular();
+    });
+    _regOuvindo = true;
+  } catch (e) {}
+}
+function conferirAvisoRegular() {
+  ouvirRegulares();
+  var box = document.getElementById('avisoRegular'); if (!box) return;
+  var id = parseInt((document.getElementById('nomeSelect') || {}).value);
+  var mostrar = categoriaValue === 'Regular' && !isNaN(id) && REGULARES !== null &&
+    REGULARES.indexOf(id) < 0 && _avisoRegFechadoPara !== id;
+  box.style.display = mostrar ? 'flex' : 'none';
+}
+function fecharAvisoRegular() {
+  _avisoRegFechadoPara = parseInt((document.getElementById('nomeSelect') || {}).value);
+  document.getElementById('avisoRegular').style.display = 'none';
+}
 function selectCategoria(el, val) {
   el.parentNode.querySelectorAll('.pill').forEach(function(p){ p.classList.remove('active'); });
   el.classList.add('active');
   categoriaValue = val;
   atualizarCamposExtras();
+  conferirAvisoRegular();
 }
 
 function setParticipou(val) {

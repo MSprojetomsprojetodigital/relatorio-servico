@@ -3120,6 +3120,32 @@ function renderAvisoBatismo() {
   }
   box.innerHTML = h;
 }
+
+// ===== Lista publica de pioneiros regulares (v32) =====
+// Publica em config/regulares so os numeros (ID) de quem tem "Pioneiro regular" marcado no S-21.
+// O formulario dos publicadores usa para avisar quem escolhe Pioneiro Regular sem estar na lista.
+var _regularesPublicado = null;
+function publicarRegulares() {
+  try {
+    if (!window.NUVEM || !NUVEM.online || !NUVEM.adminNuvem) return;
+    var dados = JSON.parse(localStorage.getItem('s21_dados') || '{}') || {};
+    var chaves = Object.keys(dados);
+    if (!chaves.length) return; // S-21 ainda nao carregou: nao publica lista vazia
+    var ids = chaves.filter(function(k) { return /^pub_\d+$/.test(k) && dados[k] && dados[k].pionReg; })
+      .map(function(k) { return parseInt(k.slice(4)); }).sort(function(a, b) { return a - b; });
+    var txt = ids.join(',');
+    if (txt === _regularesPublicado) return;
+    _regularesPublicado = txt;
+    firebase.database().ref('config/regulares').set(txt).catch(function() { _regularesPublicado = null; });
+  } catch (e) {}
+}
+(function() {
+  var orig = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(k, v) {
+    orig.call(this, k, v);
+    if (k === 's21_dados') setTimeout(publicarRegulares, 800);
+  };
+})();
 function contaNaCongregacao(r, CH) {
   var lim = (CH || mapaChegadas())[String(parseInt(r.id))];
   if (lim === undefined) return true;
@@ -4638,6 +4664,7 @@ function renderAdmin() {
   renderStats();
   renderMemberList();
   try { renderAvisoBatismo(); } catch (e) {}
+  setTimeout(publicarRegulares, 1500);
   renderTable();
   renderGerenciarGrupos();
   carregarLinkSalvo();
