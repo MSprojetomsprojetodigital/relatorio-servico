@@ -3103,7 +3103,7 @@ function renderAvisoBatismo() {
     });
   });
   lista.sort(function(a, b) { return a.idx - b.idx || a.nome.localeCompare(b.nome); });
-  var h = '<div class="section-divider" style="margin-top:24px">🎉 1 ano de batismo — próximos 12 meses</div>';
+  var h = '<div class="section-divider" style="margin-top:24px">1 ano de batismo — próximos 12 meses</div>';
   if (!lista.length) {
     h += '<div style="color:#9FB3CF;font-size:13px;padding:4px 2px 10px">Ninguém completa 1 ano de batismo nos próximos 12 meses. ' +
       '(O aviso usa a data de batismo do cartão S-21, no formato DD/MM/AAAA.)</div>';
@@ -3615,7 +3615,7 @@ function renderMemberListEm(list) {
       const umAno = mesFiltroAdmin && fazUmAnoBatismo(m.id, mesFiltroAdmin.ano, mesFiltroAdmin.mes);
       sec.innerHTML += `
         <div class="member-row">
-          <span class="member-name ${status}">${m.nome}${umAno ? ' <span class="aviso-batismo">🎉 1 ano de batismo</span>' : ''}${naoChegou ? ' <span style="font-size:11px;color:#9FB3CF">(ainda não era da congregação)</span>' : ''}</span>
+          <span class="member-name ${status}">${m.nome}${umAno ? ' <span class="aviso-batismo">1 ano de batismo</span>' : ''}${naoChegou ? ' <span style="font-size:11px;color:#9FB3CF">(ainda não era da congregação)</span>' : ''}</span>
           <div class="member-meta">
             ${getCatTag(m.cat || ((getRelatoriosAtivos().find(r => r.id === m.id) || {}).categoria))}
             <div class="status-dot ${dot}"></div>
